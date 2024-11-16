@@ -51,7 +51,7 @@ System.IO.Path.DirectorySeparatorChar + "VeriFactu";
 
 ```
 
-Por lo general en sistemas Windows 'C:\ProgramData\VeriFactu' y en sistemas linux '/usr/share/VeriFactu'.
+Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`.
 
 
 | Propiedad  | Descripción |
