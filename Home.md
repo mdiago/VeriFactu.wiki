@@ -67,7 +67,7 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 | LoggingEnabled| Indica si está activado el log de mensajes del sistema. |
 | LogPath| Ruta al directorio que actuará almacenamiento del registro de mensajes del sistema.  |
 | OutboxPath| Ruta al directorio que actuará como bandeja de salida. En este directorio se almacenará una copia de cualquier envío realizado a la AEAT mediante el VERI * FACTU.  |
-| SistemaInformatico| Datos del sistema informático.  <table>  <thead>  <tr>  <th>Z-value</th>  <th>06</th>  </tr>  </thead>  <tbody>  <tr>  <td>Protocol</td>  <td>04 05</td>  </tr>  <tr>  <td>Protocol Sub</td>  <td>02</td>  </tr>  <tr>  <td>Application</td>  <td>11</td>  </tr>  <tr>  <td>Application Sub</td>  <td>00</td>  </tr>  </tbody>  </table>  |
+| SistemaInformatico| Datos del sistema informático. </br>  <table>  <thead>  <tr>  <th>Popiedad</th>  <th>Valor</th>  </tr>  </thead>  <tbody>  <tr>  <td>Protocol</td>  <td>04 05</td>  </tr>  <tr>  <td>Protocol Sub</td>  <td>02</td>  </tr>  <tr>  <td>Application</td>  <td>11</td>  </tr>  <tr>  <td>Application Sub</td>  <td>00</td>  </tr>  </tbody>  </table>  |
 | SkipNifAeatValidation| Indica si salta la validación en línea de NIF con la AEAT. |
 | SkipViesVatNumberValidation| Indica si salta la validación en línea de en el censo VIES de los VAT numbers intracomunitarios. |
 | VeriFactuEndPointPrefix| EndPoint del web service de la AEAT para envío registros alta y anulación. |
