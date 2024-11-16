@@ -1,6 +1,15 @@
 # VeriFactu Wiki
 
 La finalidad de esta biblioteca es la generación, conservación y envío de registros relacionados con la emisión de facturas a la AEAT mediante un sistema  VERI*FACTU.
+En primer lugar y a raíz de ciertas consultas que hemos recibido por parte de los usuarios, intentaremos aclarar de manera sencilla en qué consiste VERI*FACTU. 
+
+Se trata de un sistema cuya finalidad es combatir el fraude fiscal, y por lo tanto en eso se basan sus especificaciones. Concretamente, se circunscribe al ámbito del IVA / IGIC. 
+
+VERI*FACTU no es un sistema de facturación electrónica como EDIFACT o Facturae. No contiene información de retenciones de ningún tipo (retenciones a cuenta del IRPF, retenciones de ejecución de obra...), no contiene información de vencimientos, no contiene datos a nivel de línea sobre los bienes y servicios facturados (únicamente una descripción genérica a nivel de cabecera), no contiene información de pedido de venta, ni de compra...
+
+Por lo tanto no se trata de una especificación más de factura electrónica. Se trata de un detalle de líneas que recogen las distintas bases imponibles, tipos y cuotas tributarias, las cuales deben ser comunicadas en tiempo real a la AEAT, el cual es inalterable respecto a los siguientes datos:
+
+
 
 
 
