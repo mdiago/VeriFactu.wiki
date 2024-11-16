@@ -42,6 +42,12 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 ## Configuración
 
 
+| Propiedad  | Descripción |
+| ------------- | ------------- |
+| CertificatePath  | Ruta al archivo del certificado a utilizar.   |
+| CertificatePassword  | Password del certificado. Este valor sólo es necesario si tenemos establecido el valor para 'CertificatePath' y el certificado tiene clave de acceso. Sólo se utiliza en los certificados cargados desde el sistema de archivos.  |
+| CertificateSerial  | Número de serie del certificado a utilizar. Mediante este número de serie se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones.  |
+| CertificateThumbprint  | Hash o Huella digital del certificado a utilizar. Mediante esta huella digital se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones.    |
 
 
 <a name="files"/>
