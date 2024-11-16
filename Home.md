@@ -29,14 +29,25 @@ Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, 
 Si es un empresario no acogido al SII que utiliza un sistema informático para la emisión de sus facturas, este sistema tiene que cumplir con lo establecido en VERI * FACTU.
 
 ##### Tabla de contenidos  
-[Configuración](#home)  
-[Sistema de archivos](#home)  
-[Operaciones envío](#home)  
+[Configuración](#config)  
+[Sistema de archivos](#files)  
+[Operaciones envío](#messages)  
 [Operaciones cadena de bloques](#home)  
 [Operaciones huella](#home)  
 [Operaciones código QR](#home)  
 [Control de flujo](#home)  
-...snip...    
-<a name="headers"/>
-## Headers
+ 
+<a name="config"/>
+## Configuración
+
+
+
+
+<a name="files"/>
+## Sistema de archivos
+
+
+
+<a name="messages"/>
+## Operaciones envío
 
