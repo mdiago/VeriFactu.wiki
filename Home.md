@@ -8,7 +8,7 @@ Se trata de un sistema cuya finalidad es combatir el fraude fiscal, y por lo tan
 
 VERI*FACTU no es un sistema de facturación electrónica como EDIFACT o Facturae. No contiene información de retenciones de ningún tipo (retenciones a cuenta del IRPF, retenciones de ejecución de obra...), no contiene información de vencimientos, no contiene datos a nivel de línea sobre los bienes y servicios facturados (únicamente una descripción genérica a nivel de cabecera), no contiene información de pedido de venta, ni de compra...
 
-Por lo tanto no se trata de una especificación más de factura electrónica. Se trata de un detalle de líneas que recogen las distintas bases imponibles, tipos y cuotas tributarias, las cuales deben ser comunicadas en tiempo real a la AEAT, el cual es inalterable respecto a los siguientes datos:
+Por lo tanto **no se trata de una especificación más de factura electrónica**. Se trata de un detalle de líneas que recogen las distintas bases imponibles, tipos y cuotas tributarias, las cuales deben ser comunicadas en tiempo real a la AEAT, el cual es inalterable respecto a los siguientes datos:
 
 1. NIF del emisor.
 2. Numero de factura y serie.
