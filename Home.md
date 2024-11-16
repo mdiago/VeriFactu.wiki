@@ -72,8 +72,8 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 | SkipViesVatNumberValidation| Indica si salta la validación en línea de en el censo VIES de los VAT numbers intracomunitarios. |
 | VeriFactuEndPointPrefix| EndPoint del web service de la AEAT para envío registros alta y anulación. |
 | VeriFactuEndPointValidatePrefix| EndPoint del web service de la AEAT de validación de Verifactu. |
-| VeriFactuHashAlgorithm| Algoritmo a utilizar para el cálculo de hash. |
-| VeriFactuHashInputEncoding| Codificación del texto de entrada para el hash. |
+| VeriFactuHashAlgorithm| Algoritmo a utilizar para el cálculo de hash. Alfanumérico(2) L12.|
+| VeriFactuHashInputEncoding| Codificación del texto de entrada para el hash. UTF8 según las especificaciones. |
 
 
 <a name="files"/>
