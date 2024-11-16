@@ -94,11 +94,11 @@ System.IO.Path.DirectorySeparatorChar + "VeriFactu";
 
 Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. Las subcarpetas de datos por defecto son:
 
-* Inbox: Para los mensajes xml recibidos de la AEAT.
-* OutboxPath: Para los mensajes enviados a la AEAT.
-* BlockchainPath: Para los archivos csv de cadena de bloques.
-* InvoicePath: Para los registros enviados almacenados individualmente.
-* LogPath: Para los mensajes del sistema de logging almacenados en archivos de texto.
+* **Inbox**: Para los mensajes xml recibidos de la AEAT.
+* **OutboxPath**: Para los mensajes enviados a la AEAT.
+* **BlockchainPath**: Para los archivos csv de cadena de bloques.
+* **InvoicePath**: Para los registros enviados almacenados individualmente.
+* **LogPath**: Para los mensajes del sistema de logging almacenados en archivos de texto.
 
 <a name="messages"/>
 
