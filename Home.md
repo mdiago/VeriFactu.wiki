@@ -22,8 +22,9 @@ Así como respecto al orden de generación de los documentos. Esto se consigue m
 
 Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
 
-**************************************************************************************************************************
-No obligados: si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...), si emito mis facturas en papel sin el uso de ningún sistema informático
+### No todo el mundo está obligado a utilizar el sistema definido en esta nueva normativa:
+
+**No obligados:** Si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...), si emite facturas en papel sin el uso de ningún sistema informático.
 
 
 
