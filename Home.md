@@ -20,7 +20,10 @@ Por lo tanto **no se trata de una especificación más de factura electrónica**
 
 Así como respecto al orden de generación de los documentos. Esto se consigue mediante la aplicación de la tecnología Blockchain, encadenando los registros de facturación unos con otros. Esto se consigue incorporando en la huella de un registro de facturación la huella del anterior registro y así sucesivamente. 
 
-Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo
+Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
+
+**************************************************************************************************************************
+No obligados: si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...), si emito mis facturas en papel sin el uso de ningún sistema informático
 
 
 
