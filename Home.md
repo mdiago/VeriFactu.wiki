@@ -32,10 +32,10 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [Configuración](#config)  
 [Sistema de archivos](#files)  
 [Operaciones envío](#messages)  
-[Operaciones cadena de bloques](#home)  
-[Operaciones huella](#home)  
-[Operaciones código QR](#home)  
-[Control de flujo](#home)  
+[Operaciones cadena de bloques](#blockchain)  
+[Operaciones huella](#hash)  
+[Operaciones código QR](#qr)  
+[Control de flujo](#fc)  
  
 <a name="config"/>
 
@@ -80,9 +80,47 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 
 ## Sistema de archivos
 
+El software almacena en disco todos los xml relacionados con los mensajes emitidos y recibidos de la AEAT; Así como todos los xml de registro de manera individual (alta o anulación). También se almacenan los datos de la cadena de bloques en formato csv. El sistema de log en caso de estar activado guarda los mensajes del sistema en archivos de texto en la carpeta asignada en la configuración.
 
+El directorio por defecto de almacenamiento de todos los ficheros es la siguiente carpeta del sistema: 
+
+```C#
+
+// Carpeta del sistema dónde se ubica el archivo Settings.xml
+var settingsFolder = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + 
+System.IO.Path.DirectorySeparatorChar + "VeriFactu";
+
+```
+
+Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. Las subcarpetas de datos por defecto son:
+
+* Inbox: Para los mensajes xml recibidos de la AEAT.
+* OutboxPath: Para los mensajes enviados a la AEAT.
+* BlockchainPath: Para los archivos csv de cadena de bloques.
+* InvoicePath: Para los registros enviados almacenados individualmente.
+* LogPath: Para los mensajes del sistema de logging almacenados en archivos de texto.
 
 <a name="messages"/>
 
 ## Operaciones envío
+
+### Alta
+
+
+### Anulación
+
+<a name="blockchain"/>
+
+## Operaciones cadena de bloques
+
+<a name="hash"/>
+
+## Operaciones huella
+<a name="qr"/>
+
+## Operaciones código QR
+
+<a name="fc"/>
+
+## Control de flujo
 
