@@ -22,9 +22,11 @@ Así como respecto al orden de generación de los documentos. Esto se consigue m
 
 Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
 
-### No todo el mundo está obligado a utilizar el sistema definido en esta nueva normativa:
+***No todo el mundo está obligado a utilizar el sistema definido en esta nueva normativa:***
 
-**No obligados:** Si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...), si emite facturas en papel sin el uso de ningún sistema informático.
+**No obligados:** Si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...) o si emite facturas en papel sin el uso de ningún sistema informático.
+
+Si es un empresario no acogido al SII que utiliza un sistema informático para la emisión de sus facturas, este sistema tiene que cumplir con lo establecido en VERI * FACTU.
 
 
 
