@@ -51,15 +51,28 @@ System.IO.Path.DirectorySeparatorChar + "VeriFactu";
 
 ```
 
-Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`.
+Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. Las distintas variables de configuración resultan resumidas en la siguiente tabla:
 
 
 | Propiedad  | Descripción |
 | ------------- | ------------- |
-| CertificatePath  | Ruta al archivo del certificado a utilizar.   |
+| BlockchainPath| Ruta al directorio que actuará como almacén de las distintas cadenas de bloques por emisor.   |
 | CertificatePassword  | Password del certificado. Este valor sólo es necesario si tenemos establecido el valor para 'CertificatePath' y el certificado tiene clave de acceso. Sólo se utiliza en los certificados cargados desde el sistema de archivos.  |
-| CertificateSerial  | Número de serie del certificado a utilizar. Mediante este número de serie se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones.  |
-| CertificateThumbprint  | Hash o Huella digital del certificado a utilizar. Mediante esta huella digital se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones.    |
+| CertificatePath  | Ruta al archivo del certificado a utilizar. Sólo se utiliza en los certificados cargados desde el sistema de archivos. |
+| CertificateSerial | Número de serie del certificado a utilizar. Mediante este número de serie se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones. |
+| CertificateThumbprint | Hash o Huella digital del certificado a utilizar. Mediante esta huella digital se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones. |
+| IDVersion  | Identificación de la versión actual del esquema o estructura de información utilizada para la generación y conservación / remisión de los registros de facturación. Este campo forma parte del detalle de las circunstancias de generación de los registros de facturación.
+
+Alfanumérico(3) L15:
+
+1.0: Versión actual (1.0) del esquema utilizado 
+   |
+
+
+| InboxPath| Ruta al directorio que actuará como bandeja de entrada. En este directorio se almacenarán todos los mensajes recibidos de la AEAT mediante VERI*FACTU. |
+
+| InvoicePath  | Ruta al directorio que actuará almacenamiento de las facturas emitidas por emisor.  |
+| LoggingEnabled| Indica si está activado el log de mensajes del sistema. |
 
 
 <a name="files"/>
