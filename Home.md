@@ -38,12 +38,14 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [Control de flujo](#home)  
  
 <a name="config"/>
+
 ## Configuración
 
 
 
 
 <a name="files"/>
+
 ## Sistema de archivos
 
 
