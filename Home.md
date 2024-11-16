@@ -65,6 +65,15 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 | InboxPath| Ruta al directorio que actuará como bandeja de entrada. En este directorio se almacenarán todos los mensajes recibidos de la AEAT mediante VERI*FACTU. |
 | InvoicePath  | Ruta al directorio que actuará almacenamiento de las facturas emitidas por emisor.  |
 | LoggingEnabled| Indica si está activado el log de mensajes del sistema. |
+| LogPath| Ruta al directorio que actuará almacenamiento del registro de mensajes del sistema.  |
+| OutboxPath| Ruta al directorio que actuará como bandeja de salida. En este directorio se almacenará una copia de cualquier envío realizado a la AEAT mediante el VERI * FACTU.  |
+| SistemaInformatico| Datos del sistema informático.  |
+| SkipNifAeatValidation| Indica si salta la validación en línea de NIF con la AEAT. |
+| SkipViesVatNumberValidation| Indica si salta la validación en línea de en el censo VIES de los VAT numbers intracomunitarios. |
+| VeriFactuEndPointPrefix| EndPoint del web service de la AEAT para envío registros alta y anulación. |
+| VeriFactuEndPointValidatePrefix| EndPoint del web service de la AEAT de validación de Verifactu. |
+| VeriFactuHashAlgorithm| Algoritmo a utilizar para el cálculo de hash. |
+| VeriFactuHashInputEncoding| Codificación del texto de entrada para el hash. |
 
 
 <a name="files"/>
