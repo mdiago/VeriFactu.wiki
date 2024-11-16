@@ -41,6 +41,12 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 
 ## Configuración
 
+La configuración del sistema se almacena en un archivo xml que tiene por defecto el nombre de 'Settings.xml'. La ubicación del archivo de configuración se encuentra en la siguiente carpeta del sistema: 
+
+``
+Environment.SpecialFolder.CommonApplicationData
+``
+
 
 | Propiedad  | Descripción |
 | ------------- | ------------- |
