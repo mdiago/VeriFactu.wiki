@@ -95,10 +95,12 @@ System.IO.Path.DirectorySeparatorChar + "VeriFactu";
 Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. Las subcarpetas de datos por defecto son:
 
 * **Inbox**: Para los mensajes xml recibidos de la AEAT.
-* **OutboxPath**: Para los mensajes enviados a la AEAT.
-* **BlockchainPath**: Para los archivos csv de cadena de bloques.
-* **InvoicePath**: Para los registros enviados almacenados individualmente.
-* **LogPath**: Para los mensajes del sistema de logging almacenados en archivos de texto.
+* **Outbox**: Para los mensajes enviados a la AEAT.
+* **Blockchains**: Para los archivos csv de cadena de bloques.
+* **Invoices**: Para los registros enviados almacenados individualmente.
+* **Log**: Para los mensajes del sistema de logging almacenados en archivos de texto.
+
+Respecto a las carpetas Inbox, Outbox, Blockchains e Invoices, los datos se almacenan siguiendo una estructura de subcarpetas Emisor > Año. Se crea una subcarpeta por cada emisor. Dentro de la subcarpeta de cada emisor, se almacenan los datos en subcarpetas por años (el año se extrae de la fecha del cálculo de la huella del registro relacionado con el archivo).
 
 <a name="messages"/>
 
