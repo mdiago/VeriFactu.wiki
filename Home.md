@@ -44,7 +44,10 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 La configuración del sistema se almacena en un archivo xml que tiene por defecto el nombre de 'Settings.xml'. La ubicación del archivo de configuración se encuentra en la siguiente carpeta del sistema: 
 
 ``
-var settingsFolder = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+// Carpeta del sistema dónde se ubica el archivo Settings.xml
+var settingsFolder = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + 
+System.IO.Path.DirectorySeparatorChar + "VeriFactu" ;
+
 ``
 
 
