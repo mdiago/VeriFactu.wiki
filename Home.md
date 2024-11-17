@@ -109,6 +109,33 @@ Respecto a las carpetas Inbox, Outbox, Blockchains e Invoices, los datos se alma
 La capa de negocio de la aplicación utiliza el objeto `Invoice` para representar una factura, sobre la cual podemos realizar distintos tipos de operaciones. La clase `Invoice` contiene la información de una factura relacionada con las especificaciones de Verifactu (vendedor, comprador, número y fecha factura y detalle de bases imponibles, tipos y cuotas).
 Las operaciones de alta y anulación de una factura en Verifactu toman como parámetro de entrada una instancia del objeto `Invoice`. Estas operaciones se representan con los objetos `InvoiceEntry` e `InvoiceCancellation` para los registros de alta y cancelación respectivamente.
 
+```C#
+
+// Creación de una instancia de Invoice
+var invoice = new Invoice("GIT-EJ-0001", new DateTime(2024, 11, 17), "B12959755")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "IRENE SOLUTIONS SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+```
 
 
 ### Alta
