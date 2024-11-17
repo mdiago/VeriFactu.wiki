@@ -140,6 +140,8 @@ var invoice = new Invoice("GIT-EJ-0001", new DateTime(2024, 11, 17), "B12959755"
 
 ### Alta
 
+Para crear y enviar un registro de alta, lo primero que debemos hacer es crear la instancia del objeto `Invoice` a enviar; para realizar el envío creamos una instancia del la clase `InvoiceEntry`, pasándole en el constructor como parámetro de entrada la instancia de `Invoice` a enviar.
+Una vez creada nuestra instancia de `InvoiceEntry` podemos contabilizarla en la cadena de bloques del vendedor y enviarla utilizando el método `Save`.
 
 ### Anulación
 
