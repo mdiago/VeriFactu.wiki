@@ -225,6 +225,14 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceCancellation.Response}");
 
 ## Operaciones cadena de bloques
 
+### Clase Blockchain
+
+### Contabilización de una factura 
+
+### Contabilización de varias facturas
+
+### Eliminación de facturas
+
 <a name="hash"/>
 
 ## Operaciones huella
