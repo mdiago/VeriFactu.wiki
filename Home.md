@@ -202,6 +202,24 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 Para crear y enviar un registro de anulación de un alta previamente envíada, lo primero que debemos hacer es crear la instancia del objeto `Invoice` a enviar; para realizar el envío creamos una instancia del la clase `InvoiceCancellation`, pasándole en el constructor como parámetro de entrada la instancia de `Invoice` cuyo registro de anulación queremos enviar.
 Una vez creada nuestra instancia de `InvoiceCancellation` podemos contabilizarla en la cadena de bloques del vendedor y enviarla utilizando el método `Save`.
 
+```C#
+
+// Creamos una instacia de la clase factura con los datos del documento a anular
+var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814")
+{
+    SellerName = "WEFINZ GANDIA SL",
+};
+
+// Creamos la cancelación de la factura
+var invoiceCancellation = new InvoiceCancellation(invoice);
+
+// Guardamos la cancelación factura
+invoiceCancellation.Save();
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceCancellation.Response}");
+
+```
 
 <a name="blockchain"/>
 
