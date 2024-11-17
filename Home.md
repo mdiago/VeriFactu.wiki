@@ -143,6 +143,61 @@ var invoice = new Invoice("GIT-EJ-0001", new DateTime(2024, 11, 17), "B12959755"
 Para crear y enviar un registro de alta, lo primero que debemos hacer es crear la instancia del objeto `Invoice` a enviar; para realizar el envío creamos una instancia del la clase `InvoiceEntry`, pasándole en el constructor como parámetro de entrada la instancia de `Invoice` a enviar.
 Una vez creada nuestra instancia de `InvoiceEntry` podemos contabilizarla en la cadena de bloques del vendedor y enviarla utilizando el método `Save`.
 
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+```
+
+
 ### Anulación
 
 <a name="blockchain"/>
