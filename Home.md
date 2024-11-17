@@ -106,6 +106,11 @@ Respecto a las carpetas Inbox, Outbox, Blockchains e Invoices, los datos se alma
 
 ## Operaciones envío
 
+La capa de negocio de la aplicación utiliza el objeto `Invoice` para representar una factura, sobre la cual podemos realizar distintos tipos de operaciones. La clase `Invoice` contiene la información de una factura relacionada con las especificaciones de Verifactu (vendedor, comprador, número y fecha factura y detalle de bases imponibles, tipos y cuotas).
+Las operaciones de alta y anulación de una factura en Verifactu toman como parámetro de entrada una instancia del objeto `Invoice`. Estas operaciones se representan con los objetos `InvoiceEntry` e `InvoiceCancellation` para los registros de alta y cancelación respectivamente.
+
+
+
 ### Alta
 
 
