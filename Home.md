@@ -75,6 +75,18 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 | VeriFactuHashAlgorithm| Algoritmo a utilizar para el cálculo de hash. Alfanumérico(2) L12.|
 | VeriFactuHashInputEncoding| Codificación del texto de entrada para el hash. UTF8 según las especificaciones. |
 
+Las propiedades del bloque `SistemaInformatico` de la clase Settings son las siguientes:
+
+| Propiedad  | Descripción |
+| ------------- | ------------- |
+| NombreSistemaInformatico| Nombre dado por el productor al sistema informático de facturación utilizado. Alfanumérico (30). |
+| IdSistemaInformatico| Código ID del sistema informático de facturación utilizado. Alfanumérico(2). |
+| Version| Identificación de la Versión del sistema de facturación utilizado. Alfanumérico(50). |
+| NumeroInstalacion| Número de instalación del sistema informático de facturación (SIF) utilizado. Deberá distinguirlo de otros posibles SIF utilizados para realizar la facturación del obligado a expedir facturas, es decir, de otras posibles instalaciones de SIF pasadas, presentes o futuras utilizadas para realizar la facturación del obligado a expedir facturas, incluso aunque en dichas instalaciones se emplee el mismo SIF de un productor. Alfanumérico(100). |
+| TipoUsoPosibleSoloVerifactu| Especifica si para cumplir el Reglamento el sistema informático de facturación solo puede funcionar exclusivamente como Veri*Factu. Alfanumérico (1) L4: S: Sí / N: No. En el caso de esta biblioteca siempre debe ser 'S'.|
+| TipoUsoPosibleMultiOT| Especifica si el sistema informático de facturación permite llevar independientemente la facturación de varios obligados tributarios (valor "S") o solo de uno (valor "N"). Obligatorio en registros de facturación de alta y de anulación, y opcional en registros de evento.  Alfanumérico (1) L4: S: Sí / N: No. En el caso de esta biblioteca siempre debe ser 'S'. |
+| IndicadorMultiplesOT| Indicador de que el sistema informático, en el momento de la generación de este registro, está soportando la facturación de más de un obligado tributario. Este valor deberá obtenerlo automáticamente el sistema informático a partir del número de obligados tributarios contenidos y/o gestionados en él en ese momento, independientemente de su estado operativo (alta, baja...), no pudiendo obtenerse a partir de otra información ni ser introducido directamente por el usuario del sistema informático ni cambiado por él. El valor "N" significará que el sistema informático solo contiene y/o gestiona un único obligado tributario (de alta o de baja o en cualquier otro estado), que se corresponderá con el obligado a expedir factura de este registro de facturación. En cualquier otro caso, se deberá informar este campo con el valor "S". Obligatorio en registros de facturación de alta y de anulación, y opcional en registros de evento.   |
+
 
 <a name="files"/>
 
