@@ -79,6 +79,8 @@ Las propiedades del bloque `SistemaInformatico` de la clase Settings son las sig
 
 | Propiedad  | Descripción |
 | ------------- | ------------- |
+| NombreRazon| Nombre productor sistema. Alfanumérico (120). |
+| NIF| NIF productor sistema. FormatoNIF(9). |
 | NombreSistemaInformatico| Nombre dado por el productor al sistema informático de facturación utilizado. Alfanumérico (30). |
 | IdSistemaInformatico| Código ID del sistema informático de facturación utilizado. Alfanumérico(2). |
 | Version| Identificación de la Versión del sistema de facturación utilizado. Alfanumérico(50). |
