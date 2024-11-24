@@ -259,6 +259,9 @@ La forma de obtener la instancia de esta clase para un vendedor concreto es medi
 var sellerBlockchain = Blockchain.Get("B12959755");
 
 ```
+
+**Propiedades**
+
 | Propiedad  | Descripción |
 | -------------  | ------------- |
 | BlockchainDataFileName  | Archivo que almacena una porción del Blockchain correspondiente a los movimientos de un mes. |
@@ -276,6 +279,14 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 | PreviousTimeStamp  | Momento de generación del penúltimo eslabón de la cadena. |
 | SellerID  | Identificador del vendedor. Debe utilizarse el identificador fiscal si existe (NIF, VAT Number...). En caso de no existir, se puede utilizar el número DUNS o cualquier otro identificador acordado. |
 
+**Métodos**
+
+| Propiedad  | Descripción |
+| -------------  | ------------- |
+| Add(List< Registro> )  | Añade una lista de elementos a la cadena de bloques. |
+| Add(Registro)  | Añade un elemento a la cadena de bloques. |
+| Delete  | Elimina el último elememto añadido a la cadena. |
+| Get  | Devuelve la instancia correspondiente a la cadena de bloques de un emisor de facturas. |
 
 
 ### Contabilización de una factura 
