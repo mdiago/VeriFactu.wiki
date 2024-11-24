@@ -288,6 +288,88 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 | Delete  | Elimina el último elememto añadido a la cadena. |
 | Get  | Devuelve la instancia correspondiente a la cadena de bloques de un emisor de facturas. |
 
+**Ejemplo inicialización de la cadena de bloques de un vendedor**
+
+```C#
+          
+// Creamos una instacia de la clase factura (primera factura)
+var invoiceFirst = new Invoice("TEST001", new DateTime(2024, 10, 14), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registroFirst = invoiceFirst.GetRegistroAlta();
+
+// Ahora obtenemos el controlador de la cadena de bloques del vendedor
+var blockchain = Blockchain.Get(invoiceFirst.SellerID);
+
+// Añadimos el registro de alta
+blockchain.Add(registroFirst);
+
+// Creamos una instacia de la clase factura (segunda factura)
+var invoiceSecond = new Invoice("TEST002", new DateTime(2024, 10, 14), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registroSecond = invoiceSecond.GetRegistroAlta();
+
+// Añadimos el registro de alta
+blockchain.Add(registroSecond);
+
+Debug.Print($"La huella de la primera factura es: {registroFirst.GetHashOutput()}");
+Debug.Print($"La huella de la segunda factura es: {registroSecond.GetHashOutput()}");
+
+```
+
 
 ### Contabilización de una factura 
 
