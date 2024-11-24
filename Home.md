@@ -373,6 +373,13 @@ Debug.Print($"La huella de la segunda factura es: {registroSecond.GetHashOutput(
 
 ### Contabilización de una factura 
 
+El proceso de contabilización de una factura se realiza mediante el método Save de las clases InvoiceEntry o InvoiceCancellation. Esta proceso realiza las siguientes operaciones:
+
+1. Añade el registro de la factura a la cadena de bloques, lo cual actualiza su fecha de generación y su huella.
+2. Obtiene el xml del registro y lo almacena en la carpeta de almacenamiento de registros establecida en la configuración.
+3. Marca el objeto InvoiceEntry o InvoiceCancellation como contabilizado (Posted = true).
+4. Realiza el envío a la AEAT y procesa la respuesta almacenándola también el el sistema de archivos.
+
 ### Contabilización de varias facturas
 
 ### Eliminación de facturas
