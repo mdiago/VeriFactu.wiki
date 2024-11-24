@@ -252,6 +252,14 @@ Como indicábamos en la sección del sistema de archivos, la información de las
 La clase Blockchain es la encargada de la gestión de la cadena de bloques de un emisor de facturas concreto. Únicamente puede existir una instancia de está clase por vendedor durante la ejecución del programa.
 La forma de obtener la instancia de esta clase para un vendedor concreto es mediante el método Get de la clase:
 
+```C#         
+
+// Obtenemos el controlador de la cadena de bloques del vendedor Irene Solutions SL
+// mediante el método Get, al cual la pasamos el NIF de Irene Solutions SL
+var sellerBlockchain = Blockchain.Get("B12959755");
+
+```
+
 
 
 ### Contabilización de una factura 
