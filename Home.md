@@ -259,6 +259,22 @@ La forma de obtener la instancia de esta clase para un vendedor concreto es medi
 var sellerBlockchain = Blockchain.Get("B12959755");
 
 ```
+| Propiedad  | Descripción |
+| -------------  | ------------- |
+| BlockchainDataFileName  | Archivo que almacena una porción del Blockchain correspondiente a los movimientos de un mes. |
+| BlockchainDataPreviousFileName  | Archivo copia de seguridad que almacena una porción del Blockchain correspondiente a los movimientos de un mes excepto el último movimiento. Es la copia del archivo con el nombre BlockchainDataFileName antes del registro del último movimiento. |
+| BlockchainPath  | Path del directorio de archivado de los datos de la cadena. |
+| BlockchainVarFileName  | Archivo que almacena el valor de las variables en curso de la cadena. |
+| Current  | Último elemento de la cadena. |
+| CurrentID  | Identificador del último eslabón de la cadena. |
+| CurrentTimeStamp  | Momento de generación del último eslabón de la cadena. |
+| Initialized  | Indica si el sistema de cadena de bloques está inicializado. |
+| Key  | Identificador único de la instancia. |
+|   | (Se hereda de SingletonByKey< T> .) |
+| Previous  | Penúltimo elemento de la cadena. |
+| PreviousID  | Identificador del penúltimo eslabón de la cadena. |
+| PreviousTimeStamp  | Momento de generación del penúltimo eslabón de la cadena. |
+| SellerID  | Identificador del vendedor. Debe utilizarse el identificador fiscal si existe (NIF, VAT Number...). En caso de no existir, se puede utilizar el número DUNS o cualquier otro identificador acordado. |
 
 
 
