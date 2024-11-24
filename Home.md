@@ -114,7 +114,8 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 * **Invoices**: Para los registros enviados almacenados individualmente.
 * **Log**: Para los mensajes del sistema de logging almacenados en archivos de texto.
 
-Respecto a las carpetas Inbox, Outbox, Blockchains e Invoices, los datos se almacenan siguiendo una estructura de subcarpetas Emisor > Año. Se crea una subcarpeta por cada emisor. Dentro de la subcarpeta de cada emisor, se almacenan los datos en subcarpetas por años (el año se extrae de la fecha del cálculo de la huella del registro relacionado con el archivo).
+Respecto a las carpetas Inbox, Outbox e Invoices, los datos se almacenan siguiendo una estructura de subcarpetas Emisor > Año. Se crea una subcarpeta por cada emisor. Dentro de la subcarpeta de cada emisor, se almacenan los datos en subcarpetas por años (el año se extrae de la fecha del cálculo de la huella del registro relacionado con el archivo).
+La información en la carpeta Blockchains se almacena en subcarpetas por emisor.
 
 <a name="messages"/>
 
@@ -238,6 +239,13 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceCancellation.Response}");
 <a name="blockchain"/>
 
 ## Operaciones cadena de bloques
+
+Como indicábamos en la sección del sistema de archivos, la información de las cadenas de bloques de almacena en la carpeta Blockchains cuya ruta se encuentra en el archivo de configuración. La información se almacena en formato csv en archivos con la sigueinte momenclatura:
+
+* _{NIF_EMISOR}.csv: Este archivo contiene la información del último eslabón de la cadena. Número de eslabón, fecha y hora de generación, huella, fecha factura, NIF emisor y número factura.
+* {FechaGeneracion:yyyyMM}.csv: Contiene el bloque de la cadena correspondiente al año y mes de fecha generación correspondiente. Por lo tanto, la información de la cadena de bloques completa se obtendrá de la concatenación de todos estos archivos. Número de eslabón, fecha y hora generación, huella, fecha factura, NIF emisor y cadena de entrada utilizada para el cálculo del hash.
+* {FechaGeneracion:yyyyMM}.PREV.csv: Copia de seguridad de la cadena de bloques antes de la inserción del último eslabón.
+
 
 ### Clase Blockchain
 
