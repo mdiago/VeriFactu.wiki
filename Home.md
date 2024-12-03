@@ -411,5 +411,88 @@ Los Endpoints disponibles son:
 
 La clase `ApiClient` del espacio de nombres VeriFactu.Net.Rest encapsula las llamadas al API REST para que se puedan realizar desde el propio software. 
 
-> Es importante antes de utilizar esta clase que hayamos obtenido nuestra `ServiceKey` accediendo a este (enlace)[https://facturae.irenesolutions.com/verifactu/go]. Una vez tengamos nuestra `ServiceKey` debemos guardarla en la configuración editando nuestro archivo Settings.xml o mediante programación.
+> Es importante antes de utilizar esta clase que hayamos obtenido nuestra `ServiceKey` accediendo a este [enlace](https://facturae.irenesolutions.com/verifactu/go). Una vez tengamos nuestra `ServiceKey` debemos guardarla en la configuración editando nuestro archivo Settings.xml o mediante programación.
+
+```C#
+
+// Guardar ServiceKey
+Settings.Current.Api.ServiceKey = "My_ServiceKey";
+Settings.Save();
+
+```
+
+### Envío de un registro de alta mediante el API REST
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 1000,
+            TaxAmount = 40m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0) 
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+} 
+else 
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}    
+
+
+```
+
+### Envío de un registro de anulación mediante el API REST
+
+```C#
+
+
+
+```
+
+### Obtención del código QR mediante el API REST
+
+```C#
+
+
+
+```
+
+### Consulta de los emisores de factura mediante el API REST
+
+```C#
+
+
+
+```
 
