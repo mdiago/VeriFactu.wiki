@@ -556,7 +556,21 @@ else
 
 ```C#
 
+dynamic result = ApiClient.GetSellers();
 
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    foreach (var seller in result.Return)
+        Debug.Print($"{seller.SellerID}: {seller.CompanyName}");
+
+}
 
 ```
 
