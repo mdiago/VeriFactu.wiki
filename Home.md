@@ -241,7 +241,10 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceCancellation.Response}");
 
 ## Operaciones cadena de bloques
 
-Como indicábamos en la sección del sistema de archivos, la información de las cadenas de bloques de almacena en la carpeta Blockchains cuya ruta se encuentra en el archivo de configuración. La información se almacena en formato csv en archivos con la sigueinte momenclatura:
+> [!CAUTION]
+> Por lo general la biblioteca se encarga de realizar las operaciones en la cadena de bloques por nosotros. Es importante señalar que el contenido del presente apartado no es necesario para el uso normal de la biblioteca, y que esta redactado con la finalidad de documentar en profundidad del funcionamiento de la misma. Si no es un usuario avanzado no realice modificaciones sobre las cadenas de bloques o de lo contrario podría romper el encadenamiento.
+
+Como indicábamos en la sección del sistema de archivos, la información de las cadenas de bloques de almacena en la carpeta Blockchains cuya ruta se encuentra en el archivo de configuración. La información se almacena en formato csv en archivos con la siguiente nomenclatura:
 
 * _{NIF_EMISOR}.csv: Este archivo contiene la información del último eslabón de la cadena. Número de eslabón, fecha y hora de generación, huella, fecha factura, NIF emisor y número factura.
 * {FechaGeneracion:yyyyMM}.csv: Contiene el bloque de la cadena correspondiente al año y mes de fecha generación correspondiente. Por lo tanto, la información de la cadena de bloques completa se obtendrá de la concatenación de todos estos archivos. Número de eslabón, fecha y hora generación, huella, fecha factura, NIF emisor y cadena de entrada utilizada para el cálculo del hash entre corchetes.
@@ -383,12 +386,62 @@ El proceso de contabilización de una factura se realiza mediante el método Sav
 
 ### Contabilización de varias facturas
 
+Este mecanismo se utiliza en las colas diseñadas para la gestión de flujo.
+
 ### Eliminación de facturas
 
 <a name="hash"/>
 
 ## Operaciones huella
 <a name="qr"/>
+
+## Generalmente no deberemos preocuparnos por la gestión de la cadena de bloques, ya que el programa se encarga de realizar las operaciones necesarias. Si queremos realizar el cálculo del valor del has para un registro de alta o anulación determinado, lo podemos hacer del siguiente modo:
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GITHUB-EJ-003", new DateTime(2024, 11, 4), "B72877814")
+{
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registro = invoice.GetRegistroAlta();
+
+// El registro no ha sido envíado, pero forzamos el valor de
+// FechaHoraHusoGenRegistro para que coincida con el últomo envío a la AEAT
+var fechaHoraHusoGenRegistro = new DateTime(2024, 11, 4, 12, 36, 39); //2024-01-01T19:20:30+01:00 en España peninsula
+registro.FechaHoraHusoGenRegistro = XmlParser.GetXmlDateTimeIso8601(fechaHoraHusoGenRegistro);
+
+// Establecemos el valor del encadenamiento anterior
+registro.Encadenamiento = new Encadenamiento() 
+{ 
+    RegistroAnterior = new RegistroAnterior() 
+    { 
+        Huella = "8C8DCEFB120522E0C71BC19902F44D5334FF6C98E74F0E3AC1D1E5A30C2EA836" 
+    } 
+};
+
+// Obtenemos el valor de la huella
+var hash = registro.GetHashOutput(); // 4EECCE4DD48C0539665385D61D451BA921B7160CA6FEF46CD3C2E2BC5C778E14
+
+```
+
 
 ## Operaciones código QR
 
