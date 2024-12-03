@@ -390,6 +390,8 @@ Este mecanismo se utiliza en las colas diseñadas para la gestión de flujo.
 
 ### Eliminación de facturas
 
+Tanto los registros de alta como los de cancelación tienen la consideración de facturas para la biblioteca. Cuando un registro de alta es erróneo y ha sido transmitido a la AEAT, debemos realizar el envío de cancelación del mismo, lo cual no supone "eliminar" el registro de la cadena de bloques. En caso de que necesitara realizar una operación de este tipo, póngase en contacto con nosotros support@irenesolutions.com, para que podamos examinar el caso en profundidad en busca de la solución.
+
 <a name="hash"/>
 
 ## Operaciones huella
