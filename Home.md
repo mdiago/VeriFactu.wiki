@@ -476,6 +476,36 @@ else
 
 ```C#
 
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL"               
+};
+
+dynamic result = ApiClient.Delete(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento anulado con CSV: {csv}");
+    else
+        Debug.Print($"El envío de anulación no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+
 
 
 ```
