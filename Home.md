@@ -397,7 +397,7 @@ Tanto los registros de alta como los de cancelación tienen la consideración de
 ## Operaciones huella
 <a name="qr"/>
 
-## Generalmente no deberemos preocuparnos por la gestión de la cadena de bloques, ya que el programa se encarga de realizar las operaciones necesarias. Si queremos realizar el cálculo del valor del has para un registro de alta o anulación determinado, lo podemos hacer del siguiente modo:
+Generalmente no deberemos preocuparnos por la gestión de la cadena de bloques, ya que el programa se encarga de realizar las operaciones necesarias. Si queremos realizar el cálculo del valor del hash para un registro de alta o anulación determinado, lo podemos hacer del siguiente modo:
 
 ```C#
 // Creamos una instacia de la clase factura
