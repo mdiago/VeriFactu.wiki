@@ -447,6 +447,87 @@ var hash = registro.GetHashOutput(); // 4EECCE4DD48C0539665385D61D451BA921B7160C
 
 ## Operaciones código QR
 
+### 1. Obtención de la «URL» de cotejo o remisión de información de la factura contenida en el código «QR»
+
+En este ejemplo obtendremos la url para el servicio de validación de una factura envíada al entorno de pruebas de la AEAT.
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GITHUB-EJ-004", new DateTime(2024, 11, 4), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registro = invoice.GetRegistroAlta();
+
+// Obtenemos la url
+var urlValidacion = registro.GetUrlValidate(); //https://prewww2.aeat.es/wlpl/TIKE-CONT/ValidarQR?nif=B72877814&numserie=GITHUB-EJ-004&fecha=04-11-2024&importe=131.4
+
+```
+
+### 2. Obtención de Bitmap con el QR con la URL de cotejo o remisión de información de la factura
+
+En este ejemplo obtendremos la imágen del QR de la url para el servicio de validación de una factura envíada previamente al entorno de pruebas de la AEAT:
+
+![image](https://github.com/user-attachments/assets/bc0e7562-4f20-4acc-a17d-95434f7e8ab1)
+
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GITHUB-EJ-004", new DateTime(2024, 11, 4), "B72877814")
+{
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registro = invoice.GetRegistroAlta();
+
+// Obtenemos la imágen del QR
+var bmQr = registro.GetValidateQr();
+
+File.WriteAllBytes(@"C:\Users\usuario\Downloads\ValidateQrSampe.bmp", bmQr);
+
+```
+
+
 <a name="fc"/>
 
 ## Control de flujo
