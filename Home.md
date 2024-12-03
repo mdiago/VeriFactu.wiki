@@ -35,7 +35,8 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [Operaciones cadena de bloques](#blockchain)  
 [Operaciones huella](#hash)  
 [Operaciones código QR](#qr)  
-[Control de flujo](#fc)  
+[Control de flujo](#fc) 
+[API REST](#api)  
  
 <a name="config"/>
 
@@ -394,4 +395,21 @@ El proceso de contabilización de una factura se realiza mediante el método Sav
 <a name="fc"/>
 
 ## Control de flujo
+
+<a name="api"/>
+
+## API REST
+
+La funcionalidad de la biblioteca Verifactu está disponible en línea mediante un API REST. El uso del API REST elimina la necesidad de preocuparse de los certificados digitales, del almacenamiento de las cadenas de bloques y de los documentos xml; Ya que todas estas funciones se realizan en la nube.
+Los Endpoints disponibles son:
+
+1. Envío registros alta: https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create 
+2. Envío registro anulación: https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Cancel
+3. Generación de código QR: https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetQrCode
+4. Consulta de emisores: https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetSellers
+5. Consulta de envíos realizados: https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetFilteredList
+
+La clase `ApiClient` del espacio de nombres VeriFactu.Net.Rest encapsula las llamadas al API REST para que se puedan realizar desde el propio software. 
+
+> Es importante antes de utilizar esta clase que hayamos obtenido nuestra `ServiceKey` accediendo a este (enlace)[https://facturae.irenesolutions.com/verifactu/go]. Una vez tengamos nuestra `ServiceKey` debemos guardarla en la configuración editando nuestro archivo Settings.xml o mediante programación.
 
