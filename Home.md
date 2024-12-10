@@ -975,3 +975,41 @@ else
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+
+### Factura recargo de equivalencia
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TS08-001-022", new DateTime(2024, 10, 14), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "VENTA A COMERCIO MINORISTA",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RecEquivPeqEmp,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210m,
+            TaxRateSurcharge = 5.2m, // Tipo recargo equivalencia
+            TaxAmountSurcharge = 52m // Cuota recargo equivalencia
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+
+```
