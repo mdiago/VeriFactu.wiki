@@ -1013,3 +1013,74 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 
 ```
+
+### Factura rectificativa
+
+Enviamos una factura normal y luego su rectificación
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-0076", new DateTime(2024, 12, 4), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 200,
+            TaxAmount = 42
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+   
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+// Creamos una instacia de la clase factura para la factura rectificativa
+var invoiceRectif = new Invoice("GIT-AB-0076", new DateTime(2024, 12, 10), "B72877814")
+{
+    InvoiceType = TipoFactura.R1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "ABONO ERROR PRECIO FACTURA GIT-EJ-0065",
+    TaxItems = new List<TaxItem>() 
+    {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = -100,
+            TaxAmount = -21
+        }
+    },
+    RectificationItems = new List<RectificationItem>() 
+    { 
+        new RectificationItem()
+        { 
+            InvoiceID = "GIT-EJ-0076",
+            InvoiceDate = new DateTime(2024, 12, 4)
+        }
+    }
+};
+
+// Creamos la entrada de la factura rectificativa
+var invoiceEntryRectif = new InvoiceEntry(invoiceRectif);
+          
+// Guardamos la factura rectificativa envíandola a la AEAT
+invoiceEntryRectif.Save();
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryRectif.Response}");
+
+```
