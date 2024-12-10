@@ -921,7 +921,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ### Factura simplificada
 
-La factura simplificada es el TIPO 2, y no es necesario informar datos del comprador.
+La factura simplificada es el TIPO F2, y no es necesario informar datos del comprador.
 
 ```C#
 
