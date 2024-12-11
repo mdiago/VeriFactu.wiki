@@ -43,7 +43,9 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [Ejemplos altas](#sampentr) 
 
 * [Factura normal régimen general](#sampentrgral) 
-
+* [Factura simplificada](#sampentrsimp)
+* [Factura recargo de equivalencia](#sampentrrec)
+* [Factura rectificativa](#sampentrrect)
  
 <a name="config"/>
 
@@ -926,6 +928,7 @@ else
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+<a name="sampentrsimp"/>
 
 ### Factura simplificada
 
@@ -984,6 +987,8 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
 
+<a name="sampentrrec"/>
+
 ### Factura recargo de equivalencia
 
 ```C#
@@ -1021,6 +1026,8 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 
 ```
+
+<a name="sampentrrect"/>
 
 ### Factura rectificativa
 
