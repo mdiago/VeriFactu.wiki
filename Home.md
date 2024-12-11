@@ -868,7 +868,9 @@ else
 <a name="sampentr"/>
 
 ## Ejemplos altas
+
 <a name="sampentrgral"/>
+
 ### Factura normal régimen general
 
 ```C#
