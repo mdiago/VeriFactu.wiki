@@ -38,7 +38,8 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [Operaciones código QR](#qr)  
 [Control de flujo](#fc) 
 
-[API REST](#api)  
+[API REST](#api)
+  
 [Ejemplos altas](#sampentr) 
  
 <a name="config"/>
