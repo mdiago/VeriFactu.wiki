@@ -867,6 +867,146 @@ else
 
 ```
 
+### Ejemplo factura simplificada API REST
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("FEJ060", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F2,
+    SellerName = "WEFINZ GANDIA SL",
+    Text = "PRESTACION SERVICIOS CLIENTES VARIOS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+```
+
+### Ejemplo factura recargo equivalencia API REST
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("FEJ062", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS CLIENTES VARIOS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210,
+            TaxRateSurcharge = 5.2m,
+            TaxAmountSurcharge = 52
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+
+```
+
+### Ejemplo factura rectificativa API REST
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("FEJAB065", new DateTime(2024, 11, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.R1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS CLIENTES VARIOS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = -100,
+            TaxAmount = -21,
+        }
+    },
+    RectificationItems = new List<RectificationItem>() 
+    { 
+        new RectificationItem()
+        { 
+            InvoiceID = "FEJ062",
+            InvoiceDate = new DateTime(2024, 11, 15)
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+
+```
+
 <a name="sampentr"/>
 
 ## Ejemplos altas
