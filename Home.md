@@ -46,6 +46,7 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 * [Factura simplificada](#sampentrsimp)
 * [Factura recargo de equivalencia](#sampentrrec)
 * [Factura rectificativa](#sampentrrect)
+* [Factura a la Administración con IVA diferido](#sampentradmondif)
  
 <a name="config"/>
 
@@ -1237,5 +1238,45 @@ invoiceEntryRectif.Save();
 
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryRectif.Response}");
+
+```
+
+<a name="sampentradmondif"/>
+
+### Factura a la Administración con IVA diferido
+
+Este tipo de facturas se emiten a organismos públicos y es obligatorio informar de la fecha de operación.
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TS08-001-081", new DateTime(2024, 10, 10), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "P1203200I",
+    BuyerName = "AYUNTAMIENTO DE BURRIANA",
+    Text = "CONSTRUCCION NUEVAS OFICINAS",
+    OperationDate = new DateTime(2024, 12, 10), // Fecha operación obligatoria
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.ObraPteDevengoAdmonPublica,
+            TaxType = CalificacionOperacion.S1,
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210m,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
