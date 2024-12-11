@@ -1008,6 +1008,55 @@ else
 
 ```
 
+### Factura a la Administración con IVA diferido API REST
+
+Este tipo de facturas se emiten a organismos públicos y es obligatorio informar de la fecha de operación.
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TS08-001-086", new DateTime(2024, 12, 11), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "P1203200I",
+    BuyerName = "AYUNTAMIENTO DE BURRIANA",
+    Text = "CONSTRUCCION NUEVAS OFICINAS",
+    OperationDate = new DateTime(2024, 11, 11), // Fecha operación obligatoria
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.ObraPteDevengoAdmonPublica,
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+
+```
+
 <a name="sampentr"/>
 
 ## Ejemplos altas
