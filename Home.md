@@ -41,6 +41,9 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 [API REST](#api)
   
 [Ejemplos altas](#sampentr) 
+
+* [Factura normal régimen general](#sampentrgral) 
+
  
 <a name="config"/>
 
@@ -865,7 +868,7 @@ else
 <a name="sampentr"/>
 
 ## Ejemplos altas
-
+<a name="sampentrgral"/>
 ### Factura normal régimen general
 
 ```C#
