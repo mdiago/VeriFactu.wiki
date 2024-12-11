@@ -1376,12 +1376,14 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 ```C#
 
 // Creamos una instacia de la clase factura
-var invoice = new Invoice("TS08-001-093", new DateTime(2024, 10, 14), "B72877814")
+var invoice = new Invoice("TS08-001-095", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
     SellerName = "WEFINZ GANDIA SL",
-    BuyerID = "B44531218",
-    BuyerName = "WEFINZ SOLUTIONS SL",
+    BuyerID = "123456789",
+    BuyerName = "CLIENTE EXTRANJERO SERVICIOS INFORMATICOS",
+    BuyerIDType = IDType.PASAPORTE,
+    BuyerCountryID = "US",
     Text = "CLIENTE EXTRANJERO SERVICIOS INFORMATICOS",
     TaxItems = new List<TaxItem>() {
         new TaxItem()
@@ -1401,6 +1403,5 @@ invoiceEntry.Save();
 
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
-
 
 ```
