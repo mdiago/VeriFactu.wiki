@@ -1300,7 +1300,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryRectif.Response}");
 
 Este tipo de facturas se emiten a organismos públicos y es obligatorio informar de la fecha de operación.
 
-```C#
+```csharp 
 
 // Creamos una instacia de la clase factura
 var invoice = new Invoice("TS08-001-081", new DateTime(2024, 10, 10), "B72877814")
@@ -1444,7 +1444,7 @@ Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente C
 
 Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu:
 
-```
+```vbnet 
     Dim invoice As New VeriFactu.VfInvoice ' Factura
     Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
     
