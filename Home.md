@@ -49,6 +49,8 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 * [Factura a la Administración con IVA diferido](#sampentradmondif)
 * [Factura operación No Sujeta artículo 7, 14, otros.](#sampentrnsart714)
 * [Factura operación No Sujeta por Reglas de localización.](#sampentrnsloc)
+
+[Interoperabilidad COM](#comiterop) 
  
 <a name="config"/>
 
@@ -1405,3 +1407,110 @@ invoiceEntry.Save();
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+ 
+<a name="comiterop"/>
+
+## Interoperabilidad COM
+
+Podemos hacer uso de la Interoperabilidad COM con objeto de utilizar la funcionalidad de Verifactu en Visual Basic 6, php, Microsoft Excel, Ms Office con VBA...
+Si compilamos el proyecto `VeriFactu.Com.Interop.csproj` para la plataforma de destino que necesitemos, podremos hacer uso de la Iteroperabilidad COM de Microsoft para utilizar las funcionalidades de Verifactu.
+En el ejemplo siguiente vamos a ver como utilizar la librería dll generada en Excel, haciendo uso de VBA (Visual Basic para Aplicaciones).
+
+### Determinación de la plataforma de destino
+
+Si abrimos la aplicación Excel, en el menú de la izquierda en la parte de abajo encontraremos el item 'Cuenta':
+
+![image](https://github.com/user-attachments/assets/0e0f1fe6-0653-49b8-8273-3123571d5bd9)
+
+Al pulsar 'Cuenta' encontraremos un panel dónde está la opción de 'Acerca de Excel':
+
+![image](https://github.com/user-attachments/assets/d6af51b4-af91-42e3-a360-0060fcc57760)
+
+En este punto encontraremos si tenemos la versión de 32 bits o de 64 bits:
+
+![image](https://github.com/user-attachments/assets/a1cd93ac-55f0-4cd2-a1e9-569631348926)
+
+En el ejemplo tenemos 32 bits:
+
+![image](https://github.com/user-attachments/assets/d0fb4067-a285-4f57-8645-5639d2b04bec)
+
+Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de destino:
+
+![image](https://github.com/user-attachments/assets/f9fac4ec-b2ab-4527-a733-4527a2b85d89)
+
+Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente COM desde VBA añadiendo la correspondiente referencia:
+
+![image](https://github.com/user-attachments/assets/40b2e1fc-c3f8-40f8-9b42-5e175637113e)
+
+Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu:
+
+```
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceID = "FR-VB-003"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "B44531218"
+        .BuyerName = "WEFINZ SOLUTIONS SL"
+        .Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE"
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxBase = 1000
+        .TaxRate = 21
+        .TaxAmount = 210
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+    
+    Dim urlValidate As String
+    urlValidate = invoice.GetUrlValidate ' Obtiene la url de validación de la factura
+    
+    Debug.Print urlValidate ' Muestra la url de validación
+    
+    Dim xmlRegistroAlta As String
+    xmlRegistroAlta = invoice.GetRegistroAlta ' Obtiene el xml de alta de la factura
+    
+    Debug.Print xmlRegistroAlta ' Muestra el xml de alta
+    
+    Dim xmlRegistroAnulacion As String
+    xmlRegistroAnulacion = invoice.GetRegistroAnulacion ' Obtiene el xml de anulación de la factura
+
+    Debug.Print xmlRegistroAnulacion ' Muestra el xml de anulación
+    
+    ' Guarda la imágen del QR de validación en la ruta indicada
+    invoice.GetValidateQr "C:\qr.bmp"
+    
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+    
+    ' Resultado de la operación de anulación a la AEAT
+    Dim anulacionResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set anulacionResult = invoice.Delete
+    
+    ' Muestra el resultado del envío
+    Debug.Print anulacionResult.ResultCode
+    Debug.Print anulacionResult.ResultMessage
+    Debug.Print anulacionResult.CSV
+
+
+```
+
+
+
