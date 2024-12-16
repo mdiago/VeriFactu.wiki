@@ -1441,9 +1441,9 @@ Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de de
 Puede descargar la librería según sus necesidades:
 * [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x86)
 * [VerifactuLib x64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x64)
-* [VerifactuLib x86](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20ARM64)
+* [VerifactuLib x86](https://github.com/mdiago/VeriFactu/blob/dc5f2f105679474a5b4fd4c004dba230ab079462/Interop/VerifactuLibs/VerifactuLib%20x86/VerifactuLib.dll)
 
-Descargue el archivo dll de la plataforma que necesite tendrá que registrarla mediante el programa RegAsm.exe que se encuentra en la carpeta de su Net Framework:
+Descargue el archivo dll de la plataforma que necesite tendrá que registrarla mediante el programa RegAsm.exe que se encuentra en la carpeta de su Net Framework (ejecutando la ventana de comandos como administrador):
 
 ```
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\regasm.exe "C:\Program Files (x86)\Irene Solutions SL\VerifactuLib\VeriFactu.dll" /register /codebase /tlb
