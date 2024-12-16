@@ -1438,11 +1438,15 @@ Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de de
 
 ![image](https://github.com/user-attachments/assets/f9fac4ec-b2ab-4527-a733-4527a2b85d89)
 
-Puede descargar los paquetes de instalación y registro también:
-* [32 bits](https://github.com/mdiago/VeriFactu/blob/f6c0389fbd84945eda973d260f1c7d1b8c70c850/Interop/install32.zip)
-* [64 bits](https://github.com/mdiago/VeriFactu/blob/f6c0389fbd84945eda973d260f1c7d1b8c70c850/Interop/install64.zip)
+Puede descargar la librería según sus necesidades:
+* [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x86)
+* [VerifactuLib x64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x64)
+* [VerifactuLib x86](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20ARM64)
+Descargue el archivo dll de la plataforma que necesite tendrá que registrarla mediante el programa RegAsm.exe que se encuentra en la carpeta de su Net Framework:
 
-Descargue el archivo zip de la plataforma que necesite, extraiga los archivos y ejecute el archivo setup.exe. La dll para COM se instalará y registrara lista para su utilización.
+```
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\regasm.exe "C:\Program Files (x86)\Irene Solutions SL\VerifactuLib\VeriFactu.dll" /register /codebase /tlb
+```
 
 Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente COM desde VBA añadiendo la correspondiente referencia:
 
