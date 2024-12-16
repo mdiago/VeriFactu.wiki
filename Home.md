@@ -1438,6 +1438,9 @@ Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de de
 
 ![image](https://github.com/user-attachments/assets/f9fac4ec-b2ab-4527-a733-4527a2b85d89)
 
+Puede descargar los paquetes de instalación y registro también:
+* [32 bits](https://github.com/mdiago/VeriFactu/blob/f6c0389fbd84945eda973d260f1c7d1b8c70c850/Interop/install32.zip)
+
 Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente COM desde VBA añadiendo la correspondiente referencia:
 
 ![image](https://github.com/user-attachments/assets/40b2e1fc-c3f8-40f8-9b42-5e175637113e)
