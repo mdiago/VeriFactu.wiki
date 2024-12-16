@@ -1451,7 +1451,7 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\regasm.exe "C:\Program Files (x86)
 
 Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente COM desde VBA añadiendo la correspondiente referencia:
 
-![image](https://github.com/user-attachments/assets/40b2e1fc-c3f8-40f8-9b42-5e175637113e)
+![image](https://github.com/user-attachments/assets/cd95d46d-c2ee-4b3c-9c0c-de9f9b43509a)
 
 Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu:
 
