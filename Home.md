@@ -1439,9 +1439,9 @@ Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de de
 ![image](https://github.com/user-attachments/assets/f9fac4ec-b2ab-4527-a733-4527a2b85d89)
 
 Puede descargar la librería según sus necesidades:
-* [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/blob/85115db6df6a78cc0b3ba282c402ba4c042ea4d1/Interop/VerifactuLibs/VerifactuLib%20ARM64/Verifactu.dll)
-* [VerifactuLib x64](https://github.com/mdiago/VeriFactu/blob/85115db6df6a78cc0b3ba282c402ba4c042ea4d1/Interop/VerifactuLibs/VerifactuLib%20x64/Verifactu.dll)
-* [VerifactuLib x86](https://github.com/mdiago/VeriFactu/blob/85115db6df6a78cc0b3ba282c402ba4c042ea4d1/Interop/VerifactuLibs/VerifactuLib%20x86/Verifactu.dll)
+* [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/blob/main/Interop/VerifactuLibs/VerifactuLib%20ARM64/Verifactu.dll)
+* [VerifactuLib x64](https://github.com/mdiago/VeriFactu/blob/main/Interop/VerifactuLibs/VerifactuLib%20x64/Verifactu.dll)
+* [VerifactuLib x86](https://github.com/mdiago/VeriFactu/blob/main/Interop/VerifactuLibs/VerifactuLib%20x86/Verifactu.dll)
 
 Descargue el archivo dll de la plataforma que necesite. Tendrá que registrarla mediante el programa RegAsm.exe que se encuentra en la carpeta de su Net Framework (ejecutando la ventana de comandos como administrador):
 
