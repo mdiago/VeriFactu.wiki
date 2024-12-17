@@ -1439,7 +1439,7 @@ Entonces necesitamos utilizar la biblioteca compilada para esta plataforma de de
 ![image](https://github.com/user-attachments/assets/f9fac4ec-b2ab-4527-a733-4527a2b85d89)
 
 Puede descargar la librería según sus necesidades:
-* [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x86)
+* [VerifactuLib ARM64](https://github.com/mdiago/VeriFactu/blob/3ca8f08983c349cb6530cc3088aa701b4511a1ab/Interop/VerifactuLibs/VerifactuLib%20ARM64/VerifactuLib.dll)
 * [VerifactuLib x64](https://github.com/mdiago/VeriFactu/tree/eb8a28fe94a47b1aec93ae62b81430b1eb724820/Interop/VerifactuLibs/VerifactuLib%20x64)
 * [VerifactuLib x86](https://github.com/mdiago/VeriFactu/blob/dc5f2f105679474a5b4fd4c004dba230ab079462/Interop/VerifactuLibs/VerifactuLib%20x86/VerifactuLib.dll)
 
