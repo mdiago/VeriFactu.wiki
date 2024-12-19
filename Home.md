@@ -18,7 +18,7 @@ Por lo tanto **no se trata de una especificación más de factura electrónica**
 6. Importe total.
 7. Fecha, hora y huso horario de generación del registro.
 
-Así como respecto al orden de generación de los documentos. Esto se consigue mediante la aplicación de la tecnología Blockchain, encadenando los registros de facturación unos con otros. Esto se consigue incorporando en la huella de un registro de facturación la huella del anterior registro y así sucesivamente. 
+Así como respecto al orden de generación de los documentos. Esto se consigue mediante la aplicación de la tecnología Blockchain, encadenando los registros de facturación unos con otros; Incorporando en la huella de un registro de facturación la huella del anterior registro y así sucesivamente. 
 
 Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
 
