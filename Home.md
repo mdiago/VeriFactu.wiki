@@ -300,7 +300,7 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 
 **Métodos**
 
-| Propiedad  | Descripción |
+| Método  | Descripción |
 | -------------  | ------------- |
 | Add(List\<Registro\> )  | Añade una lista de elementos a la cadena de bloques. |
 | Add(Registro)  | Añade un elemento a la cadena de bloques. |
