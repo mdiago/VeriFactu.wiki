@@ -302,7 +302,7 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 
 | Propiedad  | Descripción |
 | -------------  | ------------- |
-| Add(List< Registro> )  | Añade una lista de elementos a la cadena de bloques. |
+| Add(List\<Registro\> )  | Añade una lista de elementos a la cadena de bloques. |
 | Add(Registro)  | Añade un elemento a la cadena de bloques. |
 | Delete  | Elimina el último elememto añadido a la cadena. |
 | Get  | Devuelve la instancia correspondiente a la cadena de bloques de un emisor de facturas. |
