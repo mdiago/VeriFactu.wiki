@@ -292,8 +292,7 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 | CurrentID  | Identificador del último eslabón de la cadena. |
 | CurrentTimeStamp  | Momento de generación del último eslabón de la cadena. |
 | Initialized  | Indica si el sistema de cadena de bloques está inicializado. |
-| Key  | Identificador único de la instancia. |
-|   | (Se hereda de SingletonByKey< T> .) |
+| Key  | Identificador único de la instancia. Se hereda de SingletonByKey<T>.|
 | Previous  | Penúltimo elemento de la cadena. |
 | PreviousID  | Identificador del penúltimo eslabón de la cadena. |
 | PreviousTimeStamp  | Momento de generación del penúltimo eslabón de la cadena. |
