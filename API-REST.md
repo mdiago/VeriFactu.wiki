@@ -1,6 +1,6 @@
 # Ejemplos de llamadas al API REST
 
-##J ava
+## Java
 
 ### Ejemplo llamada generación código QR
 
