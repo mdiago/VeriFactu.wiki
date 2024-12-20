@@ -93,7 +93,7 @@ Código para Deserializar JSON en un Objeto Dinámico
 
 Aquí tienes un ejemplo de cómo deserializar el JSON recibido en un objeto dinámico utilizando ObjectMapper de Jackson:
 
-```
+```java
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
