@@ -1,10 +1,10 @@
-# Ejemplos de llamadas al API REST
+#Ejemplos de llamadas al API REST
 
-## Java
+##Java
 
-### Ejemplo llamada generación código QR
+###Ejemplo llamada generación código QR
 
-```
+```java
 
 import java.net.URI;
 import java.net.http.HttpClient;
