@@ -1,8 +1,8 @@
-#Ejemplos de llamadas al API REST
+# Ejemplos de llamadas al API REST
 
-##Java
+##J ava
 
-###Ejemplo llamada generación código QR
+### Ejemplo llamada generación código QR
 
 ```java
 
