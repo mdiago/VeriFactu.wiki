@@ -1,12 +1,16 @@
 # VeriFactu Wiki
 
-La finalidad de esta biblioteca es la generación, conservación y envío de registros relacionados con la emisión de facturas a la AEAT mediante un sistema  VERI * FACTU.
+Esta biblioteca tiene como objetivo facilitar la generación, conservación y envío de registros de facturación a la AEAT, cumpliendo con los requisitos del sistema VERI*FACTU.
 
-En primer lugar y a raíz de ciertas consultas que hemos recibido por parte de los usuarios, intentaremos aclarar de manera sencilla en qué consiste VERI*FACTU. 
+VERI*FACTU es un sistema diseñado para combatir el fraude fiscal, centrado específicamente en la gestión del IVA/IGIC. 
 
 Se trata de un sistema cuya finalidad es combatir el fraude fiscal, y por lo tanto en eso se basan sus especificaciones. Concretamente, se circunscribe al ámbito del IVA / IGIC. 
 
-VERI*FACTU no es un sistema de facturación electrónica como EDIFACT o Facturae. No contiene información de retenciones de ningún tipo (retenciones a cuenta del IRPF, retenciones de ejecución de obra...), no contiene información de vencimientos, no contiene datos a nivel de línea sobre los bienes y servicios facturados (únicamente una descripción genérica a nivel de cabecera), no contiene información de pedido de venta, ni de compra...
+VERI*FACTU **no** es un sistema de facturación electrónica, como EDIFACT o Facturae. Tampoco incluye:
+- Información sobre retenciones (IRPF, obras, etc.).
+- Detalles de vencimientos.
+- Datos a nivel de línea sobre bienes y servicios facturados.
+- Información sobre pedidos de venta o de compra.
 
 Por lo tanto **no se trata de una especificación más de factura electrónica**. Se trata de un detalle de líneas que recogen las distintas bases imponibles, tipos y cuotas tributarias, las cuales deben ser comunicadas en tiempo real a la AEAT, el cual es inalterable respecto a los siguientes datos:
 
@@ -18,7 +22,7 @@ Por lo tanto **no se trata de una especificación más de factura electrónica**
 6. Importe total.
 7. Fecha, hora y huso horario de generación del registro.
 
-Así como respecto al orden de generación de los documentos. Esto se consigue mediante la aplicación de la tecnología Blockchain, encadenando los registros de facturación unos con otros; Incorporando en la huella de un registro de facturación la huella del anterior registro y así sucesivamente. 
+Así como respecto al orden de generación de los documentos. VERI*FACTU utiliza tecnología Blockchain para garantizar la inalterabilidad de los registros. Cada registro incluye la huella del anterior, creando una cadena segura e ininterrumpida de datos. 
 
 Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
 
@@ -30,8 +34,17 @@ Si es un empresario no acogido al SII que utiliza un sistema informático para l
 
 Respecto a los **plazos de adopción** los desarrolladores tenemos hasta el **29 de julio de 2025** para adaptar nuestros sistemas. En cuanto a los empresarios están aún por confirmar, pero en principio empresas a partir del **1 de enero de 2026** y autónomos a partir del **1 de julio de 2026**.
 
+**Plazos de adopción:**
+- **Desarrolladores:** hasta el **29 de julio de 2025**.
+- **Empresarios (en principio):**  
+  - Empresas: a partir del **1 de enero de 2026**.  
+  - Autónomos: a partir del **1 de julio de 2026**.
+
+
 ## Tabla de contenidos
-  
+
+A continuación, se detallan los apartados principales de esta documentación:
+
 [Configuración](#config)  
 [Sistema de archivos](#files)  
 [Operaciones envío](#messages)  
