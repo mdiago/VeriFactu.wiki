@@ -64,6 +64,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura a la Administración con IVA diferido](#sampentradmondif)
 * [Factura operación No Sujeta artículo 7, 14, otros.](#sampentrnsart714)
 * [Factura operación No Sujeta por Reglas de localización.](#sampentrnsloc)
+* [Factura exenta articulo 20 LIVA.](#sampentrex20)
 
 [Interoperabilidad COM](#comiterop) 
  
@@ -1421,6 +1422,61 @@ invoiceEntry.Save();
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+<a name="sampentrex20"/>
+
+### Factura exenta articulo 20 LIVA
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-0002", new DateTime(2024, 12, 11), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "C# PROGRAMMING COURSE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxException = CausaExencion.E1,
+            TaxBase = 200,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+
+
+```
+
+
  
 <a name="comiterop"/>
 
