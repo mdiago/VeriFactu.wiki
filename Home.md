@@ -66,6 +66,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura operación No Sujeta por Reglas de localización.](#sampentrnsloc)
 * [Factura exenta articulo 20 LIVA.](#sampentrex20)
 * [Factura a cliente con VAT number de la UE](#sampentrtxidue)
+* [Factura a cliente con pasaporte como identificador](#sampentrtxidpassport)
 
 [Interoperabilidad COM](#comiterop) 
  
@@ -1526,6 +1527,62 @@ else
 
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+```
+
+<a name="sampentrtxidpassport"/>
+
+### Factura a cliente con pasaporte como identificador
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-00002", new DateTime(2025, 1, 9), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "P4366918",
+    BuyerName = "ESTIVE SOTANO MENGANO",
+    BuyerIDType = IDType.PASAPORTE,
+    BuyerCountryID = "US",
+    Text = "SERVICIOS INFORMATICOS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
 
 ```
  
