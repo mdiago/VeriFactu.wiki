@@ -64,6 +64,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura a la Administración con IVA diferido](#sampentradmondif)
 * [Factura operación No Sujeta artículo 7, 14, otros.](#sampentrnsart714)
 * [Factura operación No Sujeta por Reglas de localización.](#sampentrnsloc)
+* [Factura con Suplidos.](#sampentrnssuplidos)
 * [Factura exenta articulo 20 LIVA.](#sampentrex20)
 * [Factura a cliente con VAT number de la UE](#sampentrtxidue)
 * [Factura a cliente con pasaporte como identificador](#sampentrtxidpassport)
@@ -1425,6 +1426,51 @@ invoiceEntry.Save();
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+
+<a name="sampentrnssuplidos"/>
+
+### Factura con Suplidos
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TS08-001-095", new DateTime(2025, 1, 16), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B12959755",
+    BuyerName = "IRENE SOLUTIONS SL",
+    Text = "FACTURA CON SUPLIDOS",
+    TaxItems = new List<TaxItem>() 
+    {
+        // Línea sujeta tipo IVA normal
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 650,
+            TaxAmount = 136.50m
+        },
+        // Línea de suplidos
+        new TaxItem()
+        {
+            Tax = Impuesto.OTROS,
+            TaxType = CalificacionOperacion.N1,
+            TaxBase = 100,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+```
+
 <a name="sampentrex20"/>
 
 ### Factura exenta articulo 20 LIVA
