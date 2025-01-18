@@ -1733,7 +1733,7 @@ Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente C
 
 ![image](https://github.com/user-attachments/assets/cd95d46d-c2ee-4b3c-9c0c-de9f9b43509a)
 
-Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu:
+Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu. En el código siguiente ilustra la utilización de distintas funciones de la bibliotec:
 
 ```vbnet 
     Dim invoice As New VeriFactu.VfInvoice ' Factura
@@ -1790,9 +1790,11 @@ Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu:
     Debug.Print altaResult.CSV
     
     ' Resultado de la operación de anulación a la AEAT
+    ' Esta prueba anula el alta anterior de la factura !!!
     Dim anulacionResult As VeriFactu.VfInvoiceResult
     
-    ' Envía el registro de alta de la factura
+    ' Envía el registro de anulación de la factura
+    ' Esta prueba anula el alta anterior de la factura !!!
     Set anulacionResult = invoice.Delete
     
     ' Muestra el resultado del envío
