@@ -69,6 +69,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura a cliente con VAT number de la UE](#sampentrtxidue)
 * [Factura a cliente con pasaporte como identificador](#sampentrtxidpassport)
 * [Factura a cliente otro documento probatorio como identificador](#sampentrtxidother)
+* [Factura IGIC Canarias](#sampentrigic)
 
 [Interoperabilidad COM](#comiterop) 
  
@@ -1654,6 +1655,61 @@ var invoice = new Invoice("GIT-EJ25-00004", new DateTime(2025, 1, 9), "B72877814
             TaxRate = 21,
             TaxBase = 100,
             TaxAmount = 21
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+```
+
+<a name="sampentrigic"/>
+
+### Factura IGIC Canarias
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-0095", new DateTime(2024, 12, 4), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            Tax = Impuesto.IGIC,
+            TaxRate = 7,
+            TaxBase = 100,
+            TaxAmount = 7
         }
     }
 };
