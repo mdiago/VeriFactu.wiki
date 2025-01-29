@@ -727,12 +727,13 @@ Una aproximación para resolver este tipo de situaciones es la de utilizar un ar
 
 En el ejemplo siguiente se muestra como se guardan distintos archivos de configuración, y como se establece el uso de uno u otro en la aplicación. Cada vez que se realiza un envío a la AEAT, se carga el certificado establecido en la configuración en ese momento, de modo que cambiando de archivo de configuración podemos (entre otras cosas) cambiar el certificado con el que se va a realizar el envío.
 
+### C#
 ```C#
 
 // Trabajos con varios obligados tributarios (OT) utilizando distintos certificados:
 // Para trabajar con un certificado digital para distintos tributarios necesitaremos
 // disponer de un archivo de configuración distinto para cada uno.
-// Posteriomente, en el entorno de ejecución, le diremos a la aplicación con qué
+// Posteriormente, en el entorno de ejecución, le diremos a la aplicación con qué
 // archivo de configuración queremos trabajar.
 
 // IMPORTANTE !!!!!
@@ -765,6 +766,48 @@ Settings.SetConfigFileName("B12959755.xml");
 Settings.SetConfigFileName("B44531218.xml");
 
 ```
+
+### VB
+```VB
+
+' Trabajos con varios obligados tributarios (OT) utilizando distintos certificados
+' Para trabajar con un certificado digital para distintos tributarios necesitaremos
+' disponer de un archivo de configuración distinto para cada uno.
+' Posteriormente, en el entorno de ejecución, le diremos a la aplicación con qué
+' archivo de configuración queremos trabajar.
+
+' IMPORTANTE !!!!!
+' La cola de envíos debe estar vacía antes de cambiar de OT si se van a utilizar
+' distintos certificados o configuraciónes del sistema diferentes.
+
+If (InvoiceQueue.ActiveInvoiceQueue.Count > 0) Then
+    Exit Sub ' Si la cola no está vacía cancelamos
+End If
+
+' En el ejemplo vamos a crear dos archivos de configuración distintos para dos 
+' obligados tributarios B12959755 IRENE SOLUTIONS SL y B44531218 WEFINZ SOLUTIONS SL
+
+' 1. Creamos los archivos de configuración, incluyendo en cada uno el certificado
+' correspondiente al OT
+
+Settings.SetConfigFileName("B12959755.xml") ' Establecemos el nombre del archivo de configuración
+Settings.Current.CertificatePath = @"C:\Certificado_B12959755.pfx"
+Settings.Current.CertificatePassword = "password certificado 1"
+Settings.Save() ' Guardamos el archivo de configuraciíon 1
+
+Settings.SetConfigFileName("B44531218.xml") ' Establecemos el nombre del archivo de configuración
+Settings.Current.CertificatePath = @"C:\Certificado_B44531218.p12"
+Settings.Current.CertificatePassword = "password certificado 2"
+Settings.Save(); ' Guardamos el archivo de configuraciíon 2
+
+' Cuando queramos trabajar con la configuración 1
+Settings.SetConfigFileName("B12959755.xml")
+
+' Cuando queramos trabajar con la configuración 2
+Settings.SetConfigFileName("B44531218.xml")
+
+```
+
 
 <a name="api"/>
 
