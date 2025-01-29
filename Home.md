@@ -74,6 +74,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura IGIC Canarias](#sampentrigic)
 
 [Interoperabilidad COM](#comiterop) 
+
+[Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
  
 <a name="config"/>
 
@@ -1885,7 +1887,7 @@ Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente C
 
 ![image](https://github.com/user-attachments/assets/cd95d46d-c2ee-4b3c-9c0c-de9f9b43509a)
 
-Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu. En el código siguiente ilustra la utilización de distintas funciones de la bibliotec:
+Después de este trabajo, ya podemos utilizar la funcionalidades de Verifactu. En el código siguiente ilustra la utilización de distintas funciones de la biblioteca:
 
 ```vbnet 
     Dim invoice As New VeriFactu.VfInvoice ' Factura
@@ -1976,5 +1978,57 @@ Ejemplo de trabajo con las funciones de configuración
     ' Guardo la configuración
     settings.Save
 
+
+```
+
+<a name="resend"/>
+
+## Reenvío de una factura no enviada por fallo en las comunicaciones
+
+Siempre puedes reintentar el envío, en caso de que exista el registro la AEAT te devolverá el mensaje "Registro de facturación duplicado."
+
+En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta correspondiente a una factura ya enviada:
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-00110", new DateTime(2025, 1, 25), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Mensaje correspondiente a la factura
+var message = new InvoiceActionMessage(invoice);
+
+// Path del archivo xml del registro de alta correspondiente a la factura
+var path = message.InvoiceFilePath;
+
+// Envíamos otra vez el fichero
+var response = InvoiceActionMessage.SendXmlBytes(File.ReadAllBytes(path));
+
+// Obtenemos la respuesta
+var envelopeResponse = Envelope.FromXml(response);
+var respuesta = (envelopeResponse.Body.Registro as VeriFactu.Xml.Factu.Respuesta.RespuestaRegFactuSistemaFacturacion);
+
+// Vemos que la AEAT responde que se trata de un registro duplicado
+Debug.Print($"La respuesta de la AEAT al intento de reenvío es:\n{respuesta.RespuestaLinea[0].CodigoErrorRegistro}-{respuesta.RespuestaLinea[0].DescripcionErrorRegistro}");
 
 ```
