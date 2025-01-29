@@ -51,7 +51,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Operaciones cadena de bloques](#blockchain)  
 [Operaciones huella](#hash)  
 [Operaciones código QR](#qr)  
-[Control de flujo](#fc) 
+[Control de flujo](#fc)
+
 [Trabajo con diferentes certificados por OT o configuraciones distintas](#st) 
 
 [API REST](#api)
