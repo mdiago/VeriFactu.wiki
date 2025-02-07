@@ -76,6 +76,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Interoperabilidad COM](#comiterop) 
 
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
+
+[Subsanación de registros de facturación enviados](#checkerror)
  
 <a name="config"/>
 
@@ -2127,3 +2129,65 @@ var respuesta = (envelopeResponse.Body.Registro as VeriFactu.Xml.Factu.Respuesta
 Debug.Print($"La respuesta de la AEAT al intento de reenvío es:\n{respuesta.RespuestaLinea[0].CodigoErrorRegistro}-{respuesta.RespuestaLinea[0].DescripcionErrorRegistro}");
 
 ```
+<a name="checkerror"/>
+
+## Subsanación de registros de facturación enviados
+
+Si tras realizar un envío, detectamos un error, debemos realizar un envío de subsanación. Este envío supondrá la inclusión de un nuevo eslabón en la cadena de bloques, encadenado con el registro inmediatamente anterior.
+Los envíos de subsanación únicamente se realizarán según establece la AEAT "siempre y cuando no se trate de una causa que exija la emisión de una factura rectificativa (u otro mecanismo contemplado en el Reglamento de Facturación) ni se anule la factura, se deberá generar un nuevo registro (“de subsanación”)".
+
+Según las especificaciones de la AEAT podemos tener dos situaciones distintas:
+
+* **Alta de subsanación:** Registro de facturación que ha sido enviado y con estado “Aceptado” o “AceptadoConErrores”. 
+
+![image](https://github.com/user-attachments/assets/0f7c5846-8762-4f7f-aee9-4b663317c4a0)
+
+```C#
+
+var invoiceEntryKo = new InvoiceEntry(invoiceKo);
+
+var registroAlta = invoiceEntryKo.Registro as RegistroAlta;
+
+// Establecemos los valores en arreglo a la documentación de la AEAT
+registroAlta.Subsanacion = "S";
+
+// Ahora podemos ejecutar el envío inmediato con el método Save
+invoiceEntryKo.Save();
+
+// O podemos enviar al envío asíncrono de la cola de envíos (control de flujo)
+InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
+
+
+```
+
+* **Alta por rechazo:** Registro de facturación que ha sido enviado rechazado y por tanto no existe en la AEAT.
+
+![image](https://github.com/user-attachments/assets/8a5c30a3-e7f1-46a9-8ef5-a448b0e9052e)
+
+```C#
+
+var invoiceEntryKo = new InvoiceEntry(invoiceKo);
+
+var registroAlta = invoiceEntryKo.Registro as RegistroAlta;
+
+// Establecemos los valores en arreglo a la documentación de la AEAT
+registroAlta.Subsanacion = "S";
+registroAlta.RechazoPrevio = RechazoPrevio.X;
+registroAlta.RechazoPrevioSpecified = true;
+
+// Ahora podemos ejecutar el envío inmediato con el método Save
+invoiceEntryKo.Save();
+
+// O podemos enviar al envío asíncrono de la cola de envíos (control de flujo)
+InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
+
+```
+
+
+|--------|---------|
+|**Alta de subsanación:**|Subsanacion='S'|
+|**Alta por rechazo:**|RechazoPrevio='X' y Subsanacion='S'|
+
+
+
+ 
