@@ -716,6 +716,101 @@ if (InvoiceQueue.ActiveInvoiceQueue.Count == 0)
 
 ```
 
+### Tratamiento de los envíos realizados
+
+En el control de flujo, el envío de los documentos se realiza de forma asíncrona, por lo que es necesario disponer de un mecanismo que nos permita tratar el resultado de un envío cuando este haya finalizado. Esta labor la podemos realizar asignando un valor a la propiedad estática `InvoiceQueue.SentFinished`; se trata de un delegado que nos permite asignar un procedimiento para el tratamiento del resultado de los envíos realizados. 
+En el siguiente ejemplo vamos a asignar un procedimiento que hemos creado para tratar los resultados de los envíos, y posteriormente añadiremos dos facturas a la cola de envíos. Una vez se hayan enviado, veremos como nuestra función trata los resultados:
+
+```C#
+
+        /// <summary>
+        /// Este procedimiento se utiliza pra recoger el resultado del envío de la cola
+        /// una vez finalizado el envío y tratar el resultado.
+        /// </summary>
+        /// <param name="invoiceActionList">Lista de acciones de factura.</param>
+        private void CheckInvoices(List<InvoiceAction> invoiceActionList) 
+        {
+
+            foreach (var invoiceAction in invoiceActionList) 
+                Debug.Print($"Fectura {invoiceAction} envíada con resultado: {invoiceAction.Status}.");
+        
+        }
+
+        /// <summary>
+        /// Envía dos facturas a la cola de envío, una correcta y otra incorrecta.
+        /// </summary>
+        private void EjFlowControlWithCheckInvoices()
+        {
+
+            // En este ejemplo añadimos a la cola una factura que dará error en el envío y otra correcta.
+
+            // Activo el log
+            Settings.Current.LoggingEnabled = true;
+
+            var testId = "21";
+
+            // Deshabilito la validación de NIF en linea con la AEAT
+            Settings.Current.SkipNifAeatValidation = true;
+            // Deshabilito la validación de NIFs intracomunitarios
+            Settings.Current.SkipViesVatNumberValidation = true;
+
+            // Añadimos manejador del evento SentFinished
+            InvoiceQueue.SentFinished = CheckInvoices;
+
+            // Creamos una instacia de la clase factura INCORRECTA
+            var invoiceKo = new Invoice($"TEST{testId}001-KO".PadLeft(8, '0'), new DateTime(2025, 2, 4), "B75484220")
+            {
+                InvoiceType = TipoFactura.F1,
+                SellerName = "WEFINZ CASTELLON SL",
+                BuyerID = "19006851L",
+                BuyerName = "WEFINZ SOLUTIONS SL",
+                Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+                TaxItems = new List<TaxItem>() {
+                    new TaxItem()
+                    {
+                        TaxScheme = ClaveRegimen.RegimenGeneral,
+                        TaxType = CalificacionOperacion.S1,
+                        TaxRate = 21,
+                        TaxBase = 1000,
+                        TaxAmount = 210
+                    }
+                }
+            };
+
+            var invoiceEntryKo = new InvoiceEntry(invoiceKo);
+
+            InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo); // Añadimos factura INCORRECTA
+
+            // Creamos una instacia de la clase factura CORRECTA
+            var invoiceOk = new Invoice($"TEST{testId}002-OK".PadLeft(8, '0'), new DateTime(2025, 2, 4), "B75484220")
+            {
+                InvoiceType = TipoFactura.F1,
+                SellerName = "WEFINZ CASTELLON SL",
+                BuyerID = "B44531218",
+                BuyerName = "WEFINZ SOLUTIONS SL",
+                Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+                TaxItems = new List<TaxItem>() {
+                        new TaxItem()
+                        {
+                            TaxScheme = ClaveRegimen.RegimenGeneral,
+                            TaxType = CalificacionOperacion.S1,
+                            TaxRate = 21,
+                            TaxBase = 1000,
+                            TaxAmount = 210
+                        }
+                    }
+            };
+
+            var invoiceEntryOk = new InvoiceEntry(invoiceOk);
+
+            InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryOk); // Añadimos factura CORRECTA
+
+        }
+
+
+```
+El procedimiento `CheckInvoices` se ocupa de tratar los resultados de los envíos. El procedimiento `EjFlowControlWithCheckInvoices` añade dos facturas a la cola para su envío.
+
 <a name="st"/>
 
 ## Trabajo con diferentes certificados por OT o configuraciones distintas
