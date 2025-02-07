@@ -2183,7 +2183,7 @@ InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
 
 ```
 
-
+|Tipo|Valores|
 |--------|---------|
 |**Alta de subsanación:**|Subsanacion='S'|
 |**Alta por rechazo:**|RechazoPrevio='X' y Subsanacion='S'|
