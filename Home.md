@@ -718,7 +718,7 @@ if (InvoiceQueue.ActiveInvoiceQueue.Count == 0)
 
 ```
 
-### Tratamiento de los envíos realizados
+###  Tratamiento de los resultados en los envíos mediante la cola de control de flujo
 
 En el control de flujo, el envío de los documentos se realiza de forma asíncrona, por lo que es necesario disponer de un mecanismo que nos permita tratar el resultado de un envío cuando este haya finalizado. Esta labor la podemos realizar asignando un valor a la propiedad estática `InvoiceQueue.SentFinished`; se trata de un delegado que nos permite asignar un procedimiento para el tratamiento del resultado de los envíos realizados. 
 En el siguiente ejemplo vamos a asignar un procedimiento que hemos creado para tratar los resultados de los envíos, y posteriormente añadiremos dos facturas a la cola de envíos. Una vez se hayan enviado, veremos como nuestra función trata los resultados:
