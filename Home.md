@@ -78,6 +78,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
 [Subsanación de registros de facturación enviados](#checkerror)
+
+[Consulta de datos AEAT](#queries)
  
 <a name="config"/>
 
@@ -2187,6 +2189,28 @@ InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
 |--------|---------|
 |**Alta de subsanación:**|Subsanacion='S'|
 |**Alta por rechazo:**|RechazoPrevio='X' y Subsanacion='S'|
+
+
+
+<a name="queries"/>
+
+## Consulta de datos AEAT
+
+```C#
+
+var invoiceQuery = new InvoiceQuery("B12959755", "IRENE SOLUTIONS SL");
+
+// Consulta facturas emitidas
+var salesResponse = invoiceQuery.GetSales("2025", "01");
+
+// Consulta facturas recibidas
+var puchasesResponse = invoiceQuery.GetPurchases("2025", "02");
+
+// Lista de objetos Invoice a partir de la respuesta AEAT facturas emitidas
+var salesInvoices = InvoiceQuery.GetInvoices(salesResponse);
+
+// Lista de objetos Invoice a partir de la respuesta AEAT facturas recibidas
+var puchasesInvoices = InvoiceQuery.GetInvoices(puchasesResponse);
 
 
 
