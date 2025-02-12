@@ -111,7 +111,7 @@ Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas li
 | LoggingEnabled| Indica si está activado el log de mensajes del sistema. |
 | LogPath| Ruta al directorio que actuará almacenamiento del registro de mensajes del sistema.  |
 | OutboxPath| Ruta al directorio que actuará como bandeja de salida. En este directorio se almacenará una copia de cualquier envío realizado a la AEAT mediante el VERI * FACTU.  |
-| SistemaInformatico| Datos del sistema informático. |
+| SistemaInformatico| Datos del sistema informático. :bangbang: Los valores por defecto son los de la biblioteca, pero hay que tener en cuenta que deben figurar los datos del **componente principal de facturación**|
 | SkipNifAeatValidation| Indica si salta la validación en línea de NIF con la AEAT. |
 | SkipViesVatNumberValidation| Indica si salta la validación en línea de en el censo VIES de los VAT numbers intracomunitarios. |
 | VeriFactuEndPointPrefix| EndPoint del web service de la AEAT para envío registros alta y anulación. |
