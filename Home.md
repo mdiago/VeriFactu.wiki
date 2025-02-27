@@ -72,6 +72,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura a cliente con pasaporte como identificador](#sampentrtxidpassport)
 * [Factura a cliente otro documento probatorio como identificador](#sampentrtxidother)
 * [Factura IGIC Canarias](#sampentrigic)
+* [Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)](#sampentrrebu)
 
 [Interoperabilidad COM](#comiterop) 
 
@@ -1941,6 +1942,61 @@ else
 
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+
+```
+
+<a name="sampentrrebu"/>
+
+### Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-00809", new DateTime(2025, 2, 27), "B12959755")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "IRENE SOLUTIONS SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "VENTA SMARTPHONE REACONDICIONADO",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.Rebu,
+            TaxBase = 1000m,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+}
+
 
 
 ```
