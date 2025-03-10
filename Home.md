@@ -86,7 +86,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 ## Configuración
 
-El acceso a la parametrización del sistema se realiza mediante la propiedad estática `Settings.Current`, podemos acceder y establecer las mismas en tiempo de programación, o podemos guardarlas en el disco y editarlas desde el archivo de configuración cuando el software no se esté ejecutando. Para guardar la configuración en el disco debemos utilizar el método estático `Save` de la calase `Settings`:
+El acceso a la parametrización del sistema se realiza mediante la propiedad estática `Settings.Current`, podemos acceder y establecer sus valores en tiempo de ejecución, o podemos guardarlo en el disco y editarlas desde el archivo de configuración cuando el software no se esté ejecutando. Para guardar la configuración en el disco debemos utilizar el método estático `Save` de la calase `Settings`:
 
 ```C#
 
