@@ -964,12 +964,16 @@ var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 4,
             TaxBase = 1000,
             TaxAmount = 40m
         },
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 1000,
             TaxAmount = 210
@@ -1049,12 +1053,16 @@ var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 4,
             TaxBase = 1000,
             TaxAmount = 40m
         },
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 1000,
             TaxAmount = 210
@@ -1115,6 +1123,8 @@ var invoice = new Invoice("FEJ060", new DateTime(2024, 11, 15), "B72877814")
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 1000,
             TaxAmount = 210
@@ -1158,6 +1168,8 @@ var invoice = new Invoice("FEJ062", new DateTime(2024, 11, 15), "B72877814")
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RecEquivPeqEmp,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 1000,
             TaxAmount = 210,
@@ -1204,6 +1216,8 @@ var invoice = new Invoice("FEJAB065", new DateTime(2024, 11, 15), "B72877814")
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = -100,
             TaxAmount = -21,
@@ -1261,6 +1275,7 @@ var invoice = new Invoice("TS08-001-086", new DateTime(2024, 12, 11), "B72877814
         new TaxItem()
         {
             TaxScheme = ClaveRegimen.ObraPteDevengoAdmonPublica,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 1000,
             TaxAmount = 210
@@ -1311,12 +1326,16 @@ var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814"
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 4,
             TaxBase = 10,
             TaxAmount = 0.4m
         },
         new TaxItem()
         {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.S1,
             TaxRate = 21,
             TaxBase = 100,
             TaxAmount = 21
