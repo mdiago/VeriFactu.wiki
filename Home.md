@@ -1263,14 +1263,14 @@ Este tipo de facturas se emiten a organismos públicos y es obligatorio informar
 ```C#
 
 // Creamos una instacia de la clase factura
-var invoice = new Invoice("TS08-001-086", new DateTime(2024, 12, 11), "B72877814")
+var invoice = new Invoice("TS08-001-086", new DateTime(2025, 03, 12), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
     SellerName = "WEFINZ GANDIA SL",
     BuyerID = "P1203200I",
     BuyerName = "AYUNTAMIENTO DE BURRIANA",
     Text = "CONSTRUCCION NUEVAS OFICINAS",
-    OperationDate = new DateTime(2024, 11, 11), // Fecha operación obligatoria
+    OperationDate = new DateTime(2025, 03, 15), // Fecha operación obligatoria
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
@@ -1302,7 +1302,6 @@ else
         Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
 
 }
-
 
 ```
 
