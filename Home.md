@@ -6,6 +6,8 @@ VERI*FACTU es un sistema diseñado para combatir el fraude fiscal, centrado espe
 
 Se trata de un sistema cuya finalidad es combatir el fraude fiscal, y por lo tanto en eso se basan sus especificaciones. Concretamente, se circunscribe al ámbito del IVA / IGIC. 
 
+### ¿ Qué es VERI*FACTU ?
+
 VERI*FACTU **no** es un sistema de facturación electrónica, como EDIFACT o Facturae. Tampoco incluye:
 - Información sobre retenciones (IRPF, obras, etc.).
 - Detalles de vencimientos.
