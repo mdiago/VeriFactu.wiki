@@ -2320,19 +2320,68 @@ Según las especificaciones de la AEAT podemos tener dos situaciones distintas:
 
 ```C#
 
-var invoiceEntryKo = new InvoiceEntry(invoiceKo);
+////////////////////////////////////////////////////////////////////
+//// 1. Envíamos una factura con la descripción operación errónea //
+////////////////////////////////////////////////////////////////////            
 
-var registroAlta = invoiceEntryKo.Registro as RegistroAlta;
+// Creamos una instacia de la clase factura
+var invoiceErr = new Invoice("GIT-EJ-0028351", new DateTime(2025, 03, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "DESCRIPCION ERRONEA",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 200,
+            TaxAmount = 42
+        }
+    }
+};
 
-// Establecemos los valores en arreglo a la documentación de la AEAT
-registroAlta.Subsanacion = "S";
+// Creamos la entrada de la factura
+var invoiceEntryErr = new InvoiceEntry(invoiceErr);
 
-// Ahora podemos ejecutar el envío inmediato con el método Save
-invoiceEntryKo.Save();
+// Guardamos la factura
+invoiceEntryErr.Save();
 
-// O podemos enviar al envío asíncrono de la cola de envíos (control de flujo)
-InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
+// Consultamos el estado
+Debug.Print($"1. Factura con descipción errónea envíada con CSV:\n{invoiceEntryErr.CSV}");
 
+
+//////////////////////////////////////////////////////////////////
+// 2. Envíamos registro de subsanación                          //           
+//////////////////////////////////////////////////////////////////
+
+
+var invoiceOk = new Invoice("GIT-EJ-0028351", new DateTime(2025, 03, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "DESCRIPCION CORRECTA",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 200,
+            TaxAmount = 42
+        }
+    }
+};
+
+// Creamos la subsanación de la factura
+var invoiceFix = new InvoiceFix(invoiceOk);
+
+// Guardamos la subsanación
+invoiceFix.Save();
+
+// Consultamos el estado
+Debug.Print($"1. Factura con descipción errónea envíada con CSV:\n{invoiceFix.CSV}");
 
 ```
 
