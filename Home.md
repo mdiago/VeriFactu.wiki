@@ -2271,44 +2271,16 @@ En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta co
 ```C#
 
 // Creamos una instacia de la clase factura
-var invoice = new Invoice("GIT-EJ25-00110", new DateTime(2025, 1, 25), "B72877814")
-{
-    InvoiceType = TipoFactura.F1,
-    SellerName = "WEFINZ GANDIA SL",
-    BuyerID = "B44531218",
-    BuyerName = "WEFINZ SOLUTIONS SL",
-    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
-    TaxItems = new List<TaxItem>() {
-        new TaxItem()
-        {
-            TaxRate = 4,
-            TaxBase = 10,
-            TaxAmount = 0.4m
-        },
-        new TaxItem()
-        {
-            TaxRate = 21,
-            TaxBase = 100,
-            TaxAmount = 21
-        }
-    }
-};
+var invoice = new Invoice("GIT-EJ-0028399", new DateTime(2025, 02, 17), "B72877814");
 
-// Mensaje correspondiente a la factura
-var message = new InvoiceActionMessage(invoice);
+// Creamos el reenvío de la factura
+var invoiceRetrySend = new InvoiceRetrySend(invoice);
 
-// Path del archivo xml del registro de alta correspondiente a la factura
-var path = message.InvoiceFilePath;
+// Envío sincrono sin control de flujo
+invoiceRetrySend.Save();
 
-// Envíamos otra vez el fichero
-var response = InvoiceActionMessage.SendXmlBytes(File.ReadAllBytes(path));
-
-// Obtenemos la respuesta
-var envelopeResponse = Envelope.FromXml(response);
-var respuesta = (envelopeResponse.Body.Registro as VeriFactu.Xml.Factu.Respuesta.RespuestaRegFactuSistemaFacturacion);
-
-// Vemos que la AEAT responde que se trata de un registro duplicado
-Debug.Print($"La respuesta de la AEAT al intento de reenvío es:\n{respuesta.RespuestaLinea[0].CodigoErrorRegistro}-{respuesta.RespuestaLinea[0].DescripcionErrorRegistro}");
+// Envío asíncrono con control de flujo
+// InvoiceQueue.ActiveInvoiceQueue.Add(invoiceRetrySend); 
 
 ```
 <a name="checkerror"/>
