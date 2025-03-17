@@ -1621,6 +1621,12 @@ registroAlta.ImporteRectificacion = new ImporteRectificacion()
 
 registroAlta.TipoRectificativa = TipoRectificativa.S;
 
+// Tras modificar directamente el registro de alta es necesario volver a validar
+var errors = invoiceEntryRectif.GetBusErrors();
+
+if (errors.Count > 0)
+    throw new Exception($"Errores en la validación de la factura rectificativa: {string.Join(", ", errors)}");
+
 // Guardamos la factura rectificativa envíandola a la AEAT
 invoiceEntryRectif.Save();
 
