@@ -84,6 +84,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Subsanación de registros de facturación enviados](#checkerror)
 
 [Consulta de datos AEAT](#queries)
+
+[Paso a producción del sistema](#reset)
  
 <a name="config"/>
 
@@ -2413,6 +2415,36 @@ var salesInvoices = InvoiceQuery.GetInvoices(salesResponse);
 // Lista de objetos Invoice a partir de la respuesta AEAT facturas recibidas
 var puchasesInvoices = InvoiceQuery.GetInvoices(puchasesResponse);
 
+```
+<a name="reset"/>
 
+## Paso a producción del sistema
+
+Para reiniciar el sistema en el momento del paso a producción tenemos que realizar las siguientes tareas:
+
+1. Cambiar en la configuración a los endpoints de producción
+2. Eliminar todos los archivos de pruebas del sistema
+
+## Ejemplo de reinicio del sistema
+
+```C#
+// Cambio configuración a los endpoints de producción
+Settings.Current.VeriFactuEndPointPrefix = VeriFactuEndPointPrefixes.Prod;
+Settings.Current.VeriFactuEndPointValidatePrefix = VeriFactuEndPointPrefixes.ProdValidate;
+
+// Guardo los cambios
+Settings.Save();
+
+// Hago un reset del sistema eliminando los envios,
+// respuestas, logs y cadenas de bloques de pruebas:
+// Blockchains, Inbox, Invoices, Log, Outbox.
+
+Directory.Delete(Settings.Current.BlockchainPath, true);
+Directory.Delete(Settings.Current.InboxPath, true);
+Directory.Delete(Settings.Current.InvoicePath, true);
+Directory.Delete(Settings.Current.LogPath, true);
+Directory.Delete(Settings.Current.OutboxPath, true);
+
+```
 
  
