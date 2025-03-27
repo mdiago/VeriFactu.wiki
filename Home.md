@@ -70,7 +70,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura operación No Sujeta artículo 7, 14, otros.](#sampentrnsart714)
 * [Factura operación No Sujeta por Reglas de localización.](#sampentrnsloc)
 * [Factura con Suplidos.](#sampentrnssuplidos)
-* [Factura exenta articulo 20 LIVA.](#sampentrex20)
+* [Factura exenta articulo 20 LIVA (Exenciones en operaciones interiores).](#sampentrex20)
+* [Factura exenta articulo 25 LIVA (Entrega intracomunitaria).](#sampentrex25)
 * [Factura a cliente con VAT number de la UE](#sampentrtxidue)
 * [Factura a cliente con pasaporte como identificador](#sampentrtxidpassport)
 * [Factura a cliente otro documento probatorio como identificador](#sampentrtxidother)
@@ -1798,7 +1799,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 <a name="sampentrex20"/>
 
-### Factura exenta articulo 20 LIVA
+### Factura exenta articulo 20 LIVA (Exenciones en operaciones interiores)
 
 ```C#
 
@@ -1847,6 +1848,59 @@ else
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+<a name="sampentrex25"/>
+
+### actura exenta articulo 25 LIVA (Entrega intracomunitaria)
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-001180", new DateTime(2025, 2, 7), "B12959755")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "IRENE SOLUTIONS SL",
+    BuyerID = "IE3668997OH",
+    BuyerName = "GOOGLE CLOUD EMEA LIMITED",
+    BuyerCountryID = "IE",
+    BuyerIDType = IDType.NIF_IVA,
+    Text = "ENTREGA INTRACOMUNITARIA: COMPONENTES HARWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxException = CausaExencion.E5,
+            TaxBase = 200,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+```
+
 <a name="sampentrtxidue"/>
 
 ### Factura a cliente con VAT number de la UE
