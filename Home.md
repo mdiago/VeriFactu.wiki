@@ -1850,7 +1850,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 ```
 <a name="sampentrex25"/>
 
-### actura exenta articulo 25 LIVA (Entrega intracomunitaria)
+### Factura exenta articulo 25 LIVA (Entrega intracomunitaria)
 
 ```C#
 // Creamos una instacia de la clase factura
