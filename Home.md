@@ -1862,7 +1862,7 @@ var invoice = new Invoice("GIT-EJ25-001180", new DateTime(2025, 2, 7), "B1295975
     BuyerName = "GOOGLE CLOUD EMEA LIMITED",
     BuyerCountryID = "IE",
     BuyerIDType = IDType.NIF_IVA,
-    Text = "ENTREGA INTRACOMUNITARIA: COMPONENTES HARWARE",
+    Text = "ENTREGA INTRACOMUNITARIA: COMPONENTES HARDWARE",
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
