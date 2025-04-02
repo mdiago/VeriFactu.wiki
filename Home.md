@@ -38,7 +38,7 @@ Respecto a los **plazos de adopción** los desarrolladores tenemos hasta el **29
 
 **Plazos de adopción:**
 - **Desarrolladores:** hasta el **29 de julio de 2025**.
-- **Empresarios (en principio):**  
+- **[Empresarios (Definitivo)](https://www.boe.es/boe/dias/2025/04/02/pdfs/BOE-A-2025-6600.pdf) :**  
   - Empresas: a partir del **1 de enero de 2026**.  
   - Autónomos: a partir del **1 de julio de 2026**.
 
