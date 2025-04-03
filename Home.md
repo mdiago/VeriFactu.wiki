@@ -1045,6 +1045,51 @@ else
 
 ```
 
+### Envío de un registro de **subsanación** mediante el API REST
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-TEST20250403-003", new DateTime(2025, 1, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxRate = 21,
+            TaxBase = 2000,
+            TaxAmount = 420
+        }
+    }
+};
+
+dynamic result = ApiClient.CreateFix(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+```
+
 ### Obtención del código QR mediante el API REST
 
 ```C#
