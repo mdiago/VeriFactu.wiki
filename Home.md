@@ -26,7 +26,7 @@ Por lo tanto **no se trata de una especificación más de factura electrónica**
 
 Así como respecto al orden de generación de los documentos. VERI*FACTU utiliza tecnología Blockchain para garantizar la inalterabilidad de los registros. Cada registro incluye la huella del anterior, creando una cadena segura e ininterrumpida de datos. 
 
-Esta se trata de la segunda aplicación de esta tecnología a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
+Esta se trata de la segunda aplicación de esta tecnología en España a nivel tributario, tras el proyecto Batuz iniciado en el ámbito foral del País Vasco hace ya un tiempo.
 
 ***No todo el mundo está obligado a utilizar el sistema definido en esta nueva normativa:***
 
