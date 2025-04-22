@@ -2552,7 +2552,7 @@ Directory.Delete(Settings.Current.OutboxPath, true);
 
 ## Utilidades para sistemas NO VERI*FACTU - Firma Xades registros
 
-Aunque la biblioteca VeriFactu ha sido diseñada para el funcionamiento exclusivo como sistema VERI*FACTU, hemos incorporado la funcionalidad de firma Xades para los registros, con objeto de que los usuarios que quieran extender su uso a NO VERI*FACTU.
+Aunque la biblioteca VeriFactu ha sido diseñada para el funcionamiento exclusivo como sistema VERI*FACTU, hemos incorporado la funcionalidad de firma Xades para los registros, con objeto de que los usuarios que quieran extender su uso a NO VERI*FACTU tengan más facilidades.
 
 ### Firma registro de alta y de baja correspondiente a una misma factura
 
