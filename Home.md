@@ -87,6 +87,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Consulta de datos AEAT](#queries)
 
 [Paso a producción del sistema](#reset)
+
+[Utilidades para sistemas NO VERI*FACTU - Firma Xades registros](#sign)
  
 <a name="config"/>
 
@@ -2546,4 +2548,78 @@ Directory.Delete(Settings.Current.OutboxPath, true);
 
 ```
 
- 
+<a name="sign"/>
+
+## Utilidades para sistemas NO VERI*FACTU - Firma Xades registros
+
+Aunque la biblioteca VeriFactu ha sido diseñada para el funcionamiento exclusivo como sistema VERI*FACTU, hemos incorporado la funcionalidad de firma Xades para los registros, con objeto de que los usuarios que quieran extender su uso a NO VERI*FACTU.
+
+### Firma registro de alta y de baja correspondiente a una misma factura
+
+En el siguiente ejemplo vamos a firmar los registro de alta y baja de una factura
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-0011799856", new DateTime(2025, 4, 22), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Ahora obtenemos el controlador de la cadena de bloques del vendedor
+var blockchain = Blockchain.Get(invoice.SellerID);
+
+// Obtenemos una instancia de la clase RegistroAlta a partir de
+// la instancia del objeto de negocio Invoice
+var registroAlta = invoice.GetRegistroAlta();
+
+// Añadimos el registro de alta a la cadena de bloques
+blockchain.Add(registroAlta);
+            
+var certificate = Wsd.GetCertificate();
+
+if(!certificate.HasPrivateKey)
+    throw new Exception("El certificado no tiene clave privada. Es necesario para" +
+        " utilizar la funcionalidad de firma un certificado con la clave privada.");
+
+// Firmamos
+var signer = new Signer(certificate);
+
+var signedXml = signer.Sign(registroAlta);
+
+// Guardamos el xml firmado
+File.WriteAllBytes(@"C:\Users\manuel\Downloads\test\RegistroAlta.Signed.xml", signedXml);
+
+// Obtenemos una instancia de la clase RegistroAnulacion a partir de
+// la instancia del objeto de negocio Invoice
+var registroRegistroAnulacion = invoice.GetRegistroAnulacion();
+
+// Añadimos el registro de anulación
+blockchain.Add(registroRegistroAnulacion);
+
+// Firmamos
+signedXml = signer.Sign(registroRegistroAnulacion);
+
+// Guardamos el xml firmado
+File.WriteAllBytes(@"C:\Users\manuel\Downloads\test\RegistroAnulacion.Signed.xml", signedXml);
+
+
+ ```
