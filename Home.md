@@ -2261,8 +2261,13 @@ Puede descargar la librería según sus necesidades:
 
 Descargue el archivo dll de la plataforma que necesite. Tendrá que registrarla mediante el programa RegAsm.exe que se encuentra en la carpeta de su Net Framework (ejecutando la ventana de comandos como administrador):
 
+** 32 bits **
 ```
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\regasm.exe "C:\Program Files (x86)\Irene Solutions SL\VerifactuLib\VeriFactu.dll" /register /codebase /tlb
+```
+** 64 bits **
+```
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\regasm.exe "C:\Program Files (x86)\Irene Solutions SL\VerifactuLib\VeriFactu.dll" /register /codebase /tlb
 ```
 
 Una vez registrada la biblioteca con RegAsm.exe podemos utilizar el componente COM desde VBA añadiendo la correspondiente referencia:
