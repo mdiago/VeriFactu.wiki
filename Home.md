@@ -1365,7 +1365,7 @@ Ejemplo de validación previa a envío de un NIF en la AEAT. Es conveniente real
 ```C#
 
 // Creamos una instacia de la clase factura
-var invoice = new Invoice("TS08-001-086", new DateTime(2024, 12, 1), "B72877814")
+var invoice = new Invoice("", new DateTime(2024, 12, 1), "B72877814")
 {
     BuyerID = "B12959755", // NIF a validar
     BuyerName = "IRENE SOLUTIONS SL", // Nombre a validar
@@ -1388,6 +1388,68 @@ else
 
 
 ```
+
+### Consulta de facturas recibidas en la AEAT API REST
+
+En el ejemplo siguiente realizamos una consulta de la facturas recibidas en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
+
+```C#
+
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("", new DateTime(2024, 12, 1), "")
+{
+    BuyerID = "B12959755",
+    BuyerName = "IRENE SOLUTIONS SL", 
+};
+
+dynamic result = ApiClient.GetAeatInvoices(invoice);
+
+if (result.ResultCode == 0)
+{
+
+    foreach (var purchase in result.Return)
+        Debug.Print($"Recuperada factura de {purchase.SellerID} número {purchase.InvoiceID}.");
+
+}
+else
+{
+
+    Debug.Print($"Error recuperando datos de la AEAT: {result.ResultMessage}");
+
+}
+
+```
+### Consulta de facturas emitidas en la AEAT API REST
+
+En el ejemplo siguiente realizamos una consulta de la facturas emitidas en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("", new DateTime(2024, 12, 1), "B12959755")
+{
+    SellerName = "IRENE SOLUTIONS SL",
+};
+
+dynamic result = ApiClient.GetAeatInvoices(invoice);
+
+if (result.ResultCode == 0)
+{
+
+    foreach (var sale in result.Return)
+        Debug.Print($"Recuperada factura de {sale.SellerID} número {sale.InvoiceID}.");
+
+}
+else
+{
+
+    Debug.Print($"Error recuperando datos de la AEAT: {result.ResultMessage}");
+
+}
+
+```
+
 
 <a name="sampentr"/>
 
