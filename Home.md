@@ -1358,6 +1358,37 @@ else
 
 ```
 
+### Validación de un NIF API REST
+
+Ejemplo de validación previa a envío de un NIF en la AEAT. Es conveniente realizar esta validación, sobre todo cuando el comprador es una persona física.
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TS08-001-086", new DateTime(2024, 12, 1), "B72877814")
+{
+    BuyerID = "B12959755", // NIF a validar
+    BuyerName = "IRENE SOLUTIONS SL", // Nombre a validar
+};
+
+dynamic result = ApiClient.ValidateNIF(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Error en el NIF: {result.ResultMessage}");
+
+}
+else
+{
+             
+    Debug.Print($"NIF válido");
+
+}
+
+
+```
+
 <a name="sampentr"/>
 
 ## Ejemplos altas
