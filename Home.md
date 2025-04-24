@@ -49,7 +49,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Configuración](#config)  
 [Sistema de archivos](#files)  
-[Operaciones envío](#messages)  
+[Operaciones envío](#messages) 
+[Operaciones envío lotes](#batch)  
 [Operaciones cadena de bloques](#blockchain)  
 [Operaciones huella](#hash)  
 [Operaciones código QR](#qr)  
@@ -297,6 +298,67 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceCancellation.Response}");
 
 ```
 
+<a name="batch"/>
+
+## Operaciones envío lotes
+
+Cuando tenemos varias facturas que enviar, utilizaremos el envío de lotes para ello como en el ejemplo siguiente.
+
+```C#
+
+var testId = "00";
+int start = 0;
+
+// Creo el lote de facturas
+var invoiceBatch = new InvoiceBatch("B10795649");
+
+// Añado 50 registros de alta
+for (int i = 1; i < 50; i++)
+{
+
+    // Creamos una instacia de la clase factura
+    var invoice = new Invoice($"TEST{testId}" + $"{start + i}".PadLeft(8, '0'), new DateTime(2025, 4, 24), invoiceBatch.SellerID)
+    {
+        InvoiceType = TipoFactura.F1,
+        SellerName = "KIVU SOLUTIONS SL",
+        BuyerID = "B44531218",
+        BuyerName = "WEFINZ SOLUTIONS SL",
+        Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+        TaxItems = new List<TaxItem>() {
+            new TaxItem()
+            {
+                TaxScheme = ClaveRegimen.RegimenGeneral,
+                TaxType = CalificacionOperacion.S1,
+                TaxRate = 4,
+                TaxBase = 10,
+                TaxAmount = 0.4m
+            },
+            new TaxItem()
+            {
+                TaxScheme = ClaveRegimen.RegimenGeneral,
+                TaxType = CalificacionOperacion.S1,
+                TaxRate = 21,
+                TaxBase = 100,
+                TaxAmount = 21
+            }
+        }
+    };
+
+    // Creamos el documento de alta
+    Debug.Print($"Añadiendo factura {invoice} {DateTime.Now}");
+    var invoiceEntry = new InvoiceEntry(invoice);
+
+    // Añadimos el documentos al lote
+    invoiceBatch.Add(invoiceEntry);
+
+}
+
+var results = invoiceBatch.Save(); // Guardamos el lote: Se contabiliza y envía a la AEAT
+
+foreach (var result in results) 
+    Debug.Print($"Resultado del envío de la factura {result.Value}: {result.Value.Status}");
+
+```
 <a name="blockchain"/>
 
 ## Operaciones cadena de bloques
