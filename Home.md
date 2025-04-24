@@ -50,7 +50,9 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Configuración](#config)  
 [Sistema de archivos](#files)  
 [Operaciones envío](#messages) 
-[Operaciones envío lotes](#batch)  
+
+[Operaciones envío lotes](#batch)
+
 [Operaciones cadena de bloques](#blockchain)  
 [Operaciones huella](#hash)  
 [Operaciones código QR](#qr)  
