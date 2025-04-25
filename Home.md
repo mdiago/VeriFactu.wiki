@@ -1513,6 +1513,51 @@ else
 }
 
 ```
+### Consulta de envíos realizados API REST
+
+Mediante esta funcionalidad podemos consultar todos los envíos que hemos realizado al API REST.
+
+```C#
+
+// Creamos una instacia de la clase filtro
+var filterSet = new FilterSet()
+{
+    Offset = 0,
+    Count = -1,
+    Filters = new List<Filter>()
+    {
+        new Filter()
+        {
+            FieldName = "SellerID",
+            Operator = "LIKE",
+            Value = "'B12959755'"
+        },
+        new Filter()
+        {
+            FieldName = "InvoiceDate",
+            Operator = "LIKE",
+            Value = "'2025-%'"
+        }
+    }
+};
+
+dynamic result = ApiClient.GetFilteredList(filterSet);
+
+if (result.ResultCode == 0)
+{
+
+    foreach (var invoice in result.Items)
+        Debug.Print($"Recuperada factura de {invoice.SellerID} número {invoice.InvoiceID}.");
+
+}
+else
+{
+
+    Debug.Print($"Error recuperando datos de la AEAT: {result.ResultMessage}");
+
+}
+
+```
 
 
 <a name="sampentr"/>
