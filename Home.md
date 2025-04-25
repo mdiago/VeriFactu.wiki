@@ -1455,7 +1455,7 @@ else
 
 ### Consulta de facturas recibidas en la AEAT API REST
 
-En el ejemplo siguiente realizamos una consulta de la facturas recibidas en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
+En el ejemplo siguiente realizamos una consulta de la facturas **recibidas** en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
 
 ```C#
 
@@ -1486,7 +1486,7 @@ else
 ```
 ### Consulta de facturas emitidas en la AEAT API REST
 
-En el ejemplo siguiente realizamos una consulta de la facturas emitidas en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
+En el ejemplo siguiente realizamos una consulta de la facturas **emitidas** en VERI*FACTU de la AEAT por el OT con NIF B12959755 con nombre IRENE SOLUTIONS SL.
 
 ```C#
 
