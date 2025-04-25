@@ -1555,7 +1555,71 @@ if (result.ResultCode == 0)
 else
 {
 
-    Debug.Print($"Error recuperando datos de la AEAT: {result.ResultMessage}");
+    Debug.Print($"Error recuperando datos: {result.ResultMessage}");
+
+}
+
+```
+### Envío lote facturas API REST
+
+En el ejemplo siguiente enviamos un lote de dos facturas.
+
+```C#
+
+// Creamos una instacia de la clase factura
+var invoice1 = new Invoice("GIT-EJ-TEST20250403-003-001", new DateTime(2025, 1, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210
+        }
+    }
+};
+
+var invoice2 = new Invoice("GIT-EJ-TEST20250403-003-002", new DateTime(2025, 1, 15), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxRate = 21,
+            TaxBase = 1000,
+            TaxAmount = 210
+        }
+    }
+};
+
+var batch = new InvoicesBatch();
+batch.Invoices = new List<Invoice>() { invoice1, invoice2 };
+
+
+dynamic result = ApiClient.CreateBatch(batch);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    foreach (var invoice in result.Return)
+        Debug.Print($"Factura {invoice.InvoiceID} envíada con resultado {invoice.StatusResponse}.");
 
 }
 
