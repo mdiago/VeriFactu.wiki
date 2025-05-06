@@ -2635,6 +2635,16 @@ Ejemplo de trabajo con las funciones de configuración
 
 
 ```
+Ejemplo validación NIF
+
+```vbnet 
+
+    Dim err As String
+    
+    err = invoice.GetNifErrors("19006851L", "IRENE SOLUTIONS")
+    Debug.Print err ' Muestra errores NIF
+
+```
 
 <a name="resend"/>
 
