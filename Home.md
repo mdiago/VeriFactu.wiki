@@ -34,7 +34,7 @@ Esta se trata de la segunda aplicación de esta tecnología en España a nivel t
 
 Si es un empresario no acogido al SII que utiliza un sistema informático para la emisión de sus facturas, este sistema tiene que cumplir con lo establecido en VERI * FACTU.
 
-Respecto a los **plazos de adopción** los desarrolladores tenemos hasta el **29 de julio de 2025** para adaptar nuestros sistemas. En cuanto a los empresarios están aún por confirmar, pero en principio empresas a partir del **1 de enero de 2026** y autónomos a partir del **1 de julio de 2026**.
+Respecto a los **plazos de adopción** los desarrolladores tenemos hasta el **29 de julio de 2025** para adaptar nuestros sistemas. En cuanto a los empresarios, empresas a partir del **1 de enero de 2026** y autónomos a partir del **1 de julio de 2026**.
 
 **Plazos de adopción:**
 - **Desarrolladores:** hasta el **29 de julio de 2025**.
