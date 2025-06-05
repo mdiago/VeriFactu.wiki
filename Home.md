@@ -42,6 +42,19 @@ Respecto a los **plazos de adopción** los desarrolladores tenemos hasta el **29
   - Empresas: a partir del **1 de enero de 2026**.  
   - Autónomos: a partir del **1 de julio de 2026**.
 
+**Sanciones**
+
+- **Desarrolladores:** 
+
+   **150.000 euros** por cada ejercicio económico en el que se hayan producido ventas de estos sistemas.
+   Esta sanción se aplica **por cada tipo de sistema distinto** que constituya una infracción.
+   
+   **1.000 euros** por sistema informático comercializado sin la certificación o declaración responsable correspondiente.
+
+
+- **Empresas:** 
+
+   Tener un sistema informático que **no cumple** con los requisitos establecidos por la normativa. Usar sistemas que deban estar certificados y **no lo    estén**, o que hayan sido **alterados o modificados** tras su certificación. **50.000 euros** por cada ejercicio económico en el que se haya hecho uso de dicho sistema.
 
 ## Tabla de contenidos
 
