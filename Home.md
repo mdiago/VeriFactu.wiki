@@ -72,6 +72,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Control de flujo](#fc)
 
 [Validación de NIF](#vnf)
+
 [Validación de NIF por lotes](#vnfs)
 
 [Trabajo con diferentes certificados por OT o configuraciones distintas](#st) 
