@@ -71,6 +71,9 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Operaciones código QR](#qr)  
 [Control de flujo](#fc)
 
+[Validación de NIF](#vnf)
+[Validación de NIF por lotes](#vnfs)
+
 [Trabajo con diferentes certificados por OT o configuraciones distintas](#st) 
 
 [API REST](#api)
@@ -912,6 +915,33 @@ private void EjFlowControlWithCheckInvoices()
 
 ```
 El procedimiento `CheckInvoices` se ocupa de tratar los resultados de los envíos. El procedimiento `EjFlowControlWithCheckInvoices` añade dos facturas a la cola para su envío.
+
+<a name="vnf"/>
+
+## Validación de NIF
+
+```C#
+
+var nifVal = new NifValidation("B12959755", "IRENE SOLUTIONS SL");
+var errors = nifVal.GetErrors();       
+
+```
+<a name="vnfs"/>
+
+## Validación de NIF por lotes
+
+```C#
+
+var errors = NifValidation.GetBatchErrors(new List<Contribuyente>()
+    {
+        new Contribuyente {Nif = "B12959755", Nombre = "IRENE SOLUTIONS SL" },
+        new Contribuyente {Nif = "B44531218", Nombre = "WEFINZ SOLUTIONS SL" },
+        new Contribuyente {Nif = "18006851Z", Nombre = "FULANITO SOTANO" },
+        new Contribuyente {Nif = "52449287D", Nombre = "SOTANITO MENGANO" }
+    }
+);           
+
+```
 
 <a name="st"/>
 
