@@ -75,6 +75,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Validación de NIF por lotes](#vnfs)
 
+[Validación de números de IVA intracomunitarios](#vue)
+
 [Trabajo con diferentes certificados por OT o configuraciones distintas](#st) 
 
 [API REST](#api)
@@ -943,6 +945,15 @@ var errors = NifValidation.GetBatchErrors(new List<Contribuyente>()
         new Contribuyente {Nif = "52449287D", Nombre = "SOTANITO MENGANO" }
     }
 );           
+
+```
+<a name="vue"/>
+
+## Validación de números de IVA intracomunitarios
+
+```C#
+
+bool isValid = ViesVatNumber.Validate("ESB44531218");     
 
 ```
 
