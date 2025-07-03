@@ -109,6 +109,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Paso a producción del sistema](#reset)
 
 [Utilidades para sistemas NO VERI*FACTU - Firma Xades registros](#sign)
+
+[Comprobación de errores](#checkerr)
  
 <a name="config"/>
 
@@ -2947,6 +2949,74 @@ signedXml = signer.Sign(registroRegistroAnulacion);
 
 // Guardamos el xml firmado
 File.WriteAllBytes(@"C:\Users\manuel\Downloads\test\RegistroAnulacion.Signed.xml", signedXml);
+
+
+ ```
+
+<a name="checkerr"/>
+
+## Comprobación de errores
+
+Adjuntamos un ejemplo de rutina mediante la que se pueden detectar errores en los registros del sistema.
+
+```C#
+
+private void EjChekErrors()
+{
+
+    // Recupero un diccionario con los vendedores que tienen documentos envíados en el sistema
+    var sellers = Seller.GetSellers();
+
+    foreach (var seller in sellers)
+    {
+
+        var sellerID = seller.Key;
+        var periodOutboxes = seller.Value;
+
+        Debug.Print($"EMISOR: {sellerID}");
+
+        foreach (var periodOutbox in periodOutboxes)
+        {
+
+            var periodID = periodOutbox.PeriodID;
+
+            Debug.Print($"EMISOR: {sellerID} PERIODO: {periodID}");
+
+            try
+            {
+
+                var docSet = new DocumentSet(sellerID, periodID);
+
+                docSet.LoadDocuments();
+
+                var errors = docSet.GetErrors();
+
+                foreach (KeyValuePair<string, DocumentBox> doc in errors)
+                {
+
+                    var docOut = doc.Value;
+                    var docIn = docSet.GetDocumentInbox(doc.Key);
+                    var msg = $"{docOut}: ";
+                    msg += (docIn == null) ? "NO EXISTE NINGUNA RESPUESTA DE LA AEAT" : string.Join("/", docIn.Records);
+
+                    Debug.Print(msg);
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                Debug.Print($"!!!!!!! ERROR AL REVISAR [EMISOR: {sellerID} PERIODO: {periodID}] => {ex.Message}");
+                continue;
+
+            }
+
+        }
+
+    }
+
+}
 
 
  ```
