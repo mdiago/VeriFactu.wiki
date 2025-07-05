@@ -1488,7 +1488,7 @@ Ejemplo de validación previa a envío de un NIF en la AEAT. Es conveniente real
 ```C#
 
 // Creamos una instacia de la clase factura
-var invoice = new Invoice("", new DateTime(2024, 12, 1), "B72877814")
+var invoice = new Invoice("", new DateTime(1, 1, 1), "")
 {
     BuyerID = "B12959755", // NIF a validar
     BuyerName = "IRENE SOLUTIONS SL", // Nombre a validar
@@ -1506,6 +1506,87 @@ else
 {
              
     Debug.Print($"NIF válido");
+
+}
+
+
+```
+
+### Validación lote NIFs API REST
+
+Ejemplo de validación previa a envío de un lote de NIFs en la AEAT. Es conveniente realizar esta validación, sobre todo cuando el comprador es una persona física.
+
+```C#
+
+// Factura con datos del contribuyente 1 a validar
+var invoice1 = new Invoice("", new DateTime(1, 1, 1), "")
+{
+    BuyerID = "B12959755", // NIF a validar
+    BuyerName = "IRENE SOLUTIONS SL", // Nombre a validar
+};
+
+// Factura con datos del contribuyente 2 a validar
+var invoice2 = new Invoice("", new DateTime(1, 1, 1), "")
+{
+    BuyerID = "B44521318", // NIF a validar
+    BuyerName = "WEFINZ SOLUTIONS SL", // Nombre a validar
+};
+
+var batch = new InvoicesBatch();
+batch.Invoices = new List<Invoice>() { invoice1, invoice2 };
+
+dynamic result = ApiClient.ValidateNIFs(batch);
+
+if (result.ResultCode != 0)
+{
+
+    if (result.ResultCode != 9999)
+    {
+
+        Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+    }
+    else
+    {
+
+        foreach (var ret in result.Return)
+            Debug.Print($"El NIF {ret.Key} no es válido: {ret.Value}");
+
+    }               
+
+}
+else 
+{
+
+    Debug.Print($"Validación realizada sin errores.");
+
+} 
+
+```
+### Validación número de IVA intracomunitario API REST
+
+Ejemplo de validación previa a envío de un número de IVA en el censo VIES. 
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("", new DateTime(1, 1, 1), "")
+{
+    BuyerID = "ESB12959755", // NIF a validar
+    BuyerName = "IRENE SOLUTIONS SL", // Nombre a validar
+};
+
+dynamic result = ApiClient.ValidateViesVatNumber(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Error en el NIF: {result.ResultMessage}"); 
+
+}
+else
+{
+
+    Debug.Print($"Número de IVA intracomunitario válido.");
 
 }
 
