@@ -2060,41 +2060,17 @@ Para crear una factura rectificativa por sustitución, debemos modificar el regi
 
 ```csharp 
 
-// Creamos una instacia de la clase factura
-var invoice = new Invoice("GIT-EJ-00651", new DateTime(2025, 3, 12), "B72877814")
-{
-    InvoiceType = TipoFactura.F1,
-    SellerName = "WEFINZ GANDIA SL",
-    BuyerID = "B44531218",
-    BuyerName = "WEFINZ SOLUTIONS SL",
-    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
-    TaxItems = new List<TaxItem>() {
-        new TaxItem()
-        {
-            TaxRate = 21,
-            TaxBase = 200,
-            TaxAmount = 42
-        }
-    }
-};
-
-// Creamos la entrada de la factura
-var invoiceEntry = new InvoiceEntry(invoice);
-
-// Guardamos la factura
-invoiceEntry.Save();
-
-// Consultamos el resultado devuelto por la AEAT
-Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
-
 // Creamos una instacia de la clase factura para la factura rectificativa
-var invoiceRectif = new Invoice("GIT-AB-0085", new DateTime(2025, 3, 12), "B72877814")
+var invoiceRectif = new Invoice("GIT-AB-008590", new DateTime(2025, 3, 12), "B72877814")
 {
     InvoiceType = TipoFactura.R1,
+    RectificationType = TipoRectificativa.S,
     SellerName = "WEFINZ GANDIA SL",
     BuyerID = "B44531218",
     BuyerName = "WEFINZ SOLUTIONS SL",
-    Text = "ABONO ERROR PRECIO FACTURA GIT-EJ-00651",
+    Text = "ABONO ERROR PRECIO FACTURA",
+    RectificationTaxBase = 200,
+    RectificationTaxAmount = 42,
     TaxItems = new List<TaxItem>()
     {
         new TaxItem()
@@ -2115,28 +2091,7 @@ var invoiceRectif = new Invoice("GIT-AB-0085", new DateTime(2025, 3, 12), "B7287
 };
 
 // Creamos la entrada de la factura rectificativa
-var invoiceEntryRectif = new InvoiceEntry(invoiceRectif);
-
-// La capa de negocio nos facilita las cosas pero no lo hace todo
-// en este caso, para informar el bloque 'ImporteRectificacion'
-// debemos operar directamente sobre el registro de alta
-// de la clase InvoiceEntry. Por defecto las rectificativas
-// se generan con tipo 'I' y también debemos cambiar esto.
-var registroAlta = invoiceEntryRectif.Registro as RegistroAlta;
-
-registroAlta.ImporteRectificacion = new ImporteRectificacion()
-{
-    BaseRectificada = XmlParser.GetXmlDecimal(200m),
-    CuotaRectificada = XmlParser.GetXmlDecimal(42m)
-};
-
-registroAlta.TipoRectificativa = TipoRectificativa.S;
-
-// Tras modificar directamente el registro de alta es necesario volver a validar
-var errors = invoiceEntryRectif.GetBusErrors();
-
-if (errors.Count > 0)
-    throw new Exception($"Errores en la validación de la factura rectificativa: {string.Join(", ", errors)}");
+var invoiceEntryRectif = new InvoiceEntry(invoiceRectif);          
 
 // Guardamos la factura rectificativa envíandola a la AEAT
 invoiceEntryRectif.Save();
