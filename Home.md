@@ -1429,6 +1429,61 @@ else
 
 }
 
+```
+### Ejemplo factura rectificativa *por sustitución* API REST
+
+```C#
+
+    // Creamos una instacia de la clase factura
+    var invoice = new Invoice("FEJAB06587", new DateTime(2025, 7, 9), "B72877814")
+    {
+        InvoiceType = TipoFactura.R1,
+        RectificationType = TipoRectificativa.S,
+        SellerName = "WEFINZ GANDIA SL",
+        BuyerID = "B44531218",
+        BuyerName = "WEFINZ SOLUTIONS SL",
+        Text = "RECTIFICATIVA POR SUSTITUCION ERROR PRECIO FACTURA",
+        RectificationTaxBase = 2000,
+        RectificationTaxAmount = 420,
+        TaxItems = new List<TaxItem>() {
+            new TaxItem()
+            {
+                TaxScheme = ClaveRegimen.RegimenGeneral,
+                TaxType = CalificacionOperacion.S1,
+                TaxRate = 21,
+                TaxBase = 1000,
+                TaxAmount = 210,
+            }
+        },
+        RectificationItems = new List<RectificationItem>()
+        {
+            new RectificationItem()
+            {
+                InvoiceID = "FEJ062",
+                InvoiceDate = new DateTime(2025, 7, 7)
+            }
+        }
+    };
+
+    dynamic result = ApiClient.Create(invoice);
+
+    if (result.ResultCode != 0)
+    {
+
+        Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+    }
+    else
+    {
+
+        var csv = $"{result.Return.CSV}";
+
+        if (!string.IsNullOrEmpty(csv))
+            Debug.Print($"Documento envíado con CSV: {csv}");
+        else
+            Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+    }
 
 ```
 
