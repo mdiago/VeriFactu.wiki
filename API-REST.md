@@ -153,3 +153,14 @@ public class JsonDeserializationExample {
 }
 
 ```
+
+## Llamada a API REST con Python
+
+Para realizar una llamada `POST` a la API `https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create` utilizando Python, puedes usar la librería `requests`.
+
+### Requisitos ⚙️
+
+Primero, asegúrate de tener instalada la librería `requests`. Si no la tienes, puedes instalarla desde tu terminal con pip:
+
+```bash
+pip install requests
