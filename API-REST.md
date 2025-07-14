@@ -164,3 +164,60 @@ Primero, asegúrate de tener instalada la librería `requests`. Si no la tienes,
 
 ```bash
 pip install requests
+
+```python
+import requests
+import json
+from datetime import datetime, timezone
+
+# El endpoint de la API
+url = "[https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create](https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create)"
+
+# El cuerpo de la solicitud en formato de diccionario de Python
+# La fecha de la factura se ha actualizado a la fecha actual para que sea válida
+payload = {
+    "ServiceKey": "zfzxgzxgcxzgdsaaaaa",
+    "Status": "POST",
+    "InvoiceType": "F1",
+    "InvoiceID": "FRTEST1752504601220",
+    "InvoiceDate": datetime.now(timezone.utc).isoformat(),
+    "SellerID": "B12959755",
+    "CompanyName": "IRENE SOLUTIONS SL",
+    "RelatedPartyID": "B44531218",
+    "RelatedPartyName": "WEFINZ SOLUTIONS SL",
+    "Text": "SERVICIOS INFORMATICOS",
+    "TaxItems": [
+        {
+            "TaxScheme": "01",
+            "TaxType": "S1",
+            "TaxRate": 21,
+            "TaxBase": 11.99,
+            "TaxAmount": 2.52
+        }
+    ]
+}
+
+try:
+    # Realizar la solicitud POST
+    # La librería requests convierte automáticamente el diccionario a JSON
+    response = requests.post(url, json=payload)
+    
+    # Forzar una excepción si la respuesta es un error HTTP (ej. 4xx o 5xx)
+    response.raise_for_status()
+
+    # Imprimir el código de estado de la respuesta
+    print(f"✅ Status Code: {response.status_code}")
+
+    # Imprimir la respuesta de la API en formato JSON
+    print("📝 Response JSON:")
+    print(json.dumps(response.json(), indent=4))
+
+except requests.exceptions.HTTPError as http_err:
+    print(f"❌ HTTP error occurred: {http_err}")
+    print(f"    Response body: {response.text}")
+except requests.exceptions.RequestException as err:
+    print(f"❌ Other error occurred: {err}")
+except json.JSONDecodeError:
+    print("❌ La respuesta no es un JSON válido.")
+
+```
