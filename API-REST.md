@@ -222,3 +222,13 @@ except json.JSONDecodeError:
     print("❌ La respuesta no es un JSON válido.")
 
 ```
+### Explicación del Código
+
+1.  **`import requests`**: Importa la librería `requests`.
+2.  **`url`**: Define la URL del endpoint.
+3.  **`payload`**: Es un diccionario de Python que contiene los datos a enviar. **`requests` lo convertirá automáticamente a formato JSON** y añadirá la cabecera `Content-Type: application/json`.
+4.  **`requests.post(url, json=payload)`**: Ejecuta la solicitud `POST`.
+5.  **`response.raise_for_status()`**: Es una buena práctica para comprobar si la solicitud fue exitosa. Si el código de estado es un error (como `404` o `500`), lanzará una excepción.
+6.  **`response.json()`**: Convierte la respuesta JSON del servidor en un diccionario de Python.
+7.  **`json.dumps(response.json(), indent=4)`**: Muestra el JSON de la respuesta de forma legible y con sangría.
+8.  **`try...except`**: El bloque `try...except` gestiona posibles errores, como problemas de red (`requests.exceptions.RequestException`), errores HTTP (`requests.exceptions.HTTPError`) o respuestas que no son JSON válido.
