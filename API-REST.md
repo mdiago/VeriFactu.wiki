@@ -164,6 +164,7 @@ Primero, asegúrate de tener instalada la librería `requests`. Si no la tienes,
 
 ```bash
 pip install requests
+```
 
 ```python
 import requests
