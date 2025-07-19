@@ -99,6 +99,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura a cliente otro documento probatorio como identificador](#sampentrtxidother)
 * [Factura IGIC Canarias](#sampentrigic)
 * [Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)](#sampentrrebu)
+* [Factura Exportación](#sampentrexport)
 
 [Interoperabilidad COM](#comiterop) 
 
@@ -2590,6 +2591,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 ### Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)
 
 ```C#
+
 // Creamos una instacia de la clase factura
 var invoice = new Invoice("GIT-EJ-00809", new DateTime(2025, 2, 27), "B12959755")
 {
@@ -2636,6 +2638,59 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 }
 
+```
+
+<a name="sampentrexport"/>
+
+### Factura Exportación
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ25-EX-0003", new DateTime(2025, 7, 19), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "999",
+    BuyerName = "US CUSTOMER",
+    BuyerIDType = IDType.OTRO_DOC_PROBATORIO,
+    BuyerCountryID = "US",
+    Text = "DELL POWEREDGE R640 SERVER",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.Exportacion,
+            TaxException = CausaExencion.E2,
+            TaxBase = 1200,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 
 ```
