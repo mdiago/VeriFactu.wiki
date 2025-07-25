@@ -100,7 +100,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura IGIC Canarias](#sampentrigic)
 * [Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)](#sampentrrebu)
 * [Factura Exportación](#sampentrexport)
-* [Factura Exportación (Canaria)](#sampentrexportcan)
+* [Factura Exportación (Canarias)](#sampentrexportcan)
 
 [Interoperabilidad COM](#comiterop) 
 
