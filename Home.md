@@ -101,6 +101,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura REBU (Régimen especial de los bienes usados, objetos de arte, antigüedades y objetos de colección)](#sampentrrebu)
 * [Factura Exportación](#sampentrexport)
 * [Factura Exportación (Canarias)](#sampentrexportcan)
+* [Factura Entrega de Bienes Depósito Distinto del Aduanero (DDA)](#sampentrdda)
+
 
 [Interoperabilidad COM](#comiterop) 
 
@@ -246,7 +248,7 @@ Para crear y enviar un registro de alta, lo primero que debemos hacer es crear l
 Una vez creada nuestra instancia de `InvoiceEntry` podemos contabilizarla en la cadena de bloques del vendedor y enviarla utilizando el método `Save`.
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -306,7 +308,7 @@ Una vez creada nuestra instancia de `InvoiceCancellation` podemos contabilizarla
 
 ```C#
 
-// Creamos una instacia de la clase factura con los datos del documento a anular
+// Creamos una instancia de la clase factura con los datos del documento a anular
 var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814")
 {
     SellerName = "WEFINZ GANDIA SL",
@@ -341,7 +343,7 @@ var invoiceBatch = new InvoiceBatch("B10795649");
 for (int i = 1; i < 50; i++)
 {
 
-    // Creamos una instacia de la clase factura
+    // Creamos una instancia de la clase factura
     var invoice = new Invoice($"TEST{testId}" + $"{start + i}".PadLeft(8, '0'), new DateTime(2025, 4, 24), invoiceBatch.SellerID)
     {
         InvoiceType = TipoFactura.F1,
@@ -442,7 +444,7 @@ var sellerBlockchain = Blockchain.Get("B12959755");
 
 ```C#
           
-// Creamos una instacia de la clase factura (primera factura)
+// Creamos una instancia de la clase factura (primera factura)
 var invoiceFirst = new Invoice("TEST001", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -480,7 +482,7 @@ var blockchain = Blockchain.Get(invoiceFirst.SellerID);
 // Añadimos el registro de alta
 blockchain.Add(registroFirst);
 
-// Creamos una instacia de la clase factura (segunda factura)
+// Creamos una instancia de la clase factura (segunda factura)
 var invoiceSecond = new Invoice("TEST002", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -546,7 +548,7 @@ Tanto los registros de alta como los de cancelación tienen la consideración de
 Generalmente no deberemos preocuparnos por la gestión de la cadena de bloques, ya que el programa se encarga de realizar las operaciones necesarias. Si queremos realizar el cálculo del valor del hash para un registro de alta o anulación determinado, lo podemos hacer del siguiente modo:
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GITHUB-EJ-003", new DateTime(2024, 11, 4), "B72877814")
 {
     BuyerID = "B44531218",
@@ -598,7 +600,7 @@ var hash = registro.GetHashOutput(); // 4EECCE4DD48C0539665385D61D451BA921B7160C
 En este ejemplo obtendremos la url para el servicio de validación de una factura envíada al entorno de pruebas de la AEAT.
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GITHUB-EJ-004", new DateTime(2024, 11, 4), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -640,7 +642,7 @@ En este ejemplo obtendremos la imágen del QR de la url para el servicio de vali
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GITHUB-EJ-004", new DateTime(2024, 11, 4), "B72877814")
 {
     SellerName = "WEFINZ GANDIA SL",
@@ -704,7 +706,7 @@ Settings.Current.SkipViesVatNumberValidation = true;
 for (int i = 1; i < 1006; i++)
 {
 
-    // Creamos una instacia de la clase factura
+    // Creamos una instancia de la clase factura
     var invoice = new Invoice($"TEST{testId}" + $"{start + i}".PadLeft(8, '0'), new DateTime(2024, 10, 29), "B10795649")
     {
         InvoiceType = TipoFactura.F1,
@@ -748,7 +750,7 @@ for (int i = 1; i < 1006; i++)
 for (int i = 1; i < 11; i++)
 {
 
-    // Creamos una instacia de la clase factura
+    // Creamos una instancia de la clase factura
     var invoice = new Invoice($"TEST{testId}" + $"{start + i}".PadLeft(8, '0'), new DateTime(2024, 10, 29), "B10795649")
     {
         InvoiceType = TipoFactura.F1,
@@ -868,7 +870,7 @@ private void EjFlowControlWithCheckInvoices()
     // Añadimos manejador del evento SentFinished
     InvoiceQueue.SentFinished = CheckInvoices;
 
-    // Creamos una instacia de la clase factura INCORRECTA
+    // Creamos una instancia de la clase factura INCORRECTA
     var invoiceKo = new Invoice($"TEST{testId}001-KO".PadLeft(8, '0'), new DateTime(2025, 2, 4), "B75484220")
     {
         InvoiceType = TipoFactura.F1,
@@ -892,7 +894,7 @@ private void EjFlowControlWithCheckInvoices()
 
     InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo); // Añadimos factura INCORRECTA
 
-    // Creamos una instacia de la clase factura CORRECTA
+    // Creamos una instancia de la clase factura CORRECTA
     var invoiceOk = new Invoice($"TEST{testId}002-OK".PadLeft(8, '0'), new DateTime(2025, 2, 4), "B75484220")
     {
         InvoiceType = TipoFactura.F1,
@@ -1086,7 +1088,7 @@ Settings.Save();
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1141,7 +1143,7 @@ else
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1176,7 +1178,7 @@ else
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-TEST20250403-003", new DateTime(2025, 1, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1221,7 +1223,7 @@ else
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-TEST20250403-00358", new DateTime(2025, 7, 22), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1267,7 +1269,7 @@ else
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-00039", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1338,7 +1340,7 @@ else
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("FEJ060", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F2,
@@ -1381,7 +1383,7 @@ else
 ### Ejemplo factura recargo equivalencia API REST
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("FEJ062", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1429,7 +1431,7 @@ else
 ### Ejemplo factura rectificativa API REST
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("FEJAB065", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.R1,
@@ -1482,7 +1484,7 @@ else
 
 ```C#
 
-    // Creamos una instacia de la clase factura
+    // Creamos una instancia de la clase factura
     var invoice = new Invoice("FEJAB06587", new DateTime(2025, 7, 9), "B72877814")
     {
         InvoiceType = TipoFactura.R1,
@@ -1541,7 +1543,7 @@ Este tipo de facturas se emiten a organismos públicos y es obligatorio informar
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-086", new DateTime(2025, 03, 12), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1590,7 +1592,7 @@ Ejemplo de validación previa a envío de un NIF en la AEAT. Es conveniente real
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("", new DateTime(1, 1, 1), "")
 {
     BuyerID = "B12959755", // NIF a validar
@@ -1671,7 +1673,7 @@ else
 Ejemplo de validación previa a envío de un número de IVA en el censo VIES. 
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("", new DateTime(1, 1, 1), "")
 {
     BuyerID = "ESB12959755", // NIF a validar
@@ -1703,7 +1705,7 @@ En el ejemplo siguiente realizamos una consulta de la facturas **recibidas** en 
 ```C#
 
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("", new DateTime(2024, 12, 1), "")
 {
     BuyerID = "B12959755",
@@ -1733,7 +1735,7 @@ En el ejemplo siguiente realizamos una consulta de la facturas **emitidas** en V
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("", new DateTime(2024, 12, 1), "B12959755")
 {
     SellerName = "IRENE SOLUTIONS SL",
@@ -1762,7 +1764,7 @@ Mediante esta funcionalidad podemos consultar todos los envíos que hemos realiz
 
 ```C#
 
-// Creamos una instacia de la clase filtro
+// Creamos una instancia de la clase filtro
 var filterSet = new FilterSet()
 {
     Offset = 0,
@@ -1807,7 +1809,7 @@ En el ejemplo siguiente enviamos un lote de dos facturas.
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice1 = new Invoice("GIT-EJ-TEST20250403-003-001", new DateTime(2025, 1, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1876,7 +1878,7 @@ else
 ### Factura normal régimen general
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-0002", new DateTime(2024, 11, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -1936,7 +1938,7 @@ La factura simplificada es el TIPO F2, y no es necesario informar datos del comp
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-F2-0050", new DateTime(2024, 12, 4), "B72877814")
 {
     InvoiceType = TipoFactura.F2,
@@ -1993,7 +1995,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-022", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2035,7 +2037,7 @@ Enviamos una factura normal y luego su rectificación. La capa de negocio crea l
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-0076", new DateTime(2024, 12, 4), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2062,7 +2064,7 @@ invoiceEntry.Save();
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
-// Creamos una instacia de la clase factura para la factura rectificativa
+// Creamos una instancia de la clase factura para la factura rectificativa
 var invoiceRectif = new Invoice("GIT-AB-0076", new DateTime(2024, 12, 10), "B72877814")
 {
     InvoiceType = TipoFactura.R1,
@@ -2108,7 +2110,7 @@ Para crear una factura rectificativa por sustitución, debemos modificar el regi
 
 ```csharp 
 
-// Creamos una instacia de la clase factura para la factura rectificativa
+// Creamos una instancia de la clase factura para la factura rectificativa
 var invoiceRectif = new Invoice("GIT-AB-008590", new DateTime(2025, 3, 12), "B72877814")
 {
     InvoiceType = TipoFactura.R1,
@@ -2158,7 +2160,7 @@ Este tipo de facturas se emiten a organismos públicos y es obligatorio informar
 
 ```csharp 
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-081", new DateTime(2024, 10, 10), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2196,7 +2198,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-094", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2233,7 +2235,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-095", new DateTime(2024, 10, 14), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2270,7 +2272,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("TS08-001-095", new DateTime(2025, 1, 16), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2314,7 +2316,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-0002", new DateTime(2024, 12, 11), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2364,7 +2366,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 ### Factura exenta articulo 25 LIVA (Entrega intracomunitaria)
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-001180", new DateTime(2025, 2, 7), "B12959755")
 {
     InvoiceType = TipoFactura.F1,
@@ -2418,7 +2420,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-00001", new DateTime(2025, 1, 9), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2473,7 +2475,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-00002", new DateTime(2025, 1, 9), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2528,7 +2530,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-00004", new DateTime(2025, 1, 9), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2583,7 +2585,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-0095", new DateTime(2024, 12, 4), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2639,7 +2641,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-00809", new DateTime(2025, 2, 27), "B12959755")
 {
     InvoiceType = TipoFactura.F1,
@@ -2692,7 +2694,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 ### Factura Exportación
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-EX-0003", new DateTime(2025, 7, 19), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2760,7 +2762,7 @@ La factura emitida no lleva IVA. Deberá incluir una referencia al artículo 21 
 
 
 ```C#
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-EX-0003-CIF-CAN", new DateTime(2025, 7, 25), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -2806,6 +2808,71 @@ else
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+
+<a name="sampentrdda"/>
+
+### Factura Entrega de Bienes Depósito Distinto del Aduanero (DDA)
+
+En el siguiente ejemplo vemos una entrega de bienes realizada a un Depósito Distinto del Aduanero (DDA).
+
+Los artículos relevantes para el DDA son:
+
+Artículo 24. Exenciones en las importaciones de bienes. El Artículo 24.Uno.1º.e) de la LIVA establece la exención de las entregas de bienes destinados a ser vinculados a un régimen de depósito distinto del aduanero y de los que estén vinculados a dicho régimen.
+
+Artículo 65. Entregas de bienes y prestaciones de servicios en régimen de depósito distinto del aduanero. Este artículo es fundamental, ya que regula las operaciones que pueden realizarse en el DDA con exención del IVA o suspensión del devengo:
+
+Las entregas de bienes y prestaciones de servicios que se realicen mientras los bienes estén bajo el régimen DDA están exentas de IVA para el vendedor.
+
+La exigibilidad del IVA se produce en el momento de la salida de los bienes del depósito (en el caso de importaciones, la "importación asimilada" a la importación, o en el caso de entregas intracomunitarias, la adquisición intracomunitaria).
+
+
+```C#
+// Creamos una instancia de la clase factura
+var invoice = new Invoice("GIT-EJ25-EX-0003-DDA", new DateTime(2025, 7, 25), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B12959755",
+    BuyerName = "IRENE SOLUTIONS SL",
+    Text = "DELL POWEREDGE R640 SERVER",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.Exportacion,
+            TaxException = CausaExencion.E4,
+            TaxBase = 1200,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+```
+
 <a name="comiterop"/>
 
 ## Interoperabilidad COM
@@ -2970,7 +3037,7 @@ En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta co
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ-0028399", new DateTime(2025, 02, 17), "B72877814");
 
 // Creamos el reenvío de la factura
@@ -3002,7 +3069,7 @@ Según las especificaciones de la AEAT podemos tener dos situaciones distintas:
 //// 1. Envíamos una factura con la descripción operación errónea //
 ////////////////////////////////////////////////////////////////////            
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoiceErr = new Invoice("GIT-EJ-0028351", new DateTime(2025, 03, 15), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
@@ -3157,7 +3224,7 @@ En el siguiente ejemplo vamos a firmar los registro de alta y baja de una factur
 
 ```C#
 
-// Creamos una instacia de la clase factura
+// Creamos una instancia de la clase factura
 var invoice = new Invoice("GIT-EJ25-0011799856", new DateTime(2025, 4, 22), "B72877814")
 {
     InvoiceType = TipoFactura.F1,
