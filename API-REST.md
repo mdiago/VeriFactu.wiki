@@ -232,3 +232,63 @@ except json.JSONDecodeError:
 6.  **`response.json()`**: Convierte la respuesta JSON del servidor en un diccionario de Python.
 7.  **`json.dumps(response.json(), indent=4)`**: Muestra el JSON de la respuesta de forma legible y con sangría.
 8.  **`try...except`**: El bloque `try...except` gestiona posibles errores, como problemas de red (`requests.exceptions.RequestException`), errores HTTP (`requests.exceptions.HTTPError`) o respuestas que no son JSON válido.
+
+## PHP
+
+### Ejemplo llamada generación código QR
+
+```php
+
+<?php
+
+$url = 'https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetQrCode';
+
+$data = [
+    "ServiceKey" => "your service key",  // Sustituye por tu clave real
+    "InvoiceID" => "FRTEST1734699642488",
+    "InvoiceDate" => "2024-12-20T13:00:42.488Z",
+    "SellerID" => "B12959755",
+    "CompanyName" => "IRENE SOLUTIONS SL",
+    "TaxItems" => [
+        [
+            "TaxBase" => 11.99,
+            "TaxAmount" => 2.52
+        ]
+    ]
+];
+
+$ch = curl_init($url);
+
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Content-Type: application/json'
+]);
+
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+if (curl_errno($ch)) {
+    echo 'Error de cURL: ' . curl_error($ch);
+} else {
+    if ($httpCode === 200) {
+        echo "QR generado correctamente:\n";
+        echo $response; // Puedes decodificarlo con json_decode si quieres acceder a los campos
+    } else {
+        echo "Error HTTP: $httpCode\n";
+        echo "Respuesta: $response";
+    }
+}
+
+curl_close($ch);
+
+```
+
+✅ Notas:
+
+* Este código es completamente funcional en entornos con PHP >= 7.0 y soporte para cURL.
+
+* Puedes utilizar json_decode($response, true) si necesitas acceder a los datos como array asociativo.
+
+* Recuerda sustituir "your service key" por la clave válida que te haya sido asignada.
