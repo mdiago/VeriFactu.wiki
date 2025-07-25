@@ -2815,6 +2815,8 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 En el siguiente ejemplo vemos una entrega de bienes realizada a un Depósito Distinto del Aduanero (DDA).
 
+El régimen de Depósito Distinto del Aduanero (DDA) no es una operación "no sujeta" en sí misma, sino un régimen suspensivo del IVA que permite diferir el devengo y la exigibilidad del impuesto. Las operaciones que se realizan bajo este régimen están exentas o con suspensión del devengo del IVA hasta que los bienes salen del depósito y se ponen a disposición del adquirente final.
+
 Los artículos relevantes para el DDA son:
 
 Artículo 24. Exenciones en las importaciones de bienes. El Artículo 24.Uno.1º.e) de la LIVA establece la exención de las entregas de bienes destinados a ser vinculados a un régimen de depósito distinto del aduanero y de los que estén vinculados a dicho régimen.
