@@ -845,7 +845,7 @@ private void CheckInvoices(List<InvoiceAction> invoiceActionList, RespuestaRegFa
     Debug.Print($"Respuesta de la AEAT: {aeatResponse}.");
 
     foreach (var invoiceAction in invoiceActionList) 
-        Debug.Print($"Fectura {invoiceAction} envíada con resultado: {invoiceAction.Status}.");
+        Debug.Print($"Factura {invoiceAction} envíada con resultado: {invoiceAction.Status}.");
         
 }
 
