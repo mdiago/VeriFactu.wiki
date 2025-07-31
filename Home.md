@@ -574,7 +574,7 @@ var invoice = new Invoice("GITHUB-EJ-003", new DateTime(2024, 11, 4), "B72877814
 var registro = invoice.GetRegistroAlta();
 
 // El registro no ha sido envíado, pero forzamos el valor de
-// FechaHoraHusoGenRegistro para que coincida con el últomo envío a la AEAT
+// FechaHoraHusoGenRegistro para que coincida con el último envío a la AEAT
 var fechaHoraHusoGenRegistro = new DateTime(2024, 11, 4, 12, 36, 39); //2024-01-01T19:20:30+01:00 en España peninsula
 registro.FechaHoraHusoGenRegistro = XmlParser.GetXmlDateTimeIso8601(fechaHoraHusoGenRegistro);
 
