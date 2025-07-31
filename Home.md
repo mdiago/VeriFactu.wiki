@@ -408,7 +408,7 @@ La forma de obtener la instancia de esta clase para un vendedor concreto es medi
 ```C#         
 
 // Obtenemos el controlador de la cadena de bloques del vendedor Irene Solutions SL
-// mediante el método Get, al cual la pasamos el NIF de Irene Solutions SL
+// mediante el método Get, al cual le pasamos el NIF de Irene Solutions SL
 var sellerBlockchain = Blockchain.Get("B12959755");
 
 ```
