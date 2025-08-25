@@ -102,6 +102,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura Exportación](#sampentrexport)
 * [Factura Exportación (Canarias)](#sampentrexportcan)
 * [Factura Entrega de Bienes Depósito Distinto del Aduanero (DDA)](#sampentrdda)
+* [Factura emitida REAGYP](#sampentrreagyp)
 
 
 [Interoperabilidad COM](#comiterop) 
@@ -2873,6 +2874,65 @@ else
 
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+```
+
+<a name="sampentrreagyp"/>
+
+### Factura emitida REAGYP
+
+Cuando el destinatario de las facturas de operaciones englobadas en el régimen especial de la agricultura, ganadería y pesca; emite los recibos de las compensaciones agrarias.
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-008010", new DateTime(2025, 8, 25), "B12959755")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "IRENE SOLUTIONS SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "OPERACION EN REAGYP",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenEspecialAgriculturaArt25Ley19_1994, // REAGYP
+            TaxBase = 100m,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Establecemos los valores que indican que la factura está emitida por el destinatario
+var registroAlta = invoiceEntry.Registro as RegistroAlta;
+            
+registroAlta.EmitidaPorTerceroODestinatario = EmitidaPorTerceroODestinatario.D;
+registroAlta.EmitidaPorTerceroODestinatarioSpecified = true;
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
 ```
 
 <a name="comiterop"/>
