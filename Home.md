@@ -972,9 +972,9 @@ En ocasiones podemos tener la necesidad de trabajar con distintas opciones de co
 > El certificado para las comunicaciones se puede gestionar directamente mediante la propiedad estática Certificate de la clase Wsd. Cambiar el valor de esta propiedad nos permite ir alternando certificados. También es importante señalar que si esta propiedad es nula, cada  vez que se realiza un envío el sistema carga el certificado establecido en la configuración. Sin embargo si el valor de Certificate está establecido, se utilizará este certificado para las comunicaciones, sin necesidad de realizar la carga para cada petición.
 
 ```C#
-            Wsd.Certificate = new X509Certificate2(@"C:\cert.p12", "12345", X509KeyStorageFlags.Exportable);
+Wsd.Certificate = new X509Certificate2(@"C:\cert.p12", "12345", X509KeyStorageFlags.Exportable);
 
-``
+```
 
 Una aproximación para resolver este tipo de situaciones es la de utilizar un archivo de configuración distinto por cada obligado tributario (OT), e ir cargando la configuración de trabajo del sistema según trabajemos con uno u otro.
 
