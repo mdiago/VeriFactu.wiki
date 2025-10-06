@@ -112,6 +112,12 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Interoperabilidad COM - Ejemplo Factura Recargo de Equivalencia](#comiteropfrareq) 
 
+[Interoperabilidad COM - Ejemplo Factura Exenta](#comiteropfraex) 
+
+[Interoperabilidad COM - Ejemplo Factura Rectificativa](#comiteropfrarec) 
+
+[Interoperabilidad COM - Ejemplo Factura Rectificativa por Sustitución](#comiteropfrarecs) 
+
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
 [Subsanación de registros de facturación enviados](#checkerror)
@@ -3204,7 +3210,7 @@ En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta co
 
 ## Interoperabilidad COM - Ejemplo Factura Recargo de Equivalencia
 
-Ejemplo de factura con recargo de equivalencia.
+Ejemplo de factura con recargo de equivalencia. En esta factura informamos también en los TaxItems del tipo de recargo de equivalencia y la cuota.
 
 ```vbnet 
 
@@ -3247,6 +3253,153 @@ Ejemplo de factura con recargo de equivalencia.
 
 
 ```
+
+<a name="comiteropfraex"/>
+
+## Interoperabilidad COM - Ejemplo Factura Exenta
+
+Ejemplo de factura exenta. En esta factura informamos del tipo de exención en TaxItems. E1: Exenta por el artículo 20 (Exenciones en operaciones interiores).
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceID = "2/EXENTA"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "B44531212"
+        .BuyerName = "WEFINZ SOLUTIONS SL"
+        .Text = "CURSO DE FORMACION, SERVICIOS MEDICOS..."
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxException = "E1"
+        .TaxBase = 1000
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+  
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+
+```
+
+<a name="comiteropfrarec"/>
+
+## Interoperabilidad COM - Ejemplo Factura Rectificativa
+
+En este ejemplo enviamos una factura rectificativa por diferencias (la más habitual).
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceType = "R1"
+        .RectificationType = "I"
+        .InvoiceID = "2/REQUIV"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "B44531218"
+        .BuyerName = "WEFINZ SOLUTIONS SL"
+        .Text = "PRUEBA FACTURA RECTIFICATIVA"
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxBase = 1000
+        .TaxRate = 21
+        .TaxAmount = 210
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+  
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+
+```
+<a name="comiteropfrarecs"/>
+
+## Interoperabilidad COM - Ejemplo Factura Rectificativa por Sustitución
+
+En este ejemplo enviamos una factura rectificativa por sustitución. Tenemos que informar datos de la factura sustituida.
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceType = "R1"
+        .InvoiceID = "9/RECTIFS/100"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "B44531218"
+        .BuyerName = "WEFINZ SOLUTIONS SL"
+        .Text = "RECTIFICATIVA POR SUSTITUCION"
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxBase = 1000
+        .TaxRate = 21
+        .TaxAmount = 210
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+    
+    Dim substitution As New VeriFactu.VfTaxItem ' Información sustituida
+    
+    With substitution
+        .TaxBase = 100
+        .TaxAmount = 21
+    End With
+    
+    invoice.SetSubstitution substitution
+  
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+
+
+```
+
 <a name="resend"/>
 
 ## Reenvío de una factura no enviada por fallo en las comunicaciones
