@@ -103,6 +103,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura Exportación (Canarias)](#sampentrexportcan)
 * [Factura Entrega de Bienes Depósito Distinto del Aduanero (DDA)](#sampentrdda)
 * [Factura emitida REAGYP](#sampentrreagyp)
+* [Factura emitida Inversión del Sujeto Pasivo](#sampentrisp)
 
 
 [Interoperabilidad COM](#comiterop) 
@@ -2891,6 +2892,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 Cuando el destinatario de las facturas de operaciones englobadas en el régimen especial de la agricultura, ganadería y pesca; emite los recibos de las compensaciones agrarias.
 
 ```C#
+
 // Creamos una instacia de la clase factura
 var invoice = new Invoice("GIT-EJ-008010", new DateTime(2025, 8, 25), "B12959755")
 {
@@ -2942,7 +2944,59 @@ else
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ```
+<a name="sampentrisp"/>
 
+## Factura emitida Inversión del Sujeto Pasivo
+
+Ejemplo de factura emitida con inversión del sujeto pasivo. Incluimos únicamente la base imponible indicando que la calificación operación de la línea de detalle es 'S2'.
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-00284069", new DateTime(2025, 10, 6), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "VENTA DE CHATARRA",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxType = CalificacionOperacion.S2,
+            TaxBase = 1000,
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+
+```
 <a name="comiterop"/>
 
 ## Interoperabilidad COM
