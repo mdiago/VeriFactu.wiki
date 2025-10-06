@@ -3164,9 +3164,7 @@ Ejemplo validación NIF
 
 ## Interoperabilidad COM - Ejemplo Factura con Inversión del Sujeto Pasivo
 
-Siempre puedes reintentar el envío, en caso de que exista el registro la AEAT te devolverá el mensaje "Registro de facturación duplicado."
-
-En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta correspondiente a una factura ya enviada:
+En el siguiente ejemplo se muestra el envío de una factura con inversión del sujeto pasivo. Debemos indicar en el detalle de los impuestos la calificación operación 'S2'.
 
 ```vbnet 
 
