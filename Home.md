@@ -116,7 +116,9 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Interoperabilidad COM - Ejemplo Factura Rectificativa](#comiteropfrarec) 
 
-[Interoperabilidad COM - Ejemplo Factura Rectificativa por Sustitución](#comiteropfrarecs) 
+[Interoperabilidad COM - Ejemplo Factura Rectificativa por Sustitución](#comiteropfrarecs)
+
+[Interoperabilidad COM - Ejemplo Anulación Factura](#comiteropfraanul)  
 
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
@@ -3394,6 +3396,39 @@ En este ejemplo enviamos una factura rectificativa por sustitución. Tenemos que
     Debug.Print altaResult.ResultCode
     Debug.Print altaResult.ResultMessage
     Debug.Print altaResult.CSV
+
+
+```
+
+<a name="comiteropfraanul"/>
+
+## Interoperabilidad COM - Ejemplo Anulación Factura
+
+En este ejemplo anulamos la factura F-258 de 06/07/2025 que enviamos con anterioridad.
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceID = "F-258"
+        .InvoiceDate = CDate("06/07/2025")
+        .SellerID = "B44531218"
+        .SellerName = "WEFINZ SOLUTIONS SL"
+    End With
+    
+    ' Resultado de la operación de anulación a la AEAT
+    Dim anulacionResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de anulación de la factura
+    Set anulacionResult = invoice.Delete
+    
+    ' Muestra el resultado del envío
+    Debug.Print anulacionResult.ResultCode
+    Debug.Print anulacionResult.ResultMessage
+    Debug.Print anulacionResult.CSV
 
 
 ```
