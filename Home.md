@@ -108,7 +108,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Interoperabilidad COM](#comiterop) 
 
-[Interoperabilidad COM - Factura con Inversión del Sujeto Pasivo](#comiteropfraisp) 
+[Interoperabilidad COM - Ejemplo Factura con Inversión del Sujeto Pasivo](#comiteropfraisp) 
 
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
