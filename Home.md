@@ -108,6 +108,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Interoperabilidad COM](#comiterop) 
 
+[Interoperabilidad COM - Factura con Inversión del Sujeto Pasivo](#comiteropfraisp) 
+
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
 [Subsanación de registros de facturación enviados](#checkerror)
@@ -3150,7 +3152,51 @@ Ejemplo validación NIF
     Debug.Print err ' Muestra errores NIF
 
 ```
+<a name="comiteropfraisp"/>
 
+## Interoperabilidad COM - Ejemplo Factura con Inversión del Sujeto Pasivo
+
+Siempre puedes reintentar el envío, en caso de que exista el registro la AEAT te devolverá el mensaje "Registro de facturación duplicado."
+
+En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta correspondiente a una factura ya enviada:
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceID = "003/ISP"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "U19769702"
+        .BuyerName = "NEBULA Y ASOCIACION VALENCIANA ASTRONOMIA"
+        .Text = "VENTA DE CHATARRA"
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxType = "S2"
+        .TaxBase = 1000
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+  
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+
+```
 <a name="resend"/>
 
 ## Reenvío de una factura no enviada por fallo en las comunicaciones
