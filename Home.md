@@ -110,6 +110,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Interoperabilidad COM - Ejemplo Factura con Inversión del Sujeto Pasivo](#comiteropfraisp) 
 
+[Interoperabilidad COM - Ejemplo Factura Recargo de Equivalencia](#comiteropfrareq) 
+
 [Reenvío de una factura no enviada por fallo en las comunicaciones](#resend)
 
 [Subsanación de registros de facturación enviados](#checkerror)
@@ -3171,8 +3173,8 @@ En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta co
         .InvoiceDate = DateTime.Now
         .SellerID = "B12959755"
         .SellerName = "IRENE SOLUTIONS SL"
-        .BuyerID = "U19769702"
-        .BuyerName = "NEBULA Y ASOCIACION VALENCIANA ASTRONOMIA"
+        .BuyerID = "B44531218"
+        .BuyerName = "WEFINZ SOLUTIONS SL"
         .Text = "VENTA DE CHATARRA"
     End With
     
@@ -3195,6 +3197,54 @@ En el siguiente ejemplo se vuelve a enviar el archivo xml de registro de alta co
     Debug.Print altaResult.ResultCode
     Debug.Print altaResult.ResultMessage
     Debug.Print altaResult.CSV
+
+```
+
+<a name="comiteropfrareq"/>
+
+## Interoperabilidad COM - Ejemplo Factura Recargo de Equivalencia
+
+Ejemplo de factura con recargo de equivalencia.
+
+```vbnet 
+
+    Dim invoice As New VeriFactu.VfInvoice ' Factura
+    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    
+    ' Datos factura
+    With invoice
+        .InvoiceID = "2/REQUIV"
+        .InvoiceDate = DateTime.Now
+        .SellerID = "B12959755"
+        .SellerName = "IRENE SOLUTIONS SL"
+        .BuyerID = "12345678Z"
+        .BuyerName = "AUTONOMO CONRECARGO EQUIVALENCIA"
+        .Text = "VENTA EN RECARGO DE EQUIVALENCIA"
+    End With
+    
+    ' Datos línea de impuestos
+    With taxItem
+        .TaxBase = 1000
+        .TaxRate = 21
+        .TaxAmount = 210
+        .TaxRateSurcharge = 5.2
+        .TaxAmountSurcharge = 52
+    End With
+    
+    ' Añadimos la línea de impuestos a la factura
+    invoice.InsertTaxItem taxItem
+  
+    ' Resultado de la operación de alta a la AEAT
+    Dim altaResult As VeriFactu.VfInvoiceResult
+    
+    ' Envía el registro de alta de la factura
+    Set altaResult = invoice.Send
+    
+    ' Muestra el resultado del envío
+    Debug.Print altaResult.ResultCode
+    Debug.Print altaResult.ResultMessage
+    Debug.Print altaResult.CSV
+
 
 ```
 <a name="resend"/>
