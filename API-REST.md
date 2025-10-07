@@ -294,12 +294,14 @@ curl_close($ch);
 * Recuerda sustituir "your service key" por la clave válida que te haya sido asignada.
 
 
-## Ejemplos en .NET (C# y Visual Basic)
+# Ejemplos de uso del API REST VeriFactu en .NET
 
 A continuación mostramos cómo realizar llamadas al API REST de Veri*Factu desde aplicaciones .NET.  
 Recuerda sustituir el campo `ServiceKey` por tu clave real de acceso.
 
-### 📌 Ejemplo en C# – Generar Código QR
+---
+
+## 📌 Ejemplo en C# – Generar Código QR
 ```csharp
 using System;
 using System.Net.Http;
@@ -338,8 +340,10 @@ class Program
         Console.WriteLine(body);
     }
 }
+```
 
-
+## 📌 Ejemplo en C# – Crear Factura
+```csharp
 using System;
 using System.Net.Http;
 using System.Text;
@@ -382,7 +386,12 @@ class Program
         Console.WriteLine(body);
     }
 }
+```
 
+---
+
+## 📌 Ejemplo en Visual Basic – Generar Código QR
+```vbnet
 Imports System
 Imports System.Net.Http
 Imports System.Text
@@ -414,7 +423,10 @@ Module Program
         Console.WriteLine(body)
     End Function
 End Module
+```
 
+## 📌 Ejemplo en Visual Basic – Crear Factura
+```vbnet
 Imports System
 Imports System.Net.Http
 Imports System.Text
@@ -451,3 +463,11 @@ Module Program
         Console.WriteLine(body)
     End Function
 End Module
+```
+
+---
+
+⚠️ **Notas importantes**  
+- Los endpoints de pruebas están disponibles en `https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/`.  
+- Sustituir `ServiceKey` por la clave real que se obtiene al registrarse en el panel de la API.  
+- Los ejemplos muestran únicamente llamadas básicas; el modelo de datos admite más campos según la casuística de la factura.  
