@@ -338,3 +338,116 @@ class Program
         Console.WriteLine(body);
     }
 }
+
+
+using System;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+class Program
+{
+    private static readonly HttpClient http = new HttpClient();
+
+    static async Task Main()
+    {
+        var url = "https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create";
+
+        var payload = new
+        {
+            ServiceKey = "zfzxgzxgcxzgdsaaaaa",
+            Status = "POST",
+            InvoiceType = "F1",
+            InvoiceID = "FRTEST1752504601220",
+            InvoiceDate = DateTime.UtcNow.ToString("o"),
+            SellerID = "B12959755",
+            CompanyName = "IRENE SOLUTIONS SL",
+            RelatedPartyID = "B44531218",
+            RelatedPartyName = "WEFINZ SOLUTIONS SL",
+            Text = "SERVICIOS INFORMATICOS",
+            TaxItems = new[]
+            {
+                new { TaxScheme = "01", TaxType = "S1", TaxRate = 21, TaxBase = 11.99, TaxAmount = 2.52 }
+            }
+        };
+
+        var json = JsonSerializer.Serialize(payload);
+        using var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        using var resp = await http.PostAsync(url, content);
+        var body = await resp.Content.ReadAsStringAsync();
+
+        Console.WriteLine($"Status: {(int)resp.StatusCode}");
+        Console.WriteLine(body);
+    }
+}
+
+Imports System
+Imports System.Net.Http
+Imports System.Text
+Imports System.Text.Json
+Imports System.Threading.Tasks
+
+Module Program
+    Private ReadOnly http As New HttpClient()
+
+    Async Function Main() As Task
+        Dim url = "https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetQrCode"
+
+        Dim payload = New With {
+            .ServiceKey = "your service key",
+            .InvoiceID = "FRTEST1734699642488",
+            .InvoiceDate = "2024-12-20T13:00:42.488Z",
+            .SellerID = "B12959755",
+            .CompanyName = "IRENE SOLUTIONS SL",
+            .TaxItems = {New With {.TaxBase = 11.99, .TaxAmount = 2.52}}
+        }
+
+        Dim json = JsonSerializer.Serialize(payload)
+        Dim content = New StringContent(json, Encoding.UTF8, "application/json")
+
+        Dim resp = Await http.PostAsync(url, content)
+        Dim body = Await resp.Content.ReadAsStringAsync()
+
+        Console.WriteLine($"Status: {CInt(resp.StatusCode)}")
+        Console.WriteLine(body)
+    End Function
+End Module
+
+Imports System
+Imports System.Net.Http
+Imports System.Text
+Imports System.Text.Json
+Imports System.Threading.Tasks
+
+Module Program
+    Private ReadOnly http As New HttpClient()
+
+    Async Function Main() As Task
+        Dim url = "https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/Create"
+
+        Dim payload = New With {
+            .ServiceKey = "zfzxgzxgcxzgdsaaaaa",
+            .Status = "POST",
+            .InvoiceType = "F1",
+            .InvoiceID = "FRTEST1752504601220",
+            .InvoiceDate = DateTime.UtcNow.ToString("o"),
+            .SellerID = "B12959755",
+            .CompanyName = "IRENE SOLUTIONS SL",
+            .RelatedPartyID = "B44531218",
+            .RelatedPartyName = "WEFINZ SOLUTIONS SL",
+            .Text = "SERVICIOS INFORMATICOS",
+            .TaxItems = {New With {.TaxScheme = "01", .TaxType = "S1", .TaxRate = 21, .TaxBase = 11.99, .TaxAmount = 2.52}}
+        }
+
+        Dim json = JsonSerializer.Serialize(payload)
+        Dim content = New StringContent(json, Encoding.UTF8, "application/json")
+
+        Dim resp = Await http.PostAsync(url, content)
+        Dim body = Await resp.Content.ReadAsStringAsync()
+
+        Console.WriteLine($"Status: {CInt(resp.StatusCode)}")
+        Console.WriteLine(body)
+    End Function
+End Module
