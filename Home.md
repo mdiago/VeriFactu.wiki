@@ -2128,7 +2128,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryRectif.Response}");
 
 ### Factura rectificativa sustitutiva
 
-Para crear una factura rectificativa por sustitución, debemos modificar el registro de alta generado por la capa de negocio, ya que esta genera las rectificativas como tipo 'I' (por diferencias) de forma predeterminada. Deberemos modificar directamente el registro de alta informando del bloque 'ImporteRectificacion' y cambiando el tipo de rectificativa.
+Ejemplo de creación de una factura rectificativa sustitutiva.
 
 ```csharp 
 
