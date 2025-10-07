@@ -292,3 +292,49 @@ curl_close($ch);
 * Puedes utilizar json_decode($response, true) si necesitas acceder a los datos como array asociativo.
 
 * Recuerda sustituir "your service key" por la clave válida que te haya sido asignada.
+
+
+## Ejemplos en .NET (C# y Visual Basic)
+
+A continuación mostramos cómo realizar llamadas al API REST de Veri*Factu desde aplicaciones .NET.  
+Recuerda sustituir el campo `ServiceKey` por tu clave real de acceso.
+
+### 📌 Ejemplo en C# – Generar Código QR
+```csharp
+using System;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+class Program
+{
+    private static readonly HttpClient http = new HttpClient();
+
+    static async Task Main()
+    {
+        var url = "https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/GetQrCode";
+
+        var payload = new
+        {
+            ServiceKey = "your service key",
+            InvoiceID = "FRTEST1734699642488",
+            InvoiceDate = "2024-12-20T13:00:42.488Z",
+            SellerID = "B12959755",
+            CompanyName = "IRENE SOLUTIONS SL",
+            TaxItems = new[]
+            {
+                new { TaxBase = 11.99, TaxAmount = 2.52 }
+            }
+        };
+
+        var json = JsonSerializer.Serialize(payload);
+        using var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        using var resp = await http.PostAsync(url, content);
+        var body = await resp.Content.ReadAsStringAsync();
+
+        Console.WriteLine($"Status: {(int)resp.StatusCode}");
+        Console.WriteLine(body);
+    }
+}
