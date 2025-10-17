@@ -2457,9 +2457,8 @@ var invoice = new Invoice("GIT-EJ25-00001", new DateTime(2025, 1, 9), "B72877814
     TaxItems = new List<TaxItem>() {
         new TaxItem()
         {
-            TaxRate = 21,
-            TaxBase = 100,
-            TaxAmount = 21
+            TaxException = CausaExencion.E5,
+            TaxBase = 100
         }
     }
 };
