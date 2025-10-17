@@ -104,6 +104,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura Entrega de Bienes Depósito Distinto del Aduanero (DDA)](#sampentrdda)
 * [Factura emitida REAGYP](#sampentrreagyp)
 * [Factura emitida Inversión del Sujeto Pasivo](#sampentrisp)
+* [Factura emitida regímenes previstos en el Capítulo XI del Título IX (OSS e IOSS)](#sampentross)
 
 
 [Interoperabilidad COM](#comiterop) 
@@ -3009,6 +3010,71 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 
 ```
+<a name="sampentross"/>
+
+## Factura emitida regímenes previstos en el Capítulo XI del Título IX (OSS e IOSS)
+
+Vemos el ejemplo de una venta online a particular portugués de bienes por 200 euros. Se incluye la cuota de IVA portugues al 23% de 46 euros que posteriormente se declarará en el modelo 369 y será ingresada en Portugal por la AEAT.
+En VERI*FACTU no se tiene en cuenta este importe ya que se trata de una operación no sujeta al IVA en España.
+
+```C#
+// Ejemplo venta online a particular portugués de bienes por 200 euros.
+// Se incluye la cuota de IVA portugues al 23% de 46 euros que posteriormente
+// se declarará en el modelo 369 y será ingresada en Portugal por la AEAT.
+// En VERI*FACTU no se tiene en cuenta este importe ya que se trata de una
+// operación no sujeta al IVA en España.
+
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("GIT-EJ-251017-0003", new DateTime(2025, 10, 17), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "99999",
+    BuyerName = "CLIENTE PARTICULAR PORTUGUES",
+    BuyerCountryID = "PT",
+    BuyerIDType = IDType.OTRO_DOC_PROBATORIO,
+    Text = "VENTAS TIENDA ONLINE EN PORTUGAL",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxType = CalificacionOperacion.N2,
+            TaxScheme = ClaveRegimen.IossRegEspMin,
+            TaxBase = 200
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntry = new InvoiceEntry(invoice);
+
+// Guardamos la factura
+invoiceEntry.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Status}");
+
+if (invoiceEntry.Status == "Correcto")
+{
+
+    // Consultamos el CSV
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.CSV}");
+
+}
+else
+{
+
+    // Consultamos el error
+    Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.ErrorCode}: {invoiceEntry.ErrorDescription}");
+
+}
+
+// Consultamos el resultado devuelto por la AEAT
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
+
+
+
+```
+
 <a name="comiterop"/>
 
 ## Interoperabilidad COM
