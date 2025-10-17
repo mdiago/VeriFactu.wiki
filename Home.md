@@ -3014,7 +3014,7 @@ Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
 ## Factura emitida regímenes previstos en el Capítulo XI del Título IX (OSS e IOSS)
 
-Vemos el ejemplo de una venta online a particular portugués de bienes por 200 euros. Se incluye la cuota de IVA portugues al 23% de 46 euros que posteriormente se declarará en el modelo 369 y será ingresada en Portugal por la AEAT.
+Vemos el ejemplo de una venta online, a un cliente particular portugués, de bienes por 200 euros. Se incluye la cuota de IVA portugues al 23% de 46 euros que posteriormente se declarará en el modelo 369 y será ingresada en Portugal por la AEAT.
 En VERI*FACTU no se tiene en cuenta este importe ya que se trata de una operación no sujeta al IVA en España.
 
 ```C#
