@@ -105,6 +105,7 @@ A continuación, se detallan los apartados principales de esta documentación:
 * [Factura emitida REAGYP](#sampentrreagyp)
 * [Factura emitida Inversión del Sujeto Pasivo](#sampentrisp)
 * [Factura emitida regímenes previstos en el Capítulo XI del Título IX (OSS e IOSS)](#sampentross)
+* [Factura emitida en sustitución de factura simplificada](#sampentrf3)
 
 
 [Interoperabilidad COM](#comiterop) 
@@ -3071,6 +3072,73 @@ else
 // Consultamos el resultado devuelto por la AEAT
 Debug.Print($"Respuesta de la AEAT:\n{invoiceEntry.Response}");
 
+```
+<a name="sampentrf3"/>
+
+## Factura emitida en sustitución de factura simplificada
+
+En este ejemplo primero enviamos una factura simplificada y luego una F3 en sustitución de la misma.
+
+```C#
+// Creamos una instacia de la clase factura: F2 factura simplificada
+var invoiceF2 = new Invoice("TICKET-EJ-F2-251017-003", new DateTime(2025, 10, 17), "B72877814")
+{
+    InvoiceType = TipoFactura.F2,
+    SellerName = "WEFINZ GANDIA SL",
+    Text = "CONSUMICIONES VARIAS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 10,
+            TaxBase = 100,
+            TaxAmount = 10
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntryF2 = new InvoiceEntry(invoiceF2);
+
+// Guardamos la factura
+invoiceEntryF2.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryF2.Status}");
+
+// Creamos una instacia de la clase factura: F3
+var invoiceF3 = new Invoice("FACTURA-EJ-F2-251017-003", new DateTime(2025, 10, 17), "B72877814")
+{
+    InvoiceType = TipoFactura.F3,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B12959755",
+    BuyerName = "IRENE SOLUTIONS SL",
+    Text = "CONSUMICIONES VARIAS",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 10,
+            TaxBase = 100,
+            TaxAmount = 10
+        }
+    },
+    RectificationItems = new List<RectificationItem>() 
+    { 
+        new RectificationItem()
+        { 
+            InvoiceID = "TICKET-EJ-F2-251017-001",
+            InvoiceDate = new DateTime(2024, 10, 17)
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntryF3 = new InvoiceEntry(invoiceF3);
+
+// Guardamos la factura
+invoiceEntryF3.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryF2.Status}");
 
 
 ```
