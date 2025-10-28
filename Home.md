@@ -3439,34 +3439,44 @@ En este ejemplo enviamos una factura rectificativa por diferencias (la más habi
 
 ```vbnet 
 
-    Dim invoice As New VeriFactu.VfInvoice ' Factura
-    Dim taxItem As New VeriFactu.VfTaxItem ' Línea de impuestos
+    Dim invoice As New Verifactu.VfInvoice ' Factura
+    Dim taxItem As New Verifactu.VfTaxItem ' Línea de impuestos
+    Dim recItem As New Verifactu.VfRectificationItem
     
     ' Datos factura
     With invoice
         .InvoiceType = "R1"
         .RectificationType = "I"
-        .InvoiceID = "2/REQUIV"
+        .InvoiceID = "R004/RETIF"
         .InvoiceDate = DateTime.Now
         .SellerID = "B12959755"
         .SellerName = "IRENE SOLUTIONS SL"
         .BuyerID = "B44531218"
         .BuyerName = "WEFINZ SOLUTIONS SL"
-        .Text = "PRUEBA FACTURA RECTIFICATIVA"
+        .Text = " PRUEBA DE FACTURA RECTIFICATIVA VERIFACTU"
     End With
     
     ' Datos línea de impuestos
     With taxItem
-        .TaxBase = 1000
+        .TaxBase = -1000
         .TaxRate = 21
-        .TaxAmount = 210
+        .TaxAmount = -210
+    End With
+    
+    ' Información factura rectificada
+    With recItem
+        .InvoiceDate = DateTime.Now
+        .InvoiceID = "FR0001"
     End With
     
     ' Añadimos la línea de impuestos a la factura
     invoice.InsertTaxItem taxItem
+    
+    ' Añadimos la información de la factura rectificada a la factura
+    invoice.InsertRectificationItem recItem
   
     ' Resultado de la operación de alta a la AEAT
-    Dim altaResult As VeriFactu.VfInvoiceResult
+    Dim altaResult As Verifactu.VfInvoiceResult
     
     ' Envía el registro de alta de la factura
     Set altaResult = invoice.Send
