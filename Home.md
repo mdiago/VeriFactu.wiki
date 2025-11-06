@@ -30,7 +30,7 @@ Esta se trata de la segunda aplicación de esta tecnología en España a nivel t
 
 ***No todo el mundo está obligado a utilizar el sistema definido en esta nueva normativa:***
 
-**No obligados:** Si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...) o si emite facturas en papel sin el uso de ningún sistema informático.
+**No obligados:** Si está en el SII, si no actúa como empresario (alquiler de locales o viviendas por parte de particulares...) o si emite facturas en papel, word, excel... sin el uso de ningún sistema informático.
 
 Si es un empresario no acogido al SII que utiliza un sistema informático para la emisión de sus facturas, este sistema tiene que cumplir con lo establecido en VERI * FACTU.
 
