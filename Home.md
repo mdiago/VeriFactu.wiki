@@ -3125,7 +3125,7 @@ var invoiceF3 = new Invoice("FACTURA-EJ-F2-251017-003", new DateTime(2025, 10, 1
         new RectificationItem()
         { 
             InvoiceID = "TICKET-EJ-F2-251017-001",
-            InvoiceDate = new DateTime(2024, 10, 17)
+            InvoiceDate = new DateTime(2025, 10, 17)
         }
     }
 };
