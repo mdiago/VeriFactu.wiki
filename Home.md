@@ -866,6 +866,22 @@ private void CheckInvoices(List<InvoiceAction> invoiceActionList, RespuestaRegFa
 }
 
 /// <summary>
+/// Este procedimiento se utiliza pra recoger el error del envío de la cola
+/// una vez finalizado el envío y tratar el resultado.
+/// </summary>
+/// <param name="invoiceActionList">Lista de acciones de factura.</param>
+/// <param name="ex">Excepción que ha impedido obtener la respuesta de la AEAT.</param>
+private void CheckError(List<InvoiceAction> invoiceActionList, Exception ex)
+{
+
+    Debug.Print($"Error al enviar a la AEAT: {ex.Message}.");
+
+    foreach (var invoiceAction in invoiceActionList)
+        Debug.Print($"Fectura {invoiceAction} no ha sido envíada por el error: {ex.Message}.");
+
+}
+
+/// <summary>
 /// Envía dos facturas a la cola de envío, una correcta y otra incorrecta.
 /// </summary>
 private void EjFlowControlWithCheckInvoices()
@@ -885,6 +901,9 @@ private void EjFlowControlWithCheckInvoices()
 
     // Añadimos manejador del evento SentFinished
     InvoiceQueue.SentFinished = CheckInvoices;
+
+    // Añadimos manejador del evento SentError
+    InvoiceQueue.SentError = CheckError;
 
     // Creamos una instancia de la clase factura INCORRECTA
     var invoiceKo = new Invoice($"TEST{testId}001-KO".PadLeft(8, '0'), new DateTime(2025, 2, 4), "B75484220")
