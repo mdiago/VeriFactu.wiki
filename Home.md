@@ -877,7 +877,7 @@ private void CheckError(List<InvoiceAction> invoiceActionList, Exception ex)
     Debug.Print($"Error al enviar a la AEAT: {ex.Message}.");
 
     foreach (var invoiceAction in invoiceActionList)
-        Debug.Print($"Fectura {invoiceAction} no ha sido envíada por el error: {ex.Message}.");
+        Debug.Print($"Factura {invoiceAction} no ha sido envíada por el error: {ex.Message}.");
 
 }
 
