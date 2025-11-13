@@ -1628,6 +1628,50 @@ else
 }
 
 ```
+### Factura con IVA no sujeto API REST
+
+Operación no sujeta por artículo 7 LIVA (transmisiones de patrimonio empresarial...).
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("FEJ002-NS-99", new DateTime(2025, 11, 12), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "OPERACION NO SUJETA ART 7 LIVA",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxScheme = ClaveRegimen.RegimenGeneral,
+            TaxType = CalificacionOperacion.N1,
+            TaxBase = 1000,
+        }
+    }
+};
+
+dynamic result = ApiClient.Create(invoice);
+
+if (result.ResultCode != 0)
+{
+
+    Debug.Print($"Se ha producido un error al llamar al API: {result.ResultMessage}");
+
+}
+else
+{
+
+    var csv = $"{result.Return.CSV}";
+
+    if (!string.IsNullOrEmpty(csv))
+        Debug.Print($"Documento envíado con CSV: {csv}");
+    else
+        Debug.Print($"El envío no se ha realizado con éxito: {result.Return.ErrorDescription}");
+
+}
+
+```
 
 ### Validación de un NIF API REST
 
