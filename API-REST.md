@@ -471,3 +471,73 @@ End Module
 - Los endpoints de pruebas están disponibles en `https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/`.  
 - Sustituir `ServiceKey` por la clave real que se obtiene al registrarse en el panel de la API.  
 - Los ejemplos muestran únicamente llamadas básicas; el modelo de datos admite más campos según la casuística de la factura.  
+
+## VB6
+
+### Ejemplo llamada validación NIF (básico si control encoding UTF-8)
+
+```vb
+Private Sub ValidarNif()
+
+    Dim url As String
+    Dim body As String
+    Dim xmlhttp As Object
+
+    On Error GoTo ErrHandler
+
+    ' URL del endpoint de VeriFactu (ejemplo)
+    url = "https://facturae.irenesolutions.com/verifactu/Taxes/Verifactu/Invoices/ValidateNIF"
+
+    ' JSON de la petición (IMPORTANTE: sin secuencias "\n" dentro del JSON)
+    body = "{""ServiceKey"":""AQUI_TU_SERVICEKEY""," & _
+           """RelatedPartyID"":""B44531218""," & _
+           """RelatedPartyName"":""WEFINZ SOLUTIONS SL""}"
+
+    ' Crear el objeto HTTP
+    Set xmlhttp = CreateObject("MSXML2.ServerXMLHTTP")
+
+    ' Abrir la conexión (POST síncrono)
+    xmlhttp.Open "POST", url, False
+
+    ' Cabeceras
+    xmlhttp.setRequestHeader "Content-Type", "application/json"
+    xmlhttp.setRequestHeader "Accept", "application/json"
+
+    ' Enviar la petición
+    xmlhttp.send body
+
+    ' Comprobar el resultado
+    If xmlhttp.Status = 200 Then
+        ' Aquí puedes parsear el JSON de respuesta;
+        ' para depuración mostramos directamente el texto
+        MsgBox xmlhttp.responseText
+    Else
+        MsgBox "Error al llamar al API. HTTP " & xmlhttp.Status & " - " & xmlhttp.statusText, _
+               vbExclamation, "Error VeriFactu"
+    End If
+
+    ' Liberar recursos
+    Set xmlhttp = Nothing
+    Exit Sub
+
+ErrHandler:
+    MsgBox "Error VB6: " & Err.Number & " - " & Err.Description, vbCritical, "Error"
+
+End Sub
+
+
+```
+
+---
+
+⚠️ **Notas importantes**  
+- **No añadas "\n" dentro del string JSON.** En VB6 esa secuencia se envía literalmente (barra + n), no como salto de línea.
+- Si quieres **partir el JSON en varias líneas** por legibilidad, hazlo con concatenaciones de VB6 (& _) pero sin añadir caracteres extra dentro del JSON. Por ejemplo:
+```
+body = "{""ServiceKey"":""...""," & _
+       """RelatedPartyID"":""...""," & _
+       """RelatedPartyName"":""...""}"
+
+```
+
+- En un escenario más avanzado, convertir el cuerpo a UTF-8 usando ADODB.Stream antes de enviarlo.
