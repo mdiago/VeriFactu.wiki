@@ -541,3 +541,70 @@ body = "{""ServiceKey"":""...""," & _
 ```
 
 - En un escenario más avanzado, convertir el cuerpo a UTF-8 usando ADODB.Stream antes de enviarlo.
+
+### Ejemplo llamada validación NIF (envío explícito en UTF-8 con ADODB.Stream)
+
+En algunos entornos VB6/Windows antiguos, aunque el código funcione con caracteres simples, pueden aparecer problemas cuando el JSON contiene acentos, eñes u otros caracteres no ASCII.
+
+Para asegurarnos de que el cuerpo se envía realmente en UTF-8, podemos usar ADODB.Stream para convertir el string a un array de bytes UTF-8 antes de llamar a xmlhttp.send.
+
+```vb
+
+Private Sub ValidarNifUtf8()
+
+    Dim url As String
+    Dim body As String
+    Dim xmlhttp As Object
+    Dim stm As Object       ' ADODB.Stream
+    Dim bytes As Variant
+
+    On Error GoTo ErrHandler
+
+    url = "https://facturae.irenesolutions.com/verifactu/Taxes/Verifactu/Invoices/ValidateNIF"
+
+    ' JSON con posibles caracteres especiales (ñ, tildes, etc.)
+    body = "{""ServiceKey"":""AQUI_TU_SERVICEKEY""," & _
+           """RelatedPartyID"":""B44531218""," & _
+           """RelatedPartyName"":""WEFINZ SOLUTIONS SL""}"
+
+    ' Crear el objeto HTTP
+    Set xmlhttp = CreateObject("MSXML2.ServerXMLHTTP")
+
+    ' Abrir la conexión (POST síncrono)
+    xmlhttp.Open "POST", url, False
+
+    ' Indicamos explícitamente UTF-8
+    xmlhttp.setRequestHeader "Content-Type", "application/json; charset=utf-8"
+    xmlhttp.setRequestHeader "Accept", "application/json"
+
+    ' Convertir el string a bytes UTF-8 con ADODB.Stream
+    Set stm = CreateObject("ADODB.Stream")
+    stm.Type = 2                 ' adTypeText
+    stm.Charset = "utf-8"
+    stm.Open
+    stm.WriteText body
+    stm.Position = 0
+    stm.Type = 1                 ' adTypeBinary
+    bytes = stm.Read             ' bytes UTF-8 del JSON
+
+    ' Enviar los bytes UTF-8 al servidor
+    xmlhttp.send bytes
+
+    If xmlhttp.Status = 200 Then
+        MsgBox xmlhttp.responseText, vbInformation, "Respuesta VeriFactu"
+    Else
+        MsgBox "Error HTTP " & xmlhttp.Status & " - " & xmlhttp.statusText, _
+               vbExclamation, "Error VeriFactu"
+    End If
+
+    stm.Close
+    Set stm = Nothing
+    Set xmlhttp = Nothing
+    Exit Sub
+
+ErrHandler:
+    MsgBox "Error VB6: " & Err.Number & " - " & Err.Description, vbCritical, "Error"
+
+End Sub
+
+```
