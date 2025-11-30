@@ -3823,6 +3823,8 @@ Directory.Delete(Settings.Current.LogPath, true);
 Directory.Delete(Settings.Current.OutboxPath, true);
 
 ```
+Es importante que tras cambiar los endpoints de la configuración y vaciar los directorios de trabajo de la librería, **forcemos el reinicio de la misma**.
+Si continuamos trabajando con ella, todavía tendrá datos en memoria que pueden producirán errores.
 
 <a name="sign"/>
 
