@@ -2569,7 +2569,7 @@ var invoice = new Invoice("GIT-EJ25-00002", new DateTime(2025, 1, 9), "B72877814
     BuyerID = "P4366918",
     BuyerName = "ESTIVE SOTANO MENGANO",
     BuyerIDType = IDType.PASAPORTE,
-    BuyerCountryID = "US",
+    BuyerCountryID = "ES",
     Text = "SERVICIOS INFORMATICOS",
     TaxItems = new List<TaxItem>() {
         new TaxItem()
