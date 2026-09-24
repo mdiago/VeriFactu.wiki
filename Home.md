@@ -126,6 +126,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Subsanación de registros de facturación enviados](#checkerror)
 
+[Reenvío por incidencia técnica de un registro no enviado previamente](#entryTI)
+
 [Consulta de datos AEAT](#queries)
 
 [Paso a producción del sistema](#reset)
@@ -3771,6 +3773,52 @@ InvoiceQueue.ActiveInvoiceQueue.Add(invoiceEntryKo);
 |**Alta por rechazo:**|RechazoPrevio='X' y Subsanacion='S'|
 
 
+<a name="entryTI"/>
+
+## Reenvío por incidencia técnica de un registro no enviado previamente
+
+Por un problema técnico hemos generado la factura pero no hemos podido en su momento realizar el envío, no hemos utilizado InvoiceEntry.Save() y por lo tanto la factura no existe en el ámbito de datos de la biblioteca, aunque si en el SIF que la utiliza como componente.
+En estos casos podemos utilizar la clase invoiceEntryTI como en el siguiente ejemplo. En este caso el envío marcara el campo indicado:
+
+<img width="440" height="220" alt="image" src="https://github.com/user-attachments/assets/eee198c0-bd01-4fa5-b394-0adf9ab2ade5" />
+
+
+```C#
+// Creamos una instacia de la clase factura
+var invoice = new Invoice("TEST-BCH-20260429-0004", new DateTime(2026, 09, 24), "B72877814")
+{
+    InvoiceType = TipoFactura.F1,
+    SellerName = "WEFINZ GANDIA SL",
+    BuyerID = "B44531218",
+    BuyerName = "WEFINZ SOLUTIONS SL",
+    Text = "PRESTACION SERVICIOS DESARROLLO SOFTWARE",
+    TaxItems = new List<TaxItem>() {
+        new TaxItem()
+        {
+            TaxRate = 4,
+            TaxBase = 10,
+            TaxAmount = 0.4m
+        },
+        new TaxItem()
+        {
+            TaxRate = 21,
+            TaxBase = 100,
+            TaxAmount = 21
+        }
+    }
+};
+
+// Creamos la entrada de la factura
+var invoiceEntryTI = new InvoiceEntryTI(invoice);
+
+// Guardamos la factura
+invoiceEntryTI.Save();
+
+// Consultamos el estado
+Debug.Print($"Respuesta de la AEAT:\n{invoiceEntryTI.Status}, {invoiceEntryTI.CSV}");
+
+
+```
 
 <a name="queries"/>
 
