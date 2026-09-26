@@ -134,6 +134,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Exportación de registros de facturación](#invoiceperiodexport)
 
+[Registros de una exportación de facturación](#invoiceperiodexportfile)
+
 [Utilidades para sistemas NO VERI*FACTU - Firma Xades registros](#sign)
 
 [Comprobación de errores](#checkerr)
@@ -4138,37 +4140,170 @@ El objeto resultante proporciona acceso a la información de los registros de fa
 Esta clase constituye además la base utilizada por otras funcionalidades que necesitan trabajar con los registros originales almacenados por la biblioteca.
 
 
-<a name="invoiceperiodexportfile"/>
+<a name="invoiceperiodexport"/>
 
-## Exportación de registros de facturación a archivo
+## Exportación de registros de facturación
 
-La clase `InvoicePeriodExportFile` permite generar un archivo que contiene los registros de facturación conservados correspondientes a un determinado emisor y período.
+La biblioteca permite recuperar y exportar los registros de facturación correspondientes a un determinado emisor y período mediante la clase `InvoicePeriodExport`.
 
-La exportación utiliza los archivos XML originales almacenados por la biblioteca.
+Esta funcionalidad resulta especialmente relevante en sistemas NO VERI*FACTU, en los que los registros de facturación son conservados localmente por el sistema informático de facturación.
 
-Los registros exportados **no se eliminan de su ubicación original**, por lo que la operación de exportación no altera el sistema de conservación de registros.
+Para realizar la exportación se indica el NIF del emisor y el período que se desea recuperar, expresado en formato `yyyyMM`.
 
-Puede realizarse una exportación de la siguiente forma:
+Por ejemplo, para recuperar los registros correspondientes a septiembre de 2026:
 
 ```csharp
-// NIF del obligado tributario.
+using VeriFactu.DataStore;
+
+// NIF del emisor.
 var sellerID = "B12959755";
 
-// Período que queremos exportar.
-var period = new DateTime(2026, 9, 1);
+// Período en formato yyyyMM.
+var period = "202609";
 
-// Creamos la exportación.
-var invoicePeriodExportFile =
-    new InvoicePeriodExportFile(sellerID, period);
+// Recuperamos los registros de facturación del período.
+var invoicePeriodExport =
+    new InvoicePeriodExport(sellerID, period);
 ```
 
-El archivo generado contiene los XML correspondientes a los registros de facturación incluidos en el período solicitado.
+Durante la creación de `InvoicePeriodExport`, la biblioteca recupera la información de la cadena de registros de facturación correspondiente al período y localiza los archivos XML originales asociados a cada uno de sus eslabones.
 
-Los XML incorporados a la exportación son los mismos registros originales conservados por la biblioteca; no se generan nuevamente a partir de los datos de las facturas.
+Además, comprueba que los identificadores `BlockchainLinkID` de los registros recuperados sean consecutivos. Si se detecta una ruptura de la secuencia o no puede localizarse alguno de los archivos XML correspondientes, se lanzará una excepción.
 
-Esto resulta especialmente importante en sistemas NO VERI*FACTU, ya que permite conservar y posteriormente exportar los registros exactamente en el estado en el que fueron generados y almacenados por el sistema.
+La clase proporciona, entre otras, las siguientes propiedades:
 
-La exportación tampoco supone el cese de la obligación de conservación de dichos registros. Por este motivo, los archivos XML originales permanecen almacenados después de realizar la operación.
+| Propiedad | Descripción |
+| --- | --- |
+| `SellerID` | NIF del emisor de los registros. |
+| `Period` | Período recuperado en formato `yyyyMM`. |
+| `InvoicePeriodExportFiles` | Lista de registros recuperados durante el período. |
+| `Start` | Fecha de creación del primer registro del período. |
+| `End` | Fecha de creación del último registro del período. |
+| `First` | Primer registro del período. |
+| `Last` | Último registro del período. |
+| `Registrations` | Número de registros de alta. |
+| `Cancellations` | Número de registros de anulación. |
+| `TotalTaxAmount` | Suma de `CuotaTotal` de los registros de alta del período. |
+| `TotalAmount` | Suma de `ImporteTotal` de los registros de alta del período. |
+
+Los totales `TotalTaxAmount` y `TotalAmount` se calculan exclusivamente sobre los registros de alta. Los registros de anulación se contabilizan en `Cancellations`, pero no minoran estos importes.
+
+Por ejemplo:
+
+```csharp
+var invoicePeriodExport =
+    new InvoicePeriodExport("B12959755", "202609");
+
+Console.WriteLine($"Emisor: {invoicePeriodExport.SellerID}");
+Console.WriteLine($"Período: {invoicePeriodExport.Period}");
+Console.WriteLine($"Desde: {invoicePeriodExport.Start}");
+Console.WriteLine($"Hasta: {invoicePeriodExport.End}");
+Console.WriteLine($"Altas: {invoicePeriodExport.Registrations}");
+Console.WriteLine($"Anulaciones: {invoicePeriodExport.Cancellations}");
+Console.WriteLine($"Cuota total: {invoicePeriodExport.TotalTaxAmount}");
+Console.WriteLine($"Importe total: {invoicePeriodExport.TotalAmount}");
+```
+
+### Exportación a un archivo ZIP
+
+Los registros correspondientes al período pueden exportarse a un archivo ZIP mediante el método `ExportToZip`.
+
+```csharp
+var invoicePeriodExport =
+    new InvoicePeriodExport("B12959755", "202609");
+
+// Ruta donde se generará el archivo ZIP.
+var zipFilePath = @"C:\Exportaciones\Facturas-202609.zip";
+
+// Exportamos los registros.
+invoicePeriodExport.ExportToZip(zipFilePath);
+```
+
+El archivo ZIP contendrá los archivos XML originales correspondientes a los registros recuperados.
+
+La exportación no vuelve a generar los registros a partir de los datos de las facturas, sino que incorpora al ZIP los archivos XML previamente conservados por la biblioteca.
+
+Los archivos originales tampoco son eliminados después de realizar la exportación, por lo que esta operación no altera su conservación.
+
+
+<a name="invoiceperiodexportfile"/>
+
+## Registros de una exportación de facturación
+
+Cada uno de los registros recuperados mediante `InvoicePeriodExport` está representado por una instancia de la clase `InvoicePeriodExportFile`.
+
+La colección de estos objetos se encuentra disponible mediante la propiedad:
+
+```csharp
+InvoicePeriodExportFiles
+```
+
+Por ejemplo, pueden recorrerse todos los registros correspondientes a un período de la siguiente forma:
+
+```csharp
+var invoicePeriodExport =
+    new InvoicePeriodExport("B12959755", "202609");
+
+foreach (var file in invoicePeriodExport.InvoicePeriodExportFiles)
+{
+    Console.WriteLine($"BlockchainLinkID: {file.BlockchainLinkID}");
+    Console.WriteLine($"Factura: {file.InvoiceID}");
+    Console.WriteLine($"Emisor: {file.SellerID}");
+    Console.WriteLine($"Fecha factura: {file.InvoiceDate}");
+    Console.WriteLine($"Fecha creación: {file.Created}");
+    Console.WriteLine($"Archivo: {file.InvoiceFilePath}");
+    Console.WriteLine($"Anulación: {file.IsInvoiceCancellation}");
+}
+```
+
+`InvoicePeriodExportFile` relaciona la información almacenada en la cadena de registros de facturación con el archivo XML original conservado por la biblioteca.
+
+Entre sus propiedades públicas se encuentran:
+
+| Propiedad | Descripción |
+| --- | --- |
+| `BlockchainLinkID` | Identificador secuencial del eslabón dentro de la cadena de registros de facturación. |
+| `InvoiceID` | Número o identificador de la factura. |
+| `SellerID` | NIF del emisor. |
+| `InvoiceDate` | Fecha de expedición de la factura. |
+| `Created` | Fecha y hora de generación del registro. |
+| `InvoiceFilePath` | Ruta del archivo XML original conservado. |
+| `InvoiceSellerDir` | Directorio de almacenamiento correspondiente al emisor. |
+| `InvoiceSellerYearDir` | Directorio de almacenamiento correspondiente al emisor y año. |
+| `IsInvoiceCancellation` | Indica si el registro corresponde a una anulación. |
+| `Record` | Registro de facturación deserializado desde el archivo XML. |
+| `HashTextInput` | Cadena de datos utilizada para el cálculo de la huella del registro. |
+
+La propiedad `Record` permite acceder directamente al registro de facturación recuperado del XML.
+
+Por ejemplo:
+
+```csharp
+using VeriFactu.Xml.Factu.Alta;
+using VeriFactu.Xml.Factu.Anulacion;
+
+var invoicePeriodExport =
+    new InvoicePeriodExport("B12959755", "202609");
+
+foreach (var file in invoicePeriodExport.InvoicePeriodExportFiles)
+{
+    if (file.Record is RegistroAlta alta)
+    {
+        Console.WriteLine(
+            $"Alta {file.BlockchainLinkID}: {alta.IDFactura.NumSerieFactura}");
+    }
+    else if (file.Record is RegistroAnulacion anulacion)
+    {
+        Console.WriteLine(
+            $"Anulación {file.BlockchainLinkID}: " +
+            $"{anulacion.IDFactura.NumSerieFacturaAnulada}");
+    }
+}
+```
+
+Al construir cada `InvoicePeriodExportFile`, la biblioteca comprueba además la correspondencia entre el eslabón almacenado en la cadena y el archivo XML localizado.
+
+De esta forma, la exportación no se limita a enumerar archivos existentes en un directorio, sino que relaciona cada registro de la cadena con el XML que le corresponde y verifica su consistencia antes de incorporarlo al conjunto de registros del período.
 
 <a name="sign"/>
 
