@@ -211,27 +211,40 @@ En general, se recomienda utilizar un **único directorio de trabajo estable par
 Las distintas variables de configuración resultan resumidas en la siguiente tabla:
 
 
-| Propiedad  | Descripción |
-| ------------- | ------------- |
-| BlockchainPath| Ruta al directorio que actuará como almacén de las distintas cadenas de bloques por emisor.   |
-| CertificatePassword  | Password del certificado. Este valor sólo es necesario si tenemos establecido el valor para 'CertificatePath' y el certificado tiene clave de acceso. Sólo se utiliza en los certificados cargados desde el sistema de archivos.  |
-| CertificatePath  | Ruta al archivo del certificado a utilizar. Sólo se utiliza en los certificados cargados desde el sistema de archivos. |
-| CertificateSerial | Número de serie del certificado a utilizar. Mediante este número de serie se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones. |
-| CertificateThumbprint | Hash o Huella digital del certificado a utilizar. Mediante esta huella digital se selecciona del almacén de certificados de windows el certificado con el que realizar las comunicaciones. |
-| IDVersion  | Identificación de la versión actual del esquema o estructura de información utilizada para la generación y conservación / remisión de los registros de facturación. Este campo forma parte del detalle de las circunstancias de generación de los registros de facturación. Alfanumérico(3) L15: 1.0: Versión actual (1.0) del esquema utilizado  |
-| InboxPath| Ruta al directorio que actuará como bandeja de entrada. En este directorio se almacenarán todos los mensajes recibidos de la AEAT mediante VERI*FACTU. |
-| InvoicePath  | Ruta al directorio que actuará almacenamiento de las facturas emitidas por emisor.  |
-| LoggingEnabled| Indica si está activado el log de mensajes del sistema. |
-| LogPath| Ruta al directorio que actuará almacenamiento del registro de mensajes del sistema.  |
-| OutboxPath| Ruta al directorio que actuará como bandeja de salida. En este directorio se almacenará una copia de cualquier envío realizado a la AEAT mediante el VERI * FACTU.  |
-| SistemaInformatico| Datos del sistema informático. :bangbang: Los valores por defecto son los de la biblioteca, pero hay que tener en cuenta que deben figurar los datos del **componente principal de facturación** Según la Orden HAC/1177/2024, de 17 de octubre, que desarrolla las especificaciones técnicas y funcionales referidas en el Reglamento aprobado por el Real Decreto 1007/2023, se define el término "componente principal de facturación" de la siguiente manera: "Componente principal de facturación de un sistema informático o, de forma abreviada, componente principal: es el componente que se encarga de implementar las funcionalidades necesarias para poder expedir facturas, o bien de dirigir, gestionar y controlar su implementación, cumpliendo en ambos casos con los requisitos exigidos en el Reglamento y en esta orden."  Por lo tanto, si se integra la biblioteca dentro de un sistema de facturación, deben constar los valores del mismo en este bloque.|
-| SkipNifAeatValidation| Indica si salta la validación en línea de NIF con la AEAT. |
-| SkipViesVatNumberValidation| Indica si salta la validación en línea en el censo VIES de los VAT numbers intracomunitarios. |
-| VeriFactuEndPointPrefix| EndPoint del web service de la AEAT para envío registros alta y anulación. |
-| VeriFactuEndPointValidatePrefix| EndPoint del web service de la AEAT de validación de Verifactu. |
-| VeriFactuHashAlgorithm| Algoritmo a utilizar para el cálculo de hash. Alfanumérico(2) L12.|
-| VeriFactuHashInputEncoding| Codificación del texto de entrada para el hash. UTF8 según las especificaciones. |
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p><span>Las distintas variables de configuración resultan resumidas en la siguiente tabla:</span></p>
+Propiedad | Descripción
+-- | --
+BlockchainPath | Ruta al directorio que actúa como almacén de las distintas cadenas de registros de facturación por emisor.
+CertificatePassword | Password del certificado. Este valor sólo es necesario si tenemos establecido el valor para CertificatePath y el certificado tiene clave de acceso. Sólo se utiliza en los certificados cargados desde el sistema de archivos.
+CertificatePath | Ruta al archivo del certificado a utilizar. Sólo se utiliza en los certificados cargados desde el sistema de archivos.
+CertificateSerial | Número de serie del certificado a utilizar. Mediante este número de serie se selecciona del almacén de certificados de Windows el certificado con el que realizar las comunicaciones.
+CertificateThumbprint | Hash o huella digital del certificado a utilizar. Mediante esta huella digital se selecciona del almacén de certificados de Windows el certificado con el que realizar las comunicaciones.
+DisableBlockchainDelete | Desactiva la funcionalidad de deshacer la inserción en la cadena de registros de facturación. Esta opción resulta de utilidad en entornos de elevada concurrencia donde la eliminación del último eslabón puede provocar problemas de sincronización.
+DisableEventChainDelete | Desactiva la funcionalidad de deshacer la inserción en la cadena de registros de eventos.
+EventChainPath | Ruta al directorio que actúa como almacén de las distintas cadenas de registros de eventos por emisor utilizadas en sistemas NO VERI*FACTU.
+EventPath | Ruta al directorio que actúa como almacén de los registros de eventos generados por el sistema.
+IDVersion | Identificación de la versión actual del esquema o estructura de información utilizada para la generación y conservación/remisión de los registros de facturación. Este campo forma parte del detalle de las circunstancias de generación de los registros de facturación. Alfanumérico(3) L15: 1.0, versión actual del esquema utilizado.
+InboxPath | Ruta al directorio que actúa como bandeja de entrada. En este directorio se almacenan los mensajes recibidos de la AEAT.
+InvoicePath | Ruta al directorio que actúa como almacén de los registros de facturación emitidos por emisor.
+IsNotVerifactu | Indica si el sistema funciona en modo NO VERIFACTU. Si el valor es nulo o vacío, el sistema funciona en modo VERIFACTU. Cualquier valor no vacío activa el funcionamiento como sistema NO VERI*FACTU.
+LoggingEnabled | Indica si está activado el log de mensajes del sistema.
+LogPath | Ruta al directorio que actúa como almacén del registro de mensajes del sistema.
+OutboxPath | Ruta al directorio que actúa como bandeja de salida. En este directorio se almacena una copia de los envíos realizados a la AEAT.
+SistemaInformatico | Datos identificativos y características del sistema informático de facturación.
+Api | Configuración de los servicios de la API REST de VeriFactu de Irene Solutions.
+SkipNifAeatValidation | Indica si se omite la validación en línea de NIF con la AEAT.
+SkipViesVatNumberValidation | Indica si se omite la validación en línea en el censo VIES de los números de IVA intracomunitarios.
+VeriFactuEndPointPrefix | EndPoint del web service de la AEAT utilizado para la remisión de registros de alta y anulación mediante VERI*FACTU.
+VeriFactuEndPointReqPrefix | EndPoint del web service de la AEAT utilizado para la remisión de registros de facturación por requerimiento en sistemas NO VERI*FACTU.
+VeriFactuEndPointValidatePrefix | EndPoint del servicio de la AEAT utilizado para la validación de VERI*FACTU.
+VeriFactuHashAlgorithm | Algoritmo utilizado para el cálculo de la huella de los registros. Alfanumérico(2) L12. Por defecto se utiliza SHA-256.
+VeriFactuHashInputEncoding | Codificación del texto de entrada utilizado para el cálculo de la huella. Por defecto UTF-8.
 
+</body></html><!--EndFragment-->
+</body>
+</html>
 Las propiedades del bloque `SistemaInformatico` de la clase Settings son las siguientes:
 
 | Propiedad  | Descripción |
