@@ -332,21 +332,49 @@ Por este motivo, se recomienda utilizar **un único directorio de trabajo establ
 
 ## Sistema de archivos
 
-La biblioteca utiliza el sistema de archivos para conservar la información necesaria para su funcionamiento.</span></p><p><span>Entre otros datos, se almacenan los mensajes XML enviados y recibidos de la AEAT, los registros de facturación de alta y anulación de forma individual, las cadenas de registros de facturación, los registros y cadenas de eventos utilizados en sistemas NO VERI*FACTU y, cuando se encuentra activado, el log de funcionamiento del sistema.</span></p><p><span>El directorio de trabajo utilizado por defecto es la carpeta </span><code><span>VeriFactu</span></code><span> situada dentro del directorio común de datos de aplicaciones del sistema operativo:</span></p><pre><code><span>// Directorio de trabajo por defecto
+La biblioteca utiliza el sistema de archivos para conservar la información necesaria para su funcionamiento.
+
+Entre otros datos, se almacenan los mensajes XML enviados y recibidos de la AEAT, los registros de facturación de alta y anulación de forma individual, las cadenas de registros de facturación, los registros y cadenas de eventos utilizados en sistemas NO VERI*FACTU y, cuando se encuentra activado, el log de funcionamiento del sistema.
+
+El directorio de trabajo utilizado por defecto es la carpeta `VeriFactu` situada dentro del directorio común de datos de aplicaciones del sistema operativo:
+
+```csharp
+// Directorio de trabajo por defecto
 var path = Environment.GetFolderPath(
     Environment.SpecialFolder.CommonApplicationData) +
-    System.IO.Path.DirectorySeparatorChar + "VeriFactu";</span></code></pre><p><span>Por lo general, en sistemas Windows será:</span></p><pre><code><span>C:\ProgramData\VeriFactu</span></code></pre><p><span>y en sistemas Linux:</span></p><pre><code><span>/usr/share/VeriFactu</span></code></pre><p><span>Como se ha indicado en el apartado de configuración, esta ubicación puede modificarse estableciendo </span><code><span>VeriFactuEnvironment.Path</span></code><span> antes de la inicialización de la biblioteca.</span></p><p><span>Las subcarpetas de datos utilizadas por defecto son:</span></p>
-Directorio | Descripción
--- | --
-Inbox | Mensajes XML recibidos de la AEAT.
-Outbox | Mensajes XML enviados a la AEAT.
-Blockchains | Archivos CSV utilizados para la persistencia de las cadenas de registros de facturación.
-Invoices | Registros de facturación de alta y anulación almacenados individualmente en formato XML.
-EventChains | Archivos CSV utilizados para la persistencia de las cadenas de registros de eventos de los sistemas NO VERI*FACTU.
-Events | Registros de eventos generados por los sistemas NO VERI*FACTU, almacenados individualmente en formato XML.
-Log | Mensajes generados por el sistema de logging, almacenados en archivos de texto.
+    System.IO.Path.DirectorySeparatorChar + "VeriFactu";
+```
 
-<p><span>Por tanto, utilizando la configuración por defecto, la estructura general del directorio de trabajo es la siguiente:</span></p><pre><code><span>VeriFactu
+Por lo general, en sistemas Windows será:
+
+```text
+C:\ProgramData\VeriFactu
+```
+
+y en sistemas Linux:
+
+```text
+/usr/share/VeriFactu
+```
+
+Como se ha indicado en el apartado de configuración, esta ubicación puede modificarse estableciendo `VeriFactuEnvironment.Path` antes de la inicialización de la biblioteca.
+
+Las subcarpetas de datos utilizadas por defecto son:
+
+| Directorio | Descripción |
+| --- | --- |
+| `Inbox` | Mensajes XML recibidos de la AEAT. |
+| `Outbox` | Mensajes XML enviados a la AEAT. |
+| `Blockchains` | Archivos CSV utilizados para la persistencia de las cadenas de registros de facturación. |
+| `Invoices` | Registros de facturación de alta y anulación almacenados individualmente en formato XML. |
+| `EventChains` | Archivos CSV utilizados para la persistencia de las cadenas de registros de eventos de los sistemas NO VERI*FACTU. |
+| `Events` | Registros de eventos generados por los sistemas NO VERI*FACTU, almacenados individualmente en formato XML. |
+| `Log` | Mensajes generados por el sistema de logging, almacenados en archivos de texto. |
+
+Por tanto, utilizando la configuración por defecto, la estructura general del directorio de trabajo es la siguiente:
+
+```text
+VeriFactu
 │
 ├── Settings.xml
 │
@@ -359,26 +387,70 @@ Log | Mensajes generados por el sistema de logging, almacenados en archivos de t
 ├── EventChains
 ├── Events
 │
-└── Log</span></code></pre><h3><span>Organización por emisor</span></h3><p><span>La información correspondiente a los registros de facturación y de eventos se mantiene separada para cada obligado tributario mediante su identificador fiscal.</span></p><p><span>Las cadenas de registros de facturación se almacenan dentro de </span><code><span>Blockchains</span></code><span> en un directorio correspondiente a cada emisor:</span></p><pre><code><span>Blockchains
+└── Log
+```
+
+### Organización por emisor
+
+La información correspondiente a los registros de facturación y de eventos se mantiene separada para cada obligado tributario mediante su identificador fiscal.
+
+Las cadenas de registros de facturación se almacenan dentro de `Blockchains` en un directorio correspondiente a cada emisor:
+
+```text
+Blockchains
 └── {NIF_EMISOR}
     ├── _{NIF_EMISOR}.csv
     ├── 202609.csv
-    └── ...</span></code></pre><p><span>Los registros de facturación almacenados individualmente se organizan dentro de </span><code><span>Invoices</span></code><span> utilizando la estructura </span><strong><span>Emisor &gt; Año</span></strong><span>:</span></p><pre><code><span>Invoices
+    └── ...
+```
+
+Los registros de facturación almacenados individualmente se organizan dentro de `Invoices` utilizando la estructura **Emisor > Año**:
+
+```text
+Invoices
 └── {NIF_EMISOR}
     └── 2026
         ├── {ID_FACTURA_CODIFICADO}.xml
-        └── ...</span></code></pre><p><span>El nombre del archivo XML correspondiente a un registro de facturación se obtiene a partir del identificador de factura (</span><code><span>InvoiceID</span></code><span>) codificado en hexadecimal.</span></p><p><span>En los sistemas NO VERI*FACTU se utiliza una estructura equivalente para la información correspondiente a los registros de eventos.</span></p><p><span>Las cadenas de eventos se almacenan dentro de </span><code><span>EventChains</span></code><span>, separadas por emisor:</span></p><pre><code><span>EventChains
+        └── ...
+```
+
+El nombre del archivo XML correspondiente a un registro de facturación se obtiene a partir del identificador de factura (`InvoiceID`) codificado en hexadecimal.
+
+En los sistemas NO VERI*FACTU se utiliza una estructura equivalente para la información correspondiente a los registros de eventos.
+
+Las cadenas de eventos se almacenan dentro de `EventChains`, separadas por emisor:
+
+```text
+EventChains
 └── {NIF_EMISOR}
     ├── _{NIF_EMISOR}.csv
     ├── 202609.csv
-    └── ...</span></code></pre><p><span>Los registros de eventos se conservan individualmente en formato XML dentro de </span><code><span>Events</span></code><span>, utilizando igualmente la estructura </span><strong><span>Emisor &gt; Año</span></strong><span>:</span></p><pre><code><span>Events
+    └── ...
+```
+
+Los registros de eventos se conservan individualmente en formato XML dentro de `Events`, utilizando igualmente la estructura **Emisor > Año**:
+
+```text
+Events
 └── {NIF_EMISOR}
     └── 2026
         ├── 00000000000000000001.xml
         ├── 00000000000000000002.xml
         ├── 00000000000000000003.xml
-        └── ...</span></code></pre><p><span>En este caso, el nombre del archivo se corresponde con el identificador secuencial del eslabón dentro de la cadena de eventos (</span><code><span>EventChainLinkID</span></code><span>), representado con 20 posiciones.</span></p><h3><span>Conservación de la información</span></h3><p><span>Los directorios </span><code><span>Blockchains</span></code><span>, </span><code><span>Invoices</span></code><span>, </span><code><span>EventChains</span></code><span> y </span><code><span>Events</span></code><span> contienen información relacionada entre sí y forman parte del estado persistente gestionado por la biblioteca.</span></p><p><span>En particular, en los sistemas NO VERI*FACTU los registros de facturación y de eventos son conservados localmente por el sistema, por lo que debe garantizarse su adecuada conservación e integridad.</span></p><p><span>Por este motivo, se recomienda incluir el directorio de trabajo de VeriFactu dentro de la política de copias de seguridad del sistema informático y evitar la manipulación manual de sus archivos.</span></p><p><span>La biblioteca se encarga automáticamente de crear y gestionar estos directorios y archivos, por lo que en condiciones normales no es necesario acceder directamente a ellos ni modificar su contenido.</span></p></body></html><!--EndFragment-->
+        └── ...
+```
 
+En este caso, el nombre del archivo se corresponde con el identificador secuencial del eslabón dentro de la cadena de eventos (`EventChainLinkID`), representado con 20 posiciones.
+
+### Conservación de la información
+
+Los directorios `Blockchains`, `Invoices`, `EventChains` y `Events` contienen información relacionada entre sí y forman parte del estado persistente gestionado por la biblioteca.
+
+En particular, en los sistemas NO VERI*FACTU los registros de facturación y de eventos son conservados localmente por el sistema, por lo que debe garantizarse su adecuada conservación e integridad.
+
+Por este motivo, se recomienda incluir el directorio de trabajo de VeriFactu dentro de la política de copias de seguridad del sistema informático y evitar la manipulación manual de sus archivos.
+
+La biblioteca se encarga automáticamente de crear y gestionar estos directorios y archivos, por lo que en condiciones normales no es necesario acceder directamente a ellos ni modificar su contenido.
 
 <a name="messages"/>
 
