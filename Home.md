@@ -254,6 +254,23 @@ Las propiedades del bloque `SistemaInformatico` de la clase Settings son las sig
 | `TipoUsoPosibleMultiOT`| Especifica si el sistema informático de facturación permite llevar independientemente la facturación de varios obligados tributarios (valor "S") o solo de uno (valor "N"). Obligatorio en registros de facturación de alta y de anulación, y opcional en registros de evento.  Alfanumérico (1) L4: S: Sí / N: No. En el caso de esta biblioteca siempre debe ser `S`. |
 | IndicadorMultiplesOT| Indicador de que el sistema informático, en el momento de la generación de este registro, está soportando la facturación de más de un obligado tributario. Este valor deberá obtenerlo automáticamente el sistema informático a partir del número de obligados tributarios contenidos y/o gestionados en él en ese momento, independientemente de su estado operativo (alta, baja...), no pudiendo obtenerse a partir de otra información ni ser introducido directamente por el usuario del sistema informático ni cambiado por él. El valor "N" significará que el sistema informático solo contiene y/o gestiona un único obligado tributario (de alta o de baja o en cualquier otro estado), que se corresponderá con el obligado a expedir factura de este registro de facturación. En cualquier otro caso, se deberá informar este campo con el valor "S". Obligatorio en registros de facturación de alta y de anulación, y opcional en registros de evento.   |
 
+Los parámetros de configuración de `Api` permiten establecer los distintos EndPoints utilizados para la comunicación con la API REST de VeriFactu de Irene Solutions:
+
+Propiedad | Descripción
+-- | --
+EndPointCreate | EndPoint utilizado para el envío y creación de un registro de facturación.
+EndPointCancel | EndPoint utilizado para la generación y envío de un registro de anulación de una factura.
+EndPointGetQrCode | EndPoint utilizado para obtener el código QR correspondiente a una factura.
+EndPointGetSellers | EndPoint utilizado para obtener la relación de emisores asociados al usuario de la API.
+EndPointGetRecords | EndPoint utilizado para obtener registros de facturación mediante la API.
+EndPointValidateNIF | EndPoint utilizado para validar un NIF mediante el servicio de validación de la API.
+EndPointGetAeatInvoices | EndPoint utilizado para consultar los registros de facturación existentes en la AEAT.
+EndPointGetFilteredList | EndPoint utilizado para obtener una relación filtrada de registros de facturación.
+EndPointCreateBatch | EndPoint utilizado para el envío de registros de facturación por lotes.
+EndPointValidateNIFs | EndPoint utilizado para realizar la validación de varios NIF mediante una única petición.
+EndPointValidateViesVatNumber | EndPoint utilizado para validar un número de identificación a efectos de IVA (VAT Number) en el censo VIES de operadores intracomunitarios.
+ServiceKey | Clave de servicio utilizada para la autenticación de las peticiones realizadas a la API REST.
+
 
 <a name="files"/>
 
