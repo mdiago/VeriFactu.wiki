@@ -148,7 +148,7 @@ Settings.Save();
 
 ```
 
-La configuración del sistema se almacena en un archivo xml que tiene por defecto el nombre de 'Settings.xml'. La ubicación del archivo de configuración se encuentra en la siguiente carpeta del sistema: 
+La configuración del sistema se almacena en un archivo xml que tiene por defecto el nombre de 'Settings.xml'. La ubicación por defecto del archivo de configuración se encuentra en la siguiente carpeta del sistema: 
 
 ```C#
 
@@ -158,7 +158,57 @@ System.IO.Path.DirectorySeparatorChar + "VeriFactu";
 
 ```
 
-Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. Las distintas variables de configuración resultan resumidas en la siguiente tabla:
+Por lo general en sistemas Windows `'C:\ProgramData\VeriFactu'` y en sistemas linux `'/usr/share/VeriFactu'`. A partir de la release 1.0.68 la ubicación por defecto se puede personalizar.
+
+### Directorio de trabajo
+
+Por defecto, VeriFactu utiliza como directorio de trabajo la carpeta `VeriFactu` situada dentro del directorio común de datos de aplicaciones del sistema operativo (`CommonApplicationData`).
+
+Es posible modificar este directorio mediante la propiedad estática `VeriFactuEnvironment.Path`.
+
+El directorio de trabajo debe establecerse **antes de acceder por primera vez a `Settings.Current` o utilizar cualquier otra funcionalidad de la biblioteca que provoque su inicialización**.
+
+Por ejemplo:
+
+```csharp
+// Establece el directorio de trabajo de VeriFactu
+VeriFactuEnvironment.Path = @"C:\MiAplicacion\VeriFactu";
+
+// A partir de este momento se puede acceder a la configuración
+Settings.Current.CertificatePath = @"C:\CERTIFICADO.pfx";
+Settings.Current.CertificatePassword = "password";
+
+// Guarda la configuración
+Settings.Save();
+```
+
+Al establecer un directorio de trabajo diferente, VeriFactu utilizará dicha ubicación como base para su configuración y para los distintos archivos persistentes gestionados por la biblioteca.
+
+Por ejemplo:
+
+```text
+C:\MiAplicacion\VeriFactu\
+│
+├── Settings.xml
+├── Blockchains\
+├── EventChains\
+├── Invoices\
+├── Events\
+├── Inbox\
+├── Outbox\
+└── Log\
+```
+
+> **Importante:** `VeriFactuEnvironment.Path` debe establecerse al inicio de la aplicación y antes del primer acceso a la configuración de VeriFactu. Una vez inicializada la biblioteca, no debe modificarse el directorio de trabajo durante la ejecución.
+
+El cambio del directorio de trabajo debe entenderse como el cambio de ubicación del conjunto de datos persistentes gestionados por VeriFactu. Por tanto, no debe utilizarse para alternar arbitrariamente entre diferentes ubicaciones durante el funcionamiento de un mismo sistema informático.
+
+Si se modifica la ubicación de una instalación existente, deberán conservarse de forma coherente los archivos que forman parte del estado persistente de la biblioteca, especialmente la configuración y las cadenas de registros.
+
+En general, se recomienda utilizar un **único directorio de trabajo estable para cada instalación** del sistema informático.
+
+
+Las distintas variables de configuración resultan resumidas en la siguiente tabla:
 
 
 | Propiedad  | Descripción |
