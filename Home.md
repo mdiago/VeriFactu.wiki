@@ -271,6 +271,62 @@ EndPointValidateNIFs | EndPoint utilizado para realizar la validación de varios
 EndPointValidateViesVatNumber | EndPoint utilizado para validar un número de identificación a efectos de IVA (VAT Number) en el censo VIES de operadores intracomunitarios.
 ServiceKey | Clave de servicio utilizada para la autenticación de las peticiones realizadas a la API REST.
 
+### Cambio del directorio de trabajo
+
+Por defecto, la biblioteca utiliza como directorio de trabajo la carpeta `VeriFactu` ubicada dentro del directorio común de datos de aplicaciones del sistema operativo (`CommonApplicationData`).
+
+Es posible modificar esta ubicación mediante la propiedad estática `VeriFactuEnvironment.Path`:
+
+```csharp
+VeriFactuEnvironment.Path = @"C:\MiAplicacion\VeriFactu";
+```
+
+El directorio indicado se utilizará como ubicación base para el archivo `Settings.xml` y, en una configuración por defecto, para los distintos directorios utilizados por la biblioteca:
+
+```text
+C:\MiAplicacion\VeriFactu\
+│
+├── Settings.xml
+├── Blockchains\
+├── EventChains\
+├── Invoices\
+├── Events\
+├── Inbox\
+├── Outbox\
+└── Log\
+```
+
+La propiedad `VeriFactuEnvironment.Path` debe establecerse **antes del primer acceso a `Settings.Current` y antes de utilizar cualquier funcionalidad de la biblioteca que provoque la inicialización de la configuración**.
+
+Por ejemplo:
+
+```csharp
+// Establecemos el directorio de trabajo antes de inicializar VeriFactu.
+VeriFactuEnvironment.Path = @"C:\MiAplicacion\VeriFactu";
+
+// A partir de este momento podemos acceder a la configuración.
+var settings = Settings.Current;
+```
+
+Si el directorio indicado no existe, la biblioteca lo crea automáticamente.
+
+> **Importante:** El directorio de trabajo forma parte de la configuración de la instalación y debe permanecer estable durante su funcionamiento. No debe modificarse una vez inicializada la biblioteca.
+
+El cambio de `VeriFactuEnvironment.Path` no debe confundirse con la modificación individual de las distintas rutas existentes en `Settings`. Al crear una configuración nueva, VeriFactu establece automáticamente dichas rutas a partir del directorio de trabajo:
+
+```csharp
+InboxPath      = Path.Combine(VeriFactuEnvironment.Path, "Inbox");
+OutboxPath     = Path.Combine(VeriFactuEnvironment.Path, "Outbox");
+BlockchainPath = Path.Combine(VeriFactuEnvironment.Path, "Blockchains");
+EventChainPath = Path.Combine(VeriFactuEnvironment.Path, "EventChains");
+InvoicePath    = Path.Combine(VeriFactuEnvironment.Path, "Invoices");
+EventPath      = Path.Combine(VeriFactuEnvironment.Path, "Events");
+LogPath        = Path.Combine(VeriFactuEnvironment.Path, "Log");
+```
+
+En instalaciones existentes debe prestarse especial atención al cambiar el directorio de trabajo. La configuración, las cadenas de registros y el resto de información persistente forman parte del estado de la instalación y deben mantenerse de forma coherente.
+
+Por este motivo, se recomienda utilizar **un único directorio de trabajo estable para cada instalación del sistema informático de facturación**.
 
 <a name="files"/>
 
