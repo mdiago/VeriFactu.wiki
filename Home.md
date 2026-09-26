@@ -211,9 +211,6 @@ En general, se recomienda utilizar un **único directorio de trabajo estable par
 Las distintas variables de configuración resultan resumidas en la siguiente tabla:
 
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p><span>Las distintas variables de configuración resultan resumidas en la siguiente tabla:</span></p>
 Propiedad | Descripción
 -- | --
 BlockchainPath | Ruta al directorio que actúa como almacén de las distintas cadenas de registros de facturación por emisor.
@@ -242,9 +239,7 @@ VeriFactuEndPointValidatePrefix | EndPoint del servicio de la AEAT utilizado par
 VeriFactuHashAlgorithm | Algoritmo utilizado para el cálculo de la huella de los registros. Alfanumérico(2) L12. Por defecto se utiliza SHA-256.
 VeriFactuHashInputEncoding | Codificación del texto de entrada utilizado para el cálculo de la huella. Por defecto UTF-8.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+
 Las propiedades del bloque `SistemaInformatico` de la clase Settings son las siguientes:
 
 | Propiedad  | Descripción |
