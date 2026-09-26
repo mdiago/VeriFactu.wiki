@@ -132,6 +132,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 
 [Paso a producción del sistema](#reset)
 
+[Exportación de registros de facturación](#invoiceperiodexport)
+
 [Utilidades para sistemas NO VERI*FACTU - Firma Xades registros](#sign)
 
 [Comprobación de errores](#checkerr)
@@ -4101,6 +4103,72 @@ Directory.Delete(Settings.Current.OutboxPath, true);
 ```
 Es importante que tras cambiar los endpoints de la configuración y vaciar los directorios de trabajo de la librería, **forcemos el reinicio de la misma**.
 Si continuamos trabajando con ella, todavía tendrá datos en memoria que producirán errores.
+
+[Exportación de registros de facturación](#invoiceperiodexport) <a name="invoiceperiodexport"/>
+
+## Exportación de registros de facturación
+
+En los sistemas NO VERI*FACTU los registros de facturación deben conservarse en el propio sistema informático de facturación.
+
+La biblioteca permite acceder y exportar los registros correspondientes a un determinado período mediante las clases `InvoicePeriodExport` e `InvoicePeriodExportFile`.
+
+Estas clases trabajan sobre los registros previamente almacenados por la biblioteca y permiten recuperar los registros originales conservados sin modificarlos ni eliminarlos de su ubicación de almacenamiento.
+
+### InvoicePeriodExport
+
+La clase `InvoicePeriodExport` representa el conjunto de registros de facturación correspondientes a un emisor y período determinados.
+
+Durante su creación, la biblioteca lee la información almacenada para el período solicitado y comprueba la continuidad de los registros que forman parte de la cadena.
+
+Puede utilizarse, por ejemplo, de la siguiente forma:
+
+```csharp
+// NIF del obligado tributario.
+var sellerID = "B12959755";
+
+// Período que queremos recuperar.
+var period = new DateTime(2026, 9, 1);
+
+// Obtenemos los registros de facturación correspondientes al período.
+var invoicePeriod = new InvoicePeriodExport(sellerID, period);
+```
+
+El objeto resultante proporciona acceso a la información de los registros de facturación conservados durante dicho período.
+
+Esta clase constituye además la base utilizada por otras funcionalidades que necesitan trabajar con los registros originales almacenados por la biblioteca.
+
+
+<a name="invoiceperiodexportfile"/>
+
+## Exportación de registros de facturación a archivo
+
+La clase `InvoicePeriodExportFile` permite generar un archivo que contiene los registros de facturación conservados correspondientes a un determinado emisor y período.
+
+La exportación utiliza los archivos XML originales almacenados por la biblioteca.
+
+Los registros exportados **no se eliminan de su ubicación original**, por lo que la operación de exportación no altera el sistema de conservación de registros.
+
+Puede realizarse una exportación de la siguiente forma:
+
+```csharp
+// NIF del obligado tributario.
+var sellerID = "B12959755";
+
+// Período que queremos exportar.
+var period = new DateTime(2026, 9, 1);
+
+// Creamos la exportación.
+var invoicePeriodExportFile =
+    new InvoicePeriodExportFile(sellerID, period);
+```
+
+El archivo generado contiene los XML correspondientes a los registros de facturación incluidos en el período solicitado.
+
+Los XML incorporados a la exportación son los mismos registros originales conservados por la biblioteca; no se generan nuevamente a partir de los datos de las facturas.
+
+Esto resulta especialmente importante en sistemas NO VERI*FACTU, ya que permite conservar y posteriormente exportar los registros exactamente en el estado en el que fueron generados y almacenados por el sistema.
+
+La exportación tampoco supone el cese de la obligación de conservación de dichos registros. Por este motivo, los archivos XML originales permanecen almacenados después de realizar la operación.
 
 <a name="sign"/>
 
