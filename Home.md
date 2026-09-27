@@ -139,6 +139,8 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Utilidades para sistemas NO VERI*FACTU - Firma Xades registros](#sign)
 
 [Comprobación de errores](#checkerr)
+
+[Funcionamiento como sistema NO VERI*FACTU](#noverifactu) 
  
 <a name="config"/>
 
@@ -4412,5 +4414,490 @@ private void EjChekErrors()
 
 }
 
-
  ```
+
+[Funcionamiento como sistema NO VERI*FACTU](#noverifactu) <a name="noverifactu"/>
+
+## Funcionamiento como sistema NO VERI*FACTU
+
+Además del funcionamiento como sistema VERI*FACTU, la biblioteca permite su utilización como sistema de emisión de facturas verificables en modalidad **NO VERI*FACTU**.
+
+En esta modalidad los registros de facturación no son remitidos automáticamente a la AEAT. El sistema debe conservarlos localmente garantizando su integridad, trazabilidad, inalterabilidad y encadenamiento, así como generar y conservar los registros de eventos exigidos para este modo de funcionamiento.
+
+La biblioteca gestiona automáticamente estos procesos, incluyendo:
+
+- conservación local de los registros de facturación;
+- firma electrónica de los registros conservados;
+- encadenamiento de los registros de facturación;
+- generación, firma, encadenamiento y conservación de registros de eventos;
+- comprobación de anomalías en registros de facturación;
+- comprobación de anomalías en registros de eventos;
+- generación periódica de resúmenes de eventos;
+- exportación de registros de facturación;
+- exportación de registros de eventos;
+- remisión de registros de facturación a la AEAT cuando exista un requerimiento.
+
+El funcionamiento ordinario de las clases de facturación no cambia. La principal diferencia es que, en modo NO VERI*FACTU, los registros generados se conservan localmente en lugar de ser remitidos automáticamente a la AEAT.
+
+
+### Activación del modo NO VERI*FACTU
+
+El modo de funcionamiento se establece mediante la propiedad:
+
+```csharp
+Settings.Current.IsNotVerifactu
+```
+
+Cuando su valor es nulo o una cadena vacía, la biblioteca funciona en modo VERI*FACTU.
+
+Cualquier valor no vacío activa el funcionamiento como sistema NO VERI*FACTU.
+
+Por ejemplo:
+
+```csharp
+Settings.Current.IsNotVerifactu = "X";
+Settings.Save();
+```
+
+Esta configuración debe considerarse una configuración persistente de la instalación.
+
+La inicialización del modo NO VERI*FACTU se realiza durante la inicialización de `Settings`. Por este motivo, cuando se modifica por primera vez esta propiedad, el nuevo modo debe encontrarse ya guardado en `Settings.xml` en el siguiente inicio de la aplicación.
+
+No debe utilizarse esta propiedad para cambiar dinámicamente entre los modos VERI*FACTU y NO VERI*FACTU durante la ejecución de la aplicación.
+
+Al iniciarse una instalación configurada como NO VERI*FACTU, la biblioteca inicializa automáticamente:
+
+- la cadena de registros de facturación;
+- la cadena de registros de eventos;
+- la cola de procesamiento de eventos.
+
+El consumidor de la biblioteca no necesita inicializar manualmente ninguno de estos componentes.
+
+
+### Generación y conservación de registros de facturación
+
+La generación de facturas continúa realizándose utilizando las mismas clases empleadas en el funcionamiento VERI*FACTU.
+
+La diferencia fundamental se encuentra en el tratamiento posterior del registro.
+
+En modo NO VERI*FACTU, el registro generado no se remite automáticamente a la AEAT, sino que es firmado electrónicamente y conservado localmente por la biblioteca.
+
+Los registros de facturación se almacenan individualmente en formato XML dentro del directorio configurado mediante:
+
+```csharp
+Settings.Current.InvoicePath
+```
+
+y su información de encadenamiento se conserva mediante la cadena correspondiente al obligado tributario dentro de:
+
+```csharp
+Settings.Current.BlockchainPath
+```
+
+La biblioteca mantiene cadenas independientes para cada obligado tributario gestionado por la instalación.
+
+
+### Firma electrónica de los registros
+
+Los registros de facturación generados en modo NO VERI*FACTU son firmados electrónicamente antes de su conservación.
+
+La firma forma parte del registro XML conservado y debe mantenerse junto con el registro original.
+
+Esta circunstancia resulta especialmente importante en operaciones posteriores, como la exportación o la remisión por requerimiento, ya que la biblioteca trabaja con el registro XML original previamente firmado y conservado.
+
+Los registros no deben regenerarse posteriormente a partir de los datos de las facturas ni volver a firmarse para estas operaciones.
+
+
+[Registros de eventos NO VERI*FACTU](#eventosnoverifactu) <a name="eventosnoverifactu"/>
+
+## Registros de eventos NO VERI*FACTU
+
+Los sistemas NO VERI*FACTU deben mantener, además de los registros de facturación, una cadena independiente de registros de eventos.
+
+La biblioteca gestiona automáticamente la generación, firma, encadenamiento y conservación de estos registros.
+
+Cada obligado tributario dispone de su propia cadena de eventos.
+
+La persistencia de las cadenas se realiza dentro del directorio:
+
+```csharp
+Settings.Current.EventChainPath
+```
+
+mientras que los XML correspondientes a los eventos generados se almacenan en:
+
+```csharp
+Settings.Current.EventPath
+```
+
+Los registros se organizan por obligado tributario y año, tal y como se describe en el apartado [Sistema de archivos](#sistemadearchivos).
+
+
+### Eventos gestionados por la biblioteca
+
+La implementación actual contempla los siguientes tipos de eventos:
+
+| Tipo | Descripción |
+| --- | --- |
+| `01` | Inicio del funcionamiento del sistema como NO VERI*FACTU. |
+| `02` | Fin del funcionamiento del sistema como NO VERI*FACTU. |
+| `03` | Inicio del proceso de detección de anomalías en los registros de facturación. |
+| `04` | Detección de anomalías en los registros de facturación. |
+| `05` | Inicio del proceso de detección de anomalías en los registros de eventos. |
+| `06` | Detección de anomalías en los registros de eventos. |
+| `08` | Exportación de registros de facturación correspondientes a un período. |
+| `09` | Exportación de registros de eventos correspondientes a un período. |
+| `10` | Resumen de eventos del período. |
+| `90` | Otros eventos del sistema informático. |
+
+La generación de estos eventos forma parte de la infraestructura interna de la biblioteca y, salvo las operaciones públicas que provocan su generación, no requiere intervención del consumidor.
+
+
+### Inicio del sistema
+
+Al inicializarse la biblioteca en modo NO VERI*FACTU se genera, para cada obligado tributario existente, el evento:
+
+```text
+01 - Inicio del funcionamiento del sistema como NO VERI*FACTU
+```
+
+A continuación se ejecutan automáticamente los procesos de comprobación de anomalías correspondientes a los registros de facturación y a los registros de eventos.
+
+De esta forma, la biblioteca comprueba el estado de la información persistente existente al iniciar una nueva sesión de funcionamiento.
+
+
+### Detección de anomalías en registros de facturación
+
+Al inicio del sistema se genera el evento:
+
+```text
+03 - Inicio del proceso de detección de anomalías en los registros de facturación
+```
+
+La biblioteca comprueba la información persistente correspondiente a los registros de facturación.
+
+Cuando se detectan anomalías se generan los correspondientes registros:
+
+```text
+04 - Detección de anomalías en los registros de facturación
+```
+
+Este proceso permite detectar inconsistencias entre la información conservada y las cadenas de registros de facturación.
+
+
+### Detección de anomalías en registros de eventos
+
+La biblioteca realiza igualmente una comprobación de los registros de eventos conservados.
+
+El proceso comienza mediante el evento:
+
+```text
+05 - Inicio del proceso de detección de anomalías en los registros de eventos
+```
+
+Cuando se detecta alguna anomalía se genera un registro:
+
+```text
+06 - Detección de anomalías en los registros de eventos
+```
+
+La comprobación se realiza una vez procesados los eventos anteriores pendientes, evitando que el propio evento de inicio de auditoría interfiera en la información que está siendo comprobada.
+
+Entre la información utilizada para identificar un registro de evento anómalo se encuentran su tipo de evento, fecha y hora y huella.
+
+
+### Resumen periódico de eventos
+
+La biblioteca genera registros:
+
+```text
+10 - Resumen de eventos
+```
+
+que contienen información resumida sobre la actividad producida durante el período correspondiente.
+
+Los resúmenes se generan periódicamente durante el funcionamiento del sistema y también antes de su cierre.
+
+El período utilizado para el resumen comienza a partir del resumen anterior o, si todavía no existe, desde el inicio del funcionamiento del sistema.
+
+La generación y gestión de estos resúmenes es automática y no requiere intervención del consumidor de la biblioteca.
+
+
+### Finalización del sistema
+
+Para finalizar correctamente los procesos internos iniciados por la biblioteca debe utilizarse:
+
+```csharp
+Settings.End();
+```
+
+Por ejemplo, al finalizar la aplicación:
+
+```csharp
+try
+{
+    // Ejecución de la aplicación.
+}
+finally
+{
+    Settings.End();
+}
+```
+
+En modo NO VERI*FACTU, `Settings.End()` solicita la finalización de la cola de eventos.
+
+Antes de finalizar definitivamente se procesan los eventos pendientes y, para cada obligado tributario correspondiente, se generan:
+
+1. el resumen final del período mediante un evento `10`;
+2. el evento `02`, correspondiente al fin del funcionamiento del sistema como NO VERI*FACTU.
+
+Por este motivo es importante permitir una finalización ordenada de la biblioteca y evitar, siempre que sea posible, terminar abruptamente el proceso de la aplicación.
+
+
+[Exportación de registros de eventos](#eventperiodexport) <a name="eventperiodexport"/>
+
+## Exportación de registros de eventos
+
+La clase `EventPeriodExport` permite recuperar los registros de eventos correspondientes a un determinado obligado tributario y período.
+
+El período se expresa en formato `yyyyMM`.
+
+Por ejemplo:
+
+```csharp
+using VeriFactu.DataStore;
+
+var sellerID = "B12959755";
+var period = "202609";
+
+var eventPeriodExport =
+    new EventPeriodExport(sellerID, period);
+```
+
+Durante la creación del objeto, la biblioteca lee la cadena de eventos correspondiente al período y localiza cada uno de los XML asociados.
+
+También comprueba que los valores `EventChainLinkID` sean consecutivos.
+
+Si no existe información para el período solicitado, falta alguno de los XML correspondientes o se detecta una ruptura de la secuencia, se lanzará una excepción.
+
+La clase proporciona, entre otras, las siguientes propiedades:
+
+| Propiedad | Descripción |
+| --- | --- |
+| `SellerID` | NIF del obligado tributario. |
+| `Period` | Período recuperado en formato `yyyyMM`. |
+| `EventPeriodExportFiles` | Registros de eventos incluidos en la exportación. |
+| `First` | Primer evento del período. |
+| `Last` | Último evento del período. |
+| `Start` | Fecha y hora del primer evento. |
+| `End` | Fecha y hora del último evento. |
+| `Events` | Número de registros de eventos recuperados. |
+| `CsvDir` | Directorio que contiene la cadena de eventos. |
+| `CsvFile` | Archivo CSV correspondiente al período. |
+| `CsvLines` | Líneas de la cadena de eventos correspondientes al período. |
+
+Por ejemplo:
+
+```csharp
+var eventPeriodExport =
+    new EventPeriodExport("B12959755", "202609");
+
+Console.WriteLine($"Emisor: {eventPeriodExport.SellerID}");
+Console.WriteLine($"Período: {eventPeriodExport.Period}");
+Console.WriteLine($"Desde: {eventPeriodExport.Start}");
+Console.WriteLine($"Hasta: {eventPeriodExport.End}");
+Console.WriteLine($"Eventos: {eventPeriodExport.Events}");
+```
+
+Los registros pueden exportarse a un archivo ZIP mediante:
+
+```csharp
+var eventPeriodExport =
+    new EventPeriodExport("B12959755", "202609");
+
+eventPeriodExport.ExportToZip(
+    @"C:\Exportaciones\Eventos-202609.zip");
+```
+
+El archivo ZIP contiene los XML originales de los registros de eventos correspondientes al período.
+
+La exportación no elimina ni modifica los archivos originales conservados por la biblioteca.
+
+
+[Registros de una exportación de eventos](#eventperiodexportfile) <a name="eventperiodexportfile"/>
+
+## Registros de una exportación de eventos
+
+Cada registro recuperado mediante `EventPeriodExport` está representado por una instancia de `EventPeriodExportFile`.
+
+Puede accederse a ellos mediante:
+
+```csharp
+var eventPeriodExport =
+    new EventPeriodExport("B12959755", "202609");
+
+foreach (var file in eventPeriodExport.EventPeriodExportFiles)
+{
+    Console.WriteLine(file.EventChainLinkID);
+    Console.WriteLine(file.EventFilePath);
+    Console.WriteLine(file.Created);
+}
+```
+
+Cada instancia relaciona un eslabón de la cadena de eventos con el archivo XML original conservado por la biblioteca.
+
+De esta forma, la exportación verifica la correspondencia entre la cadena persistente y los registros XML antes de incorporarlos al conjunto correspondiente al período.
+
+
+[Remisión por requerimiento](#remisionrequerimiento) <a name="remisionrequerimiento"/>
+
+## Remisión de registros de facturación por requerimiento
+
+Los sistemas NO VERI*FACTU no remiten ordinariamente sus registros de facturación a la AEAT.
+
+No obstante, cuando la AEAT requiera formalmente su remisión, la biblioteca permite enviar los registros previamente conservados mediante la clase:
+
+```csharp
+InvoicePeriodReq
+```
+
+Esta funcionalidad sólo está disponible cuando el sistema está configurado como NO VERI*FACTU.
+
+Si se intenta crear una instancia de `InvoicePeriodReq` mientras el sistema funciona en modo VERI*FACTU, la biblioteca lanzará una excepción.
+
+
+### Creación del requerimiento
+
+Para preparar la remisión se indica el NIF del obligado tributario y el período requerido por la AEAT:
+
+```csharp
+using VeriFactu.Business;
+
+var requirement =
+    new InvoicePeriodReq(
+        "B12959755",
+        "202609");
+```
+
+Durante la creación del objeto, la biblioteca recupera los registros de facturación conservados correspondientes al período solicitado.
+
+También obtiene de los propios registros el nombre o razón social del obligado a la emisión.
+
+
+### Obtención del XML sin realizar el envío
+
+Puede obtenerse el XML correspondiente a la remisión sin realizar ninguna comunicación con la AEAT mediante:
+
+```csharp
+var requirement =
+    new InvoicePeriodReq(
+        "B12959755",
+        "202609");
+
+byte[] xml =
+    requirement.GetXml(
+        "202609000001");
+```
+
+La referencia del requerimiento debe ser la indicada por la AEAT.
+
+Debe ser alfanumérica, no puede estar vacía y no puede superar los 18 caracteres.
+
+
+### Envío del requerimiento a la AEAT
+
+La remisión puede realizarse mediante el método `Send`:
+
+```csharp
+var requirement =
+    new InvoicePeriodReq(
+        "B12959755",
+        "202609");
+
+var responses =
+    requirement.Send(
+        "202609000001");
+```
+
+El método devuelve una lista con las respuestas recibidas de la AEAT.
+
+También puede indicarse expresamente el certificado electrónico:
+
+```csharp
+var responses =
+    requirement.Send(
+        "202609000001",
+        certificate);
+```
+
+Los registros son enviados utilizando el servicio específico de remisión por requerimiento configurado mediante:
+
+```csharp
+Settings.Current.VeriFactuEndPointReqPrefix
+```
+
+
+### Envío de grandes volúmenes de registros
+
+La biblioteca divide automáticamente la remisión en lotes de un máximo de 1.000 registros.
+
+El consumidor no necesita realizar manualmente esta división.
+
+En cada envío se informa de la referencia del requerimiento y se indica a la AEAT si se trata o no del último lote correspondiente al mismo.
+
+
+### Conservación de los registros originales
+
+La remisión por requerimiento utiliza los registros XML previamente conservados por la biblioteca.
+
+Estos registros incluyen la firma electrónica original generada cuando fueron creados.
+
+La biblioteca no reconstruye los registros a partir de los datos actuales de las facturas ni vuelve a firmarlos para realizar la remisión.
+
+Este comportamiento garantiza que los registros remitidos sean los mismos registros que fueron generados, firmados, encadenados y conservados originalmente por el sistema.
+
+La remisión tampoco elimina los registros de su almacenamiento local.
+
+
+### Endpoint de remisión por requerimiento
+
+La URL utilizada para estas comunicaciones es independiente del endpoint utilizado para los envíos ordinarios VERI*FACTU.
+
+Se configura mediante:
+
+```csharp
+Settings.Current.VeriFactuEndPointReqPrefix
+```
+
+La configuración por defecto utiliza el entorno de pruebas de la AEAT.
+
+Antes de trabajar en producción deberá configurarse el endpoint correspondiente al entorno de producción, del mismo modo que se realiza con el resto de servicios de la AEAT.
+
+
+[Conservación y copias de seguridad NO VERI*FACTU](#backupnoverifactu) <a name="backupnoverifactu"/>
+
+## Conservación y copias de seguridad en sistemas NO VERI*FACTU
+
+En un sistema NO VERI*FACTU la información almacenada localmente adquiere especial importancia, ya que constituye la información persistente utilizada por la biblioteca para conservar y verificar los registros de facturación y de eventos.
+
+Deben protegerse especialmente los directorios:
+
+```text
+Blockchains
+Invoices
+EventChains
+Events
+```
+
+Estos directorios contienen información relacionada entre sí:
+
+- `Blockchains` contiene la persistencia de las cadenas de registros de facturación;
+- `Invoices` contiene los XML originales de los registros de facturación;
+- `EventChains` contiene la persistencia de las cadenas de registros de eventos;
+- `Events` contiene los XML originales de los registros de eventos.
+
+No deben considerarse archivos temporales ni reconstruirse posteriormente a partir de la base de datos de la aplicación.
+
+Se recomienda incluir todo el directorio de trabajo de VeriFactu dentro de la política de copias de seguridad del sistema y conservar conjuntamente todos sus componentes.
+
+La restauración parcial o la manipulación manual de alguno de estos archivos puede provocar inconsistencias entre las cadenas y los XML conservados, que podrán ser detectadas por los mecanismos de comprobación de anomalías de la biblioteca.
