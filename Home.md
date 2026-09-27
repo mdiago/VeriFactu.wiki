@@ -141,6 +141,13 @@ A continuación, se detallan los apartados principales de esta documentación:
 [Comprobación de errores](#checkerr)
 
 [Funcionamiento como sistema NO VERI*FACTU](#noverifactu) 
+
+[Registros de eventos NO VERI*FACTU](#eventosnoverifactu)
+
+[Exportación de registros de eventos](#eventperiodexport) 
+
+[Registros de una exportación de eventos](#eventperiodexportfile) 
+
  
 <a name="config"/>
 
