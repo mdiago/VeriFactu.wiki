@@ -4420,7 +4420,7 @@ private void EjChekErrors()
 
 ## Funcionamiento como sistema NO VERI*FACTU
 
-Además del funcionamiento como sistema VERI*FACTU, la biblioteca permite su utilización como sistema de emisión de facturas verificables en modalidad **NO VERI*FACTU**.
+Además del funcionamiento como sistema VERI*FACTU, la biblioteca permite su utilización como sistema de emisión de facturas verificables en modalidad **NO VERI*FACTU** a partir de la versión v1.0.68-release.
 
 En esta modalidad los registros de facturación no son remitidos automáticamente a la AEAT. El sistema debe conservarlos localmente garantizando su integridad, trazabilidad, inalterabilidad y encadenamiento, así como generar y conservar los registros de eventos exigidos para este modo de funcionamiento.
 
