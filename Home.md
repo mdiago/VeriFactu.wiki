@@ -4416,7 +4416,7 @@ private void EjChekErrors()
 
  ```
 
-[Funcionamiento como sistema NO VERI*FACTU](#noverifactu) <a name="noverifactu"/>
+<a name="noverifactu"/>
 
 ## Funcionamiento como sistema NO VERI*FACTU
 
@@ -4508,7 +4508,7 @@ Esta circunstancia resulta especialmente importante en operaciones posteriores, 
 Los registros no deben regenerarse posteriormente a partir de los datos de las facturas ni volver a firmarse para estas operaciones.
 
 
-[Registros de eventos NO VERI*FACTU](#eventosnoverifactu) <a name="eventosnoverifactu"/>
+ <a name="eventosnoverifactu"/>
 
 ## Registros de eventos NO VERI*FACTU
 
@@ -4654,7 +4654,7 @@ Antes de finalizar definitivamente se procesan los eventos pendientes y, para ca
 Por este motivo es importante permitir una finalización ordenada de la biblioteca y evitar, siempre que sea posible, terminar abruptamente el proceso de la aplicación.
 
 
-[Exportación de registros de eventos](#eventperiodexport) <a name="eventperiodexport"/>
+<a name="eventperiodexport"/>
 
 ## Exportación de registros de eventos
 
@@ -4724,7 +4724,7 @@ El archivo ZIP contiene los XML originales de los registros de eventos correspon
 La exportación no elimina ni modifica los archivos originales conservados por la biblioteca.
 
 
-[Registros de una exportación de eventos](#eventperiodexportfile) <a name="eventperiodexportfile"/>
+<a name="eventperiodexportfile"/>
 
 ## Registros de una exportación de eventos
 
